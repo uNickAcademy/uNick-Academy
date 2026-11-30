@@ -12,6 +12,7 @@ for (const name of [
   "20261120165847_foundation_confirmation_responses",
   "20261120231307_foundation_participant_details_and_mailings",
   "20261121064120_foundation_schedule_response_changes",
+  "20261130180000_foundation_public_confirmation",
 ])
   await db.exec(await fs.readFile(`supabase/migrations/${name}.sql`, "utf8"));
 const invitation = "33333333-3333-4333-8333-333333333333",
@@ -110,6 +111,37 @@ await db.query(
   "update public.foundation_contract_invites set revoked_at=now() where id=$1",
   [invitation],
 );
+const publicInvite = "44444444-4444-4444-8444-444444444444";
+const codeHash = "c".repeat(64);
+await invite(publicInvite, "22222222-2222-4222-8222-222222222222", "d".repeat(64));
+const issueCode = () => db.query("select public.foundation_issue_public_code($1,$2) as ok", [publicInvite,codeHash]);
+const checkCode = (code) => db.query("select public.foundation_check_public_code($1,$2) as ok", [publicInvite,code]);
+const savePublic = (group) => db.query(
+  "select public.foundation_save_public_confirmation($1,$2,$3,'{}','{}','{}',$4,$5) as id",
+  [publicInvite,codeHash,group,"y".repeat(100),"e".repeat(64)],
+);
+assert.equal((await issueCode()).rows[0].ok, true);
+assert.equal((await issueCode()).rows[0].ok, false);
+await assert.rejects(() => savePublic("G5"), /invalid_public_code/);
+for (let i = 0; i < 5; i++)
+  assert.equal((await checkCode("wrong")).rows[0].ok, false);
+assert.equal((await checkCode(codeHash)).rows[0].ok, false);
+await db.query("update public.foundation_public_confirmation_codes set issued_at=now()-interval '6 minutes' where invite_id=$1",[publicInvite]);
+assert.equal((await issueCode()).rows[0].ok, true);
+assert.equal((await checkCode(codeHash)).rows[0].ok, true);
+await assert.rejects(() => savePublic("G1"), /invalid_invitation/);
+const publicSaved = await Promise.all([savePublic("G5"),savePublic("G5")]);
+assert.equal(publicSaved[0].rows[0].id,publicSaved[1].rows[0].id);
+const confirmation = await db.query(
+  "select choice from public.foundation_contract_responses where invite_id=$1",
+  [publicInvite],
+);
+assert.equal(confirmation.rows[0].choice,"yes");
+await db.query("update public.foundation_contract_invites set revoked_at=now() where id=$1",[publicInvite]);
+await assert.rejects(() => savePublic("G5"), /invalid_invitation/);
+await db.exec("reset role;set role anon");
+await assert.rejects(issueCode, /permission denied/);
+await assert.rejects(() => db.query("select * from public.foundation_public_confirmation_codes"), /permission denied/);
 await db.exec("reset role");
 // Thirteen simultaneous requests must not overbook a twelve-person group.
 const additions = [];

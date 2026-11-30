@@ -113,8 +113,9 @@ export default function ConfirmationMailing() {
       <div className="rounded-xl bg-teal-50 p-5">
         <strong>Nadawca: {sender || "hello@unick-academy.pl"}</strong>
         <p className="mt-2">
-          Formularz zbiera dane do przygotowania umowy. Bez zgód, akceptacji
-          umowy i generowania PDF.
+          Indywidualne linki z maili zbierają dane do przygotowania umowy.
+          Wspólny formularz potwierdza udział kodem e-mail i wysyła gotowy PDF
+          do wydrukowania, podpisania i przyniesienia na pierwsze zajęcia.
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

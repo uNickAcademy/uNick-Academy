@@ -63,6 +63,7 @@ export type ContractDocuments = {
   regionalNotice: string;
   lgdPrivacy?: string;
   returnEmail?: string;
+  paperOnly?: boolean;
   draft?: boolean;
 };
 export type ContractInvitation = {

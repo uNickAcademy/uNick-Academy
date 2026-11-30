@@ -20,11 +20,18 @@ export const settingsSchema = z
   .strict();
 export type ContractSettings = z.infer<typeof settingsSchema>;
 export const SETTINGS_DEFAULT: ContractSettings = {
-  grantNumber: "",
-  lgdNotice: "",
-  retention: "",
-  lgdPrivacy: "",
-  providerNotice: "",
+  grantNumber: "2/09.06/EFS+/2026/02",
+  lgdNotice: "https://dolinasamy.pl/nabor-nr-20906adsgrantyefs.html",
+  retention:
+    "Dokumentację projektu przechowujemy podczas realizacji zadania oraz przez 5 lat, licząc od 31 grudnia roku, w którym zatwierdzono końcowy wniosek LGD o płatność (§ 6 ust. 1 lit. f umowy o powierzenie grantu z 9 listopada 2026 r.). Bieg terminu może zostać wstrzymany albo przerwany w przypadkach wskazanych w umowie.",
+  lgdPrivacy: [
+    "Stowarzyszenie Lokalna Grupa Działania Dolina Samy, ul. Szamotulska 7, 62-090 Cerekwica, jest odrębnym administratorem danych udostępnianych przez Fundację w ramach projektu „Aktywizacja społeczna w Dolinie Samy” (FEWP.09.06-IZ.00-0084/24). W sprawach danych osobowych można napisać na biuro@dolinasamy.pl lub na adres biura LGD.",
+    "LGD otrzymuje od UNICK ACADEMY FOUNDATION dane identyfikacyjne i kontaktowe w zakresie wymaganym w projekcie, informacje o spełnianiu warunków uczestnictwa oraz dane dotyczące udzielonego wsparcia i udziału w zajęciach. Podstawą przetwarzania jest obowiązek prawny związany z realizacją i rozliczaniem programu (art. 6 ust. 1 lit. c RODO i ustawa wdrożeniowa z 28 kwietnia 2022 r.). Dane służą dokumentowaniu wsparcia, rozliczeniu, monitorowaniu, ewaluacji, kontroli i archiwizacji.",
+    "W niezbędnym zakresie odbiorcami mogą być instytucje wdrażające i kontrolujące program oraz podmioty świadczące na rzecz LGD usługi techniczne lub wykonujące badania, kontrole i ewaluację. Dane są przechowywane przez czas potrzebny do rozliczenia programu i wymaganej archiwizacji. Okres może się wydłużyć w związku z postępowaniem lub dochodzeniem roszczeń.",
+    "Do LGD można wystąpić o dostęp do danych, ich sprostowanie lub ograniczenie przetwarzania, a także o usunięcie danych, gdy pozwalają na to przepisy. Skargę można złożyć do Prezesa Urzędu Ochrony Danych Osobowych.",
+  ].join("\n\n"),
+  providerNotice:
+    "Fundacja korzysta z Vercel do utrzymania formularza, Supabase do zapisu danych i Resend do wysyłki maili oraz umów. Usługi te mogą wiązać się z przekazaniem danych poza Europejski Obszar Gospodarczy. Informacje o stosowanych zabezpieczeniach, w tym standardowych klauzulach umownych, oraz o możliwości otrzymania ich kopii można uzyskać pod adresem hello@unick-academy.pl.",
   returnEmail: "hello@unick-academy.pl",
   ready: false,
 };
@@ -32,6 +39,7 @@ export const SETTINGS_DEFAULT: ContractSettings = {
 /** Shared copy shown before submission and frozen with each invitation and PDF. */
 export function contractDocuments(
   settings: ContractSettings = SETTINGS_DEFAULT,
+  { paperOnly = false } = {},
 ): ContractDocuments {
   return {
     version: CONTRACT_VERSION,
@@ -51,12 +59,16 @@ export function contractDocuments(
       "Fundacja przekazuje harmonogram i informuje o zmianach. Zmiany terminu lub miejsca pozostają zgodne z zasadami projektu. Odbiór dziecka, osoby upoważnione i ewentualny samodzielny powrót uzgadnia się osobno przed zajęciami; ta umowa nie upoważnia do wycieczek lub transportu dziecka.",
       "Potrzeby dostępności można zgłosić bezpośrednio Fundacji. Nie trzeba podawać diagnozy w formularzu. Fundacja uzgadnia potrzebne dostosowania indywidualnie i udostępnia standardy ochrony małoletnich w miejscu zajęć oraz na żądanie rodzica.",
       "Umowa nie obejmuje zgody na publikację wizerunku, głosu ani prac uczestnika, marketing, newsletter lub przekazywanie materiałów do narzędzi AI. Publikacja wymaga osobnego uzgodnienia i, gdy jest wymagana, odrębnej dobrowolnej zgody. Odmowa nie wpływa na udział w zajęciach.",
-      "Wypełnienie formularza zapisuje dane i przygotowuje dokument. Nie zastępuje podpisów własnoręcznych wymaganych w tym procesie. Umowę podpisuje pełnoletni uczestnik albo rodzic/opiekun prawny oraz upoważniony przedstawiciel Fundacji. Po wygenerowaniu dokument należy wydrukować i podpisać, przesłać czytelny skan na adres wskazany przy pobieraniu, a papierowy oryginał dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela. Samo pobranie PDF nie kończy kwalifikacji.",
+      paperOnly
+        ? "Umowę podpisuje pełnoletni uczestnik albo rodzic lub opiekun prawny oraz upoważniony przedstawiciel Fundacji. Umowę otrzymaną na e-mail należy wydrukować, podpisać i dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela."
+        : "Wypełnienie formularza zapisuje dane i przygotowuje dokument. Nie zastępuje podpisów własnoręcznych wymaganych w tym procesie. Umowę podpisuje pełnoletni uczestnik albo rodzic/opiekun prawny oraz upoważniony przedstawiciel Fundacji. Po wygenerowaniu dokument należy wydrukować i podpisać, przesłać czytelny skan na adres wskazany przy pobieraniu, a papierowy oryginał dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela. Samo pobranie PDF nie kończy kwalifikacji.",
     ],
     privacy: [
       "Administratorem danych zbieranych przez ten formularz jest UNICK ACADEMY FOUNDATION, ul. Nowa 23, Rumianek, 62-080 Tarnowo Podgórne, KRS 0001212961, NIP 7812102071, REGON 543545058. Sprawy dotyczące danych: hello@unick-academy.pl.",
       "Dane służą przygotowaniu i wykonaniu umowy, organizacji udziału, kontaktowi z rodziną, dokumentowaniu i rozliczeniu projektu oraz obowiązkom archiwizacji. Dane osoby będącej stroną umowy przetwarzamy w zakresie niezbędnym na podstawie art. 6 ust. 1 lit. b RODO. Obowiązkowa dokumentacja projektu jest przetwarzana na podstawie art. 6 ust. 1 lit. c RODO w związku z właściwymi przepisami ustawy wdrożeniowej z 28 kwietnia 2022 r. Obsługa spraw organizacyjnych przedstawiciela i ochrona roszczeń — w niezbędnym zakresie na podstawie art. 6 ust. 1 lit. f RODO. Potwierdzenie przeczytania informacji nie jest zgodą marketingową.",
-      "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, gminę i miejscowość, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument; nie jest zapisywana z umową ani eksportowana do kontaktów. Nie zbieramy PESEL-u, numeru dowodu, dokładnego adresu dziecka ani diagnozy.",
+      paperOnly
+        ? "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, adres zamieszkania, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument. Nie zapisujemy daty urodzenia z umową ani nie zbieramy PESEL-u, numeru dowodu lub diagnozy."
+        : "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, gminę i miejscowość, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument; nie jest zapisywana z umową ani eksportowana do kontaktów. Nie zbieramy PESEL-u, numeru dowodu, dokładnego adresu dziecka ani diagnozy.",
       "Odbiorcami są upoważnione osoby Fundacji, dostawcy utrzymania strony i przechowywania danych na podstawie odpowiednich umów oraz LGD Dolina Samy, Województwo Wielkopolskie i uprawnione instytucje w zakresie koniecznym do realizacji i kontroli projektu. Informacje tych administratorów są udostępnione poniżej. Dane nie służą profilowaniu, automatycznemu przyjęciu ani marketingowi.",
       "Dokumenty przechowujemy przez okres realizacji i wymaganej archiwizacji wynikający z umowy grantowej oraz przepisów programu; upływ okresu może zostać przedłużony przez kontrolę lub postępowanie. Szczegółowy okres i podstawa jego liczenia są wskazane w informacji projektowej Fundacji przekazanej z dokumentami.",
       ...(settings.retention ? [settings.retention] : []),
@@ -66,6 +78,7 @@ export function contractDocuments(
     lgdNotice: settings.lgdNotice,
     lgdPrivacy: settings.lgdPrivacy,
     returnEmail: settings.returnEmail,
+    ...(paperOnly && { paperOnly: true }),
     regionalNotice: "/foundation/contracts/informacja-wojewodztwa.pdf",
   };
 }
@@ -93,7 +106,7 @@ export function draftContractDocuments(
   documents.lgdNotice ||=
     "https://dolinasamy.pl/nabor-nr-20906adsgrantyefs.html";
   documents.terms.unshift(
-    "To wersja do sprawdzenia. Numer umowy grantowej i brakujące informacje projektu Fundacja uzupełni przed przekazaniem ostatecznego pakietu do podpisu. Potwierdzenie terminu i zapis danych w tej wersji nie oznaczają podpisania umowy.",
+    "To wersja do sprawdzenia. Fundacja uzupełni brakujące informacje przed przekazaniem ostatecznego pakietu do podpisu. Potwierdzenie terminu i zapis danych w tej wersji nie oznaczają podpisania umowy.",
   );
   documents.privacy.push(
     "Dokument jest przygotowywany do uzupełnienia. Fundacja udostępni pełny zestaw informacji projektowych wraz z ostateczną wersją. Dane w formularzu przetwarzamy w celu kontaktu, potwierdzenia terminu i przygotowania dokumentów; pytania i żądania dotyczące danych można kierować na hello@unick-academy.pl.",
