@@ -39,7 +39,12 @@ export default function ConfirmationForm({ groups, documents }: {
     try {
       const response = await fetch("/api/foundation-contract/public-confirmation", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, form, code }),
+        body: JSON.stringify({ action, form: action === "code" ? {
+          participantFirstName: form.participantFirstName,
+          participantLastName: form.participantLastName,
+          email: form.email,
+          groupId: form.groupId,
+        } : form, code }),
       });
       const body = await response.json();
       if (!response.ok) {
