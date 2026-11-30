@@ -85,9 +85,10 @@ export async function POST(request: NextRequest) {
 
     const documents = contractDocuments(settings, { paperOnly: true });
     const snapshot: ContractInvitation = { ...invitation, documents };
+    const generatedAt = new Date();
     const today = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit",
-    }).format(new Date());
+    }).format(generatedAt);
     const { groupId, address, ...fields } = input.data.form;
     // The verified code replaces the individual link; validators still share the same schema.
     const token = "0".repeat(43);
@@ -102,7 +103,7 @@ export async function POST(request: NextRequest) {
     }, snapshot, today);
     if (!details.ok) return json({ error: details.error }, 400);
 
-    const pdf = Buffer.from(await generateContractPdf(participant.data, snapshot, today));
+    const pdf = Buffer.from(await generateContractPdf(participant.data, snapshot, generatedAt.toISOString()));
     const { data: submissionId, error: save } = await db.rpc("foundation_save_public_confirmation", {
       p_invite: invitation.id, p_hash, p_group: groupId,
       p_participant: participant.data, p_details: details.data,

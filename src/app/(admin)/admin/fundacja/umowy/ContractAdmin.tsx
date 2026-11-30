@@ -349,11 +349,11 @@ export default function ContractAdmin({
                   ? "Oryginał otrzymany"
                   : "Oczekujemy papierowego oryginału"}
               </p>
-              <p>
+              {(row.scan_received_at || !row.snapshot.documents.paperOnly) && <p>
                 {row.scan_received_at
                   ? "Skan otrzymany"
                   : "Oczekujemy skanu e-mailem"}
-              </p>
+              </p>}
               <div className="mt-3 flex flex-wrap gap-4">
                 <Link
                   prefetch={false}
@@ -362,7 +362,7 @@ export default function ContractAdmin({
                 >
                   Pobierz umowę PDF
                 </Link>
-                {!row.scan_received_at && (
+                {!row.scan_received_at && !row.snapshot.documents.paperOnly && (
                   <button
                     disabled={busy}
                     className="text-teal-800 underline"
