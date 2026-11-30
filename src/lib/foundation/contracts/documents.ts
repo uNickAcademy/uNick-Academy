@@ -32,6 +32,7 @@ export const SETTINGS_DEFAULT: ContractSettings = {
 /** Shared copy shown before submission and frozen with each invitation and PDF. */
 export function contractDocuments(
   settings: ContractSettings = SETTINGS_DEFAULT,
+  { paperOnly = false } = {},
 ): ContractDocuments {
   return {
     version: CONTRACT_VERSION,
@@ -51,12 +52,16 @@ export function contractDocuments(
       "Fundacja przekazuje harmonogram i informuje o zmianach. Zmiany terminu lub miejsca pozostają zgodne z zasadami projektu. Odbiór dziecka, osoby upoważnione i ewentualny samodzielny powrót uzgadnia się osobno przed zajęciami; ta umowa nie upoważnia do wycieczek lub transportu dziecka.",
       "Potrzeby dostępności można zgłosić bezpośrednio Fundacji. Nie trzeba podawać diagnozy w formularzu. Fundacja uzgadnia potrzebne dostosowania indywidualnie i udostępnia standardy ochrony małoletnich w miejscu zajęć oraz na żądanie rodzica.",
       "Umowa nie obejmuje zgody na publikację wizerunku, głosu ani prac uczestnika, marketing, newsletter lub przekazywanie materiałów do narzędzi AI. Publikacja wymaga osobnego uzgodnienia i, gdy jest wymagana, odrębnej dobrowolnej zgody. Odmowa nie wpływa na udział w zajęciach.",
-      "Wypełnienie formularza zapisuje dane i przygotowuje dokument. Nie zastępuje podpisów własnoręcznych wymaganych w tym procesie. Umowę podpisuje pełnoletni uczestnik albo rodzic/opiekun prawny oraz upoważniony przedstawiciel Fundacji. Po wygenerowaniu dokument należy wydrukować i podpisać, przesłać czytelny skan na adres wskazany przy pobieraniu, a papierowy oryginał dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela. Samo pobranie PDF nie kończy kwalifikacji.",
+      paperOnly
+        ? "Umowę podpisuje pełnoletni uczestnik albo rodzic lub opiekun prawny oraz upoważniony przedstawiciel Fundacji. Umowę otrzymaną na e-mail należy wydrukować, podpisać i dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela."
+        : "Wypełnienie formularza zapisuje dane i przygotowuje dokument. Nie zastępuje podpisów własnoręcznych wymaganych w tym procesie. Umowę podpisuje pełnoletni uczestnik albo rodzic/opiekun prawny oraz upoważniony przedstawiciel Fundacji. Po wygenerowaniu dokument należy wydrukować i podpisać, przesłać czytelny skan na adres wskazany przy pobieraniu, a papierowy oryginał dostarczyć na pierwsze zajęcia. Fundacja weryfikuje dokumenty i przekazuje rodzinie egzemplarz podpisany przez jej przedstawiciela. Samo pobranie PDF nie kończy kwalifikacji.",
     ],
     privacy: [
       "Administratorem danych zbieranych przez ten formularz jest UNICK ACADEMY FOUNDATION, ul. Nowa 23, Rumianek, 62-080 Tarnowo Podgórne, KRS 0001212961, NIP 7812102071, REGON 543545058. Sprawy dotyczące danych: hello@unick-academy.pl.",
       "Dane służą przygotowaniu i wykonaniu umowy, organizacji udziału, kontaktowi z rodziną, dokumentowaniu i rozliczeniu projektu oraz obowiązkom archiwizacji. Dane osoby będącej stroną umowy przetwarzamy w zakresie niezbędnym na podstawie art. 6 ust. 1 lit. b RODO. Obowiązkowa dokumentacja projektu jest przetwarzana na podstawie art. 6 ust. 1 lit. c RODO w związku z właściwymi przepisami ustawy wdrożeniowej z 28 kwietnia 2022 r. Obsługa spraw organizacyjnych przedstawiciela i ochrona roszczeń — w niezbędnym zakresie na podstawie art. 6 ust. 1 lit. f RODO. Potwierdzenie przeczytania informacji nie jest zgodą marketingową.",
-      "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, gminę i miejscowość, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument; nie jest zapisywana z umową ani eksportowana do kontaktów. Nie zbieramy PESEL-u, numeru dowodu, dokładnego adresu dziecka ani diagnozy.",
+      paperOnly
+        ? "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, adres zamieszkania, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument. Nie zapisujemy daty urodzenia z umową ani nie zbieramy PESEL-u, numeru dowodu lub diagnozy."
+        : "Zapisujemy dane uczestnika, wiek na dzień pierwszego wsparcia, gminę i miejscowość, dane osoby podpisującej, telefon, e-mail oraz potwierdzenia. Data urodzenia służy wyłącznie wyliczeniu wieku i sprawdzeniu, kto podpisuje dokument; nie jest zapisywana z umową ani eksportowana do kontaktów. Nie zbieramy PESEL-u, numeru dowodu, dokładnego adresu dziecka ani diagnozy.",
       "Odbiorcami są upoważnione osoby Fundacji, dostawcy utrzymania strony i przechowywania danych na podstawie odpowiednich umów oraz LGD Dolina Samy, Województwo Wielkopolskie i uprawnione instytucje w zakresie koniecznym do realizacji i kontroli projektu. Informacje tych administratorów są udostępnione poniżej. Dane nie służą profilowaniu, automatycznemu przyjęciu ani marketingowi.",
       "Dokumenty przechowujemy przez okres realizacji i wymaganej archiwizacji wynikający z umowy grantowej oraz przepisów programu; upływ okresu może zostać przedłużony przez kontrolę lub postępowanie. Szczegółowy okres i podstawa jego liczenia są wskazane w informacji projektowej Fundacji przekazanej z dokumentami.",
       ...(settings.retention ? [settings.retention] : []),
@@ -66,6 +71,7 @@ export function contractDocuments(
     lgdNotice: settings.lgdNotice,
     lgdPrivacy: settings.lgdPrivacy,
     returnEmail: settings.returnEmail,
+    ...(paperOnly && { paperOnly: true }),
     regionalNotice: "/foundation/contracts/informacja-wojewodztwa.pdf",
   };
 }

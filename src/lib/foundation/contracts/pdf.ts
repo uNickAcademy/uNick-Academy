@@ -171,7 +171,9 @@ export async function generateContractPdf(
       "Proszę Fundację o indywidualny kontakt w sprawie dostępności zajęć; nie przekazuję diagnozy w tym formularzu.",
     );
   text(
-    `Podpisany skan całego pakietu prześlij na ${invite.documents.returnEmail || invite.documents.contact}. Oryginał dostarcz na pierwsze zajęcia. W załączniku LGD zaznacz potrzeby dostępności albo „Nie dotyczy”.`,
+    invite.documents.paperOnly
+      ? "Wydrukuj i podpisz umowę. Podpisany oryginał przynieś na pierwsze zajęcia. W załączniku LGD zaznacz potrzeby dostępności albo „Nie dotyczy”."
+      : `Podpisany skan całego pakietu prześlij na ${invite.documents.returnEmail || invite.documents.contact}. Oryginał dostarcz na pierwsze zajęcia. W załączniku LGD zaznacz potrzeby dostępności albo „Nie dotyczy”.`,
     9,
   );
   signatures();
