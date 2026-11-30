@@ -21,11 +21,17 @@ export const settingsSchema = z
 export type ContractSettings = z.infer<typeof settingsSchema>;
 export const SETTINGS_DEFAULT: ContractSettings = {
   grantNumber: "2/09.06/EFS+/2026/02",
-  lgdNotice: "",
+  lgdNotice: "https://dolinasamy.pl/nabor-nr-20906adsgrantyefs.html",
   retention:
     "Dokumentację projektu przechowujemy podczas realizacji zadania oraz przez 5 lat, licząc od 31 grudnia roku, w którym zatwierdzono końcowy wniosek LGD o płatność (§ 6 ust. 1 lit. f umowy o powierzenie grantu z 9 listopada 2026 r.). Bieg terminu może zostać wstrzymany albo przerwany w przypadkach wskazanych w umowie.",
-  lgdPrivacy: "",
-  providerNotice: "",
+  lgdPrivacy: [
+    "Stowarzyszenie Lokalna Grupa Działania Dolina Samy, ul. Szamotulska 7, 62-090 Cerekwica, jest odrębnym administratorem danych udostępnianych przez Fundację w ramach projektu „Aktywizacja społeczna w Dolinie Samy” (FEWP.09.06-IZ.00-0084/24). W sprawach danych osobowych można napisać na biuro@dolinasamy.pl lub na adres biura LGD.",
+    "LGD otrzymuje od UNICK ACADEMY FOUNDATION dane identyfikacyjne i kontaktowe w zakresie wymaganym w projekcie, informacje o spełnianiu warunków uczestnictwa oraz dane dotyczące udzielonego wsparcia i udziału w zajęciach. Podstawą przetwarzania jest obowiązek prawny związany z realizacją i rozliczaniem programu (art. 6 ust. 1 lit. c RODO i ustawa wdrożeniowa z 28 kwietnia 2022 r.). Dane służą dokumentowaniu wsparcia, rozliczeniu, monitorowaniu, ewaluacji, kontroli i archiwizacji.",
+    "W niezbędnym zakresie odbiorcami mogą być instytucje wdrażające i kontrolujące program oraz podmioty świadczące na rzecz LGD usługi techniczne lub wykonujące badania, kontrole i ewaluację. Dane są przechowywane przez czas potrzebny do rozliczenia programu i wymaganej archiwizacji. Okres może się wydłużyć w związku z postępowaniem lub dochodzeniem roszczeń.",
+    "Do LGD można wystąpić o dostęp do danych, ich sprostowanie lub ograniczenie przetwarzania, a także o usunięcie danych, gdy pozwalają na to przepisy. Skargę można złożyć do Prezesa Urzędu Ochrony Danych Osobowych.",
+  ].join("\n\n"),
+  providerNotice:
+    "Fundacja korzysta z Vercel do utrzymania formularza, Supabase do zapisu danych i Resend do wysyłki maili oraz umów. Usługi te mogą wiązać się z przekazaniem danych poza Europejski Obszar Gospodarczy. Informacje o stosowanych zabezpieczeniach, w tym standardowych klauzulach umownych, oraz o możliwości otrzymania ich kopii można uzyskać pod adresem hello@unick-academy.pl.",
   returnEmail: "hello@unick-academy.pl",
   ready: false,
 };

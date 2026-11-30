@@ -180,7 +180,7 @@ export async function generateContractPdf(
   newPage();
   heading("Informacja o przetwarzaniu danych");
   invite.documents.privacy.forEach((textValue) => text(textValue, 9));
-  text(`Informacja LGD: ${invite.documents.lgdNotice}`, 8);
+  text(`Dokumenty naboru LGD: ${invite.documents.lgdNotice}`, 8);
   text(
     `Informacja Województwa Wielkopolskiego: ${invite.documents.regionalNotice}`,
     8,
@@ -195,8 +195,9 @@ export async function generateContractPdf(
   );
   if (invite.documents.lgdPrivacy) {
     newPage();
-    heading("Informacja LGD Dolina Samy");
-    text(invite.documents.lgdPrivacy, 9);
+    heading("Informacja o danych przekazywanych LGD Dolina Samy");
+    for (const paragraph of invite.documents.lgdPrivacy.split(/\n\s*\n/))
+      text(paragraph, 9);
   }
   await appendLgdForm(doc, font, data, invite);
   const regional = await PDFDocument.load(

@@ -118,8 +118,12 @@ export default function ConfirmationForm({ groups, documents }: {
         <details className="rounded-lg border p-4">
           <summary className="cursor-pointer">Warunki udziału i informacje o danych</summary>
           <div className="mt-3 space-y-3 text-sm">
-            {[...documents.terms, ...documents.privacy, documents.lgdPrivacy].filter(Boolean).map((item, i) => <p key={i}>{item}</p>)}
-            <p><a className="underline" href={documents.lgdNotice}>Informacja LGD</a></p>
+            {[...documents.terms, ...documents.privacy].map((item, i) => <p key={i}>{item}</p>)}
+            {documents.lgdPrivacy && <>
+              <h2 className="font-semibold">Informacja o danych przekazywanych LGD Dolina Samy</h2>
+              <p className="whitespace-pre-line">{documents.lgdPrivacy}</p>
+            </>}
+            <p><a className="underline" href={documents.lgdNotice}>Dokumenty naboru LGD</a></p>
             <p><a className="underline" href={documents.regionalNotice}>Informacja Województwa Wielkopolskiego</a></p>
           </div>
         </details>
