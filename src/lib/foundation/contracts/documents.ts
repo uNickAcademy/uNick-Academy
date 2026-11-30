@@ -20,9 +20,10 @@ export const settingsSchema = z
   .strict();
 export type ContractSettings = z.infer<typeof settingsSchema>;
 export const SETTINGS_DEFAULT: ContractSettings = {
-  grantNumber: "",
+  grantNumber: "2/09.06/EFS+/2026/02",
   lgdNotice: "",
-  retention: "",
+  retention:
+    "Dokumentację projektu przechowujemy podczas realizacji zadania oraz przez 5 lat, licząc od 31 grudnia roku, w którym zatwierdzono końcowy wniosek LGD o płatność (§ 6 ust. 1 lit. f umowy o powierzenie grantu z 9 listopada 2026 r.). Bieg terminu może zostać wstrzymany albo przerwany w przypadkach wskazanych w umowie.",
   lgdPrivacy: "",
   providerNotice: "",
   returnEmail: "hello@unick-academy.pl",
@@ -99,7 +100,7 @@ export function draftContractDocuments(
   documents.lgdNotice ||=
     "https://dolinasamy.pl/nabor-nr-20906adsgrantyefs.html";
   documents.terms.unshift(
-    "To wersja do sprawdzenia. Numer umowy grantowej i brakujące informacje projektu Fundacja uzupełni przed przekazaniem ostatecznego pakietu do podpisu. Potwierdzenie terminu i zapis danych w tej wersji nie oznaczają podpisania umowy.",
+    "To wersja do sprawdzenia. Fundacja uzupełni brakujące informacje przed przekazaniem ostatecznego pakietu do podpisu. Potwierdzenie terminu i zapis danych w tej wersji nie oznaczają podpisania umowy.",
   );
   documents.privacy.push(
     "Dokument jest przygotowywany do uzupełnienia. Fundacja udostępni pełny zestaw informacji projektowych wraz z ostateczną wersją. Dane w formularzu przetwarzamy w celu kontaktu, potwierdzenia terminu i przygotowania dokumentów; pytania i żądania dotyczące danych można kierować na hello@unick-academy.pl.",
