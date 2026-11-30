@@ -1,3 +1,15 @@
+## Wspólny formularz i umowa PDF (30.11.2026)
+
+Adres `/uczestnictwo/potwierdz` udostępnia grupy z aktywnych, wysłanych zaproszeń kampanii. Wybór grupy nie zmienia przydziału: serwer dopasowuje grupę, imię i nazwisko oraz adres e-mail do istniejącego zaproszenia. Prośba o kod przekazuje tylko te cztery pola. Dopiero potwierdzenie kodu przesyła komplet danych.
+
+Kod jest ważny 15 minut, można go ponowić po 5 minutach, a pięć błędnych prób blokuje sprawdzenie. Baza zapisuje atomowo odpowiedź „tak”, dane do panelu i niezmienny PDF. Ponowienie nie tworzy kolejnej umowy. Resend wysyła zapisany pakiet z kluczem idempotencji; błąd wysyłki pozwala ponowić tym samym kodem. Rodzina drukuje, podpisuje i przynosi oryginał na pierwsze zajęcia. Pakiet zawiera umowę, informacje o danych, uzupełniony formularz LGD i informację Województwa. Indywidualne linki zachowują dotychczasowe działanie.
+
+Wymagana migracja tego wydania: `20261130180000_foundation_public_confirmation.sql`. Tabela kodów i RPC są dostępne wyłącznie dla `service_role`. Generator wymaga ustawień `foundation_contract_settings` z `ready=true` i kompletem przygotowanych informacji projektowych; domyślne `ready=false` zabezpiecza niekonfigurowane środowiska. Wymagane zmienne serwera: `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, publiczny URL i klucz Supabase. Pliki generatora są ujęte w śladzie funkcji Vercel.
+
+Kontrola regresji żądania kodu: `node tests/foundation-public-confirmation.cjs`. Pozostałe kontrole: testy potwierdzeń, umów/PDF i bazy, TypeScript, lint, build oraz próba przeglądarka → kod e-mail → panel → otrzymany PDF. Dalsze kanały potwierdzenia powinny korzystać z tych samych walidatorów i atomowego zapisu, zachowując historię dokumentu.
+
+---
+
 ## Zmiana odpowiedzi o terminie (21.11.2026)
 
 Przycisk „Zmień odpowiedź dotyczącą terminu” działa również po wcześniejszym potwierdzeniu lub zapisaniu danych. Odpowiedź „Nie, termin mi nie odpowiada — proszę o kontakt” zapisuje opcjonalną wiadomość i wyświetla potwierdzenie bez żądania danych. W panelu potwierdzeń widać aktualną odpowiedź, wiadomość rodzica i liczbę próśb o kontakt. Wysłane linki działają dalej; zmiana formularza nie wysyła kolejnych maili.
@@ -48,13 +60,3 @@ Materiały LGD: https://dolinasamy.pl/nabor-nr-20906adsgrantyefs.html — pakiet
 Zastosować wyłącznie migracje `foundation_participant_contracts` oraz `foundation_confirmation_responses` z tego wydania. Nie uruchamiać automatycznie innych zaległych migracji repozytorium. Pliki PDF/fonty są jawnie dodane do śladu funkcji Vercel.
 
 Sprawdzenia: `node tests/foundation-contracts.cjs`, `node tests/foundation-contract-database.mjs` (PGlite w `PGLITE_MODULE`), TypeScript, lint zmienionych tras i komponentów, produkcyjny build oraz wizualny przegląd PDF. PGlite weryfikuje RLS, blokadę bez potwierdzenia terminu, niezmienność odpowiedzi, powtórzenia, odwołanie/wygaśnięcie, oddzielenie skanu od oryginału i limit 12 miejsc.
-## Wspólny formularz i umowa PDF (30.11.2026)
-
-Adres `/uczestnictwo/potwierdz` udostępnia grupy z aktywnych, wysłanych zaproszeń kampanii. Wybór grupy nie zmienia przydziału: serwer dopasowuje grupę, imię i nazwisko oraz adres e-mail do istniejącego zaproszenia. Prośba o kod przekazuje tylko te cztery pola. Dopiero potwierdzenie kodu przesyła komplet danych.
-
-Kod jest ważny 15 minut, można go ponowić po 5 minutach, a pięć błędnych prób blokuje sprawdzenie. Baza zapisuje atomowo odpowiedź „tak”, dane do panelu i niezmienny PDF. Ponowienie nie tworzy kolejnej umowy. Resend wysyła zapisany pakiet z kluczem idempotencji; błąd wysyłki pozwala ponowić tym samym kodem. Rodzina drukuje, podpisuje i przynosi oryginał na pierwsze zajęcia. Pakiet zawiera umowę, informacje o danych, uzupełniony formularz LGD i informację Województwa. Indywidualne linki zachowują dotychczasowe działanie.
-
-Wymagana migracja tego wydania: `20261130180000_foundation_public_confirmation.sql`. Tabela kodów i RPC są dostępne wyłącznie dla `service_role`. Generator wymaga ustawień `foundation_contract_settings` z `ready=true` i kompletem przygotowanych informacji projektowych; domyślne `ready=false` zabezpiecza niekonfigurowane środowiska. Wymagane zmienne serwera: `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, publiczny URL i klucz Supabase. Pliki generatora są ujęte w śladzie funkcji Vercel.
-
-Kontrola regresji żądania kodu: `node tests/foundation-public-confirmation.cjs`. Pozostałe kontrole: testy potwierdzeń, umów/PDF i bazy, TypeScript, lint, build oraz próba przeglądarka → kod e-mail → panel → otrzymany PDF. Dalsze kanały potwierdzenia powinny korzystać z tych samych walidatorów i atomowego zapisu, zachowując historię dokumentu.
-
