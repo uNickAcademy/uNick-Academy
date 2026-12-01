@@ -10,7 +10,7 @@ const fields = [
   { name: "participantLastName", label: "Nazwisko uczestnika" },
   { name: "birthDate", label: "Data urodzenia", type: "date" },
   { name: "town", label: "Miejscowość zamieszkania" },
-  { name: "address", label: "Adres zamieszkania uczestnika" },
+  { name: "address", label: "Adres zamieszkania uczestnika", placeholder: "Ulica i numer, kod pocztowy, miejscowość" },
   { name: "signerFirstName", label: "Imię osoby podpisującej" },
   { name: "signerLastName", label: "Nazwisko osoby podpisującej" },
   { name: "email", label: "Adres e-mail użyty przy zgłoszeniu", type: "email" },
@@ -87,12 +87,12 @@ export default function ConfirmationForm({ groups, documents }: {
           </select>
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
-          {fields.map(({ name, label, type }) => (
+          {fields.map(({ name, label, type, placeholder }) => (
             <label key={name} className="block">
               {label}
-              <input required name={name} type={type || "text"} className={fieldClass}
+              <input required name={name} type={type || "text"} placeholder={placeholder} className={fieldClass}
                 maxLength={name === "address" ? 500 : name === "email" ? 180 : 100}
-                autoComplete={type === "email" || type === "tel" ? type : "off"} />
+                autoComplete={name === "address" ? "street-address" : type === "email" || type === "tel" ? type : "off"} />
             </label>
           ))}
           <label className="block">

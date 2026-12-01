@@ -103,10 +103,11 @@ export async function POST(request: NextRequest) {
     }, snapshot, today);
     if (!details.ok) return json({ error: details.error }, 400);
 
-    const pdf = Buffer.from(await generateContractPdf(participant.data, snapshot, generatedAt.toISOString()));
+    const participantData = { ...participant.data, address: details.data.address };
+    const pdf = Buffer.from(await generateContractPdf(participantData, snapshot, generatedAt.toISOString()));
     const { data: submissionId, error: save } = await db.rpc("foundation_save_public_confirmation", {
       p_invite: invitation.id, p_hash, p_group: groupId,
-      p_participant: participant.data, p_details: details.data,
+      p_participant: participantData, p_details: details.data,
       p_snapshot: snapshot, p_pdf: pdf.toString("base64"), p_sha: createHash("sha256").update(pdf).digest("hex"),
     });
     if (save || !submissionId) return json({ error: saveError }, 503);

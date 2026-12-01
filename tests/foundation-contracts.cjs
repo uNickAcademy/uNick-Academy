@@ -18,5 +18,24 @@ assert.equal(documents.draftContractDocuments({...documents.SETTINGS_DEFAULT,gra
 assert.ok(documents.SETTINGS_DEFAULT.retention.includes('od 31 grudnia'));
 assert.equal(documents.configurationIssue(documents.SETTINGS_DEFAULT)!==null,true);
 assert.equal(documents.configurationIssue({...documents.SETTINGS_DEFAULT,ready:true}),null);
-async function main(){const bytes=await pdf.generateContractPdf(result.data,invite,'2026-11-13T20:00:00Z');assert.ok(bytes.subarray(0,4).toString()==='%PDF');const {PDFDocument}=require('pdf-lib');const parsed=await PDFDocument.load(bytes);assert.ok(parsed.getPageCount()>=2);if(process.env.CONTRACT_TEST_OUTPUT){fs.mkdirSync(process.env.CONTRACT_TEST_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.CONTRACT_TEST_OUTPUT,'Przykladowa-umowa-DANE-FIKCYJNE.pdf'),bytes);fs.writeFileSync(path.join(process.env.CONTRACT_TEST_OUTPUT,'Przykladowe-kontakty-DANE-FIKCYJNE.csv'),model.contactsCsv([{id:'test',created_at:'2026-11-13',snapshot:invite,participant:result.data,signed_at:null}]));}console.log('OK: 15 invalid submissions, adulthood birthday, assigned participant, transient birth date, CSV safety, PDF '+parsed.getPageCount()+' pages')}
+async function main() {
+  const bytes = await pdf.generateContractPdf(result.data, invite, '2026-11-13T20:00:00Z');
+  assert.equal(bytes.subarray(0, 4).toString(), '%PDF');
+  const { PDFDocument } = require('pdf-lib');
+  const parsed = await PDFDocument.load(bytes);
+  assert.ok(parsed.getPageCount() >= 2);
+  const publicInvite = { ...invite, documents: documents.contractDocuments({ ...documents.SETTINGS_DEFAULT, ready: true }, { paperOnly: true }) };
+  const publicParticipant = { ...result.data, address: 'ul. Długa Testowa 123/45, 62-090 Rokietnica' };
+  const publicBytes = await pdf.generateContractPdf(publicParticipant, publicInvite, '2026-11-30T19:30:00Z');
+  const publicPacket = await PDFDocument.load(publicBytes);
+  assert.ok(publicPacket.getPageCount() >= 8);
+  assert.equal(publicInvite.documents.paperOnly, true);
+  if (process.env.CONTRACT_TEST_OUTPUT) {
+    fs.mkdirSync(process.env.CONTRACT_TEST_OUTPUT, { recursive: true });
+    fs.writeFileSync(path.join(process.env.CONTRACT_TEST_OUTPUT, 'Przykladowa-umowa-DANE-FIKCYJNE.pdf'), bytes);
+    fs.writeFileSync(path.join(process.env.CONTRACT_TEST_OUTPUT, 'Wspolny-formularz-umowa-DANE-FIKCYJNE.pdf'), publicBytes);
+    fs.writeFileSync(path.join(process.env.CONTRACT_TEST_OUTPUT, 'Przykladowe-kontakty-DANE-FIKCYJNE.csv'), model.contactsCsv([{ id: 'test', created_at: '2026-11-13', snapshot: invite, participant: result.data, signed_at: null }]));
+  }
+  console.log('OK: invalid submissions, adulthood birthday, assigned participant, transient birth date, CSV safety, legacy PDF ' + parsed.getPageCount() + ' pages; public paper packet with address ' + publicPacket.getPageCount() + ' pages');
+}
 main().catch(e=>{console.error(e);process.exit(1)})

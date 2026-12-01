@@ -12,7 +12,7 @@ export function contractNumber(invite: Pick<ContractInvitation, "id">) {
 let assets: Promise<Buffer[]> | undefined;
 function loadAssets() {
   return (assets ??= Promise.all(
-    ["NotoSans-Regular.ttf", "belka.png", "lgd.png"].map((file) =>
+    ["NotoSans-Regular.ttf", "belka.png", "lgd.png", "foundation-logo.png"].map((file) =>
       readFile(path.join(process.cwd(), "assets/foundation-contract", file)),
     ),
   ));
@@ -24,16 +24,18 @@ export async function generateContractPdf(
 ) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const [fontBytes, fundingBytes, lgdBytes] = await loadAssets();
+  const [fontBytes, fundingBytes, lgdBytes, foundationBytes] = await loadAssets();
   const font = await doc.embedFont(fontBytes, { subset: true });
   const funding = await doc.embedPng(fundingBytes),
-    lgd = await doc.embedPng(lgdBytes);
+    lgd = await doc.embedPng(lgdBytes),
+    foundation = await doc.embedPng(foundationBytes);
   let page: PDFPage,
     y = 0;
   const left = 44,
     right = 551,
     width = right - left;
   const ink = rgb(0.15, 0.23, 0.2);
+  const contentBottom = 106;
   const newPage = () => {
     page = doc.addPage([595.28, 841.89]);
     y = 723;
@@ -43,11 +45,17 @@ export async function generateContractPdf(
       width: 507,
       height: (507 * funding.height) / funding.width,
     });
+    page.drawImage(foundation, {
+      x: left,
+      y: 42,
+      width: 85,
+      height: (85 * foundation.height) / foundation.width,
+    });
     page.drawImage(lgd, {
-      x: 492,
-      y: 742,
-      width: 59,
-      height: (59 * lgd.height) / lgd.width,
+      x: right - 70,
+      y: 42,
+      width: 70,
+      height: (70 * lgd.height) / lgd.width,
     });
     page.drawText(`Kreatorzy Przyszłości | ${invite.documents.version}`, {
       x: left,
@@ -96,20 +104,20 @@ export async function generateContractPdf(
   function text(value: string, size = 10, after = 9) {
     const lines = wrap(value, size, font);
     const paragraphHeight = lines.length * size * 1.48 + after;
-    if (y - paragraphHeight < 64 && paragraphHeight < 650) newPage();
+    if (y - paragraphHeight < contentBottom && paragraphHeight < 650) newPage();
     for (const line of lines) {
-      if (y < 64) newPage();
+      if (y < contentBottom) newPage();
       page.drawText(line, { x: left, y, size, font, color: ink });
       y -= size * 1.48;
     }
     y -= after;
   }
   function heading(value: string) {
-    if (y < 125) newPage();
+    if (y < contentBottom + 60) newPage();
     text(value, 15, 11);
   }
   function signatures() {
-    if (y < 150) newPage();
+    if (y < contentBottom + 90) newPage();
     y -= 38;
     page.drawText("................................................", {
       x: left,
@@ -149,6 +157,7 @@ export async function generateContractPdf(
   text(
     `Uczestnik wstępnie zakwalifikowany: ${data.participantFirstName} ${data.participantLastName}, ${data.ageAtStart} lat w dniu rozpoczęcia udziału. Gmina: ${municipalityOptions.find((m) => m.value === data.municipality)?.label}; miejscowość: ${data.town}.`,
   );
+  if (data.address) text(`Adres zamieszkania uczestnika: ${data.address}.`);
   text(
     `Osoba podpisująca: ${data.signerFirstName} ${data.signerLastName} (${data.signerType === "adult" ? "pełnoletni uczestnik" : data.signerType === "parent" ? "rodzic" : "opiekun prawny"}). Telefon: ${data.phone}; e-mail: ${data.email}.`,
   );
