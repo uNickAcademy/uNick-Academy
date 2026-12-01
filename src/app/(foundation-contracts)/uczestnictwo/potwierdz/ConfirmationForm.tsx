@@ -3,19 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { municipalityOptions } from "@/lib/foundation/options";
 import type { ContractDocuments, ContractGroup } from "@/lib/foundation/contracts/model";
+import { formatParticipantAddress } from "@/lib/foundation/contracts/address";
+import { ConfirmationField, ConfirmationSelect } from "./ConfirmationField";
 
-const fieldClass = "mt-1 block w-full rounded-lg border border-slate-400 px-3 py-2";
-const fields = [
-  { name: "participantFirstName", label: "Imię uczestnika" },
-  { name: "participantLastName", label: "Nazwisko uczestnika" },
-  { name: "birthDate", label: "Data urodzenia", type: "date" },
-  { name: "town", label: "Miejscowość zamieszkania" },
-  { name: "address", label: "Adres zamieszkania uczestnika", placeholder: "Ulica i numer, kod pocztowy, miejscowość" },
-  { name: "signerFirstName", label: "Imię osoby podpisującej" },
-  { name: "signerLastName", label: "Nazwisko osoby podpisującej" },
-  { name: "email", label: "Adres e-mail użyty przy zgłoszeniu", type: "email" },
-  { name: "phone", label: "Telefon kontaktowy", type: "tel" },
-];
+const sectionClass = "space-y-4 rounded-xl border border-slate-200 p-4 sm:p-5";
+const legendClass = "px-2 text-lg font-semibold";
 const checks = [
   ["participationAccepted", "Potwierdzam udział w wybranej grupie i akceptuję warunki udziału."],
   ["residenceConfirmed", "Potwierdzam, że uczestnik mieszka we wskazanej gminie."],
@@ -63,7 +55,8 @@ export default function ConfirmationForm({ groups, documents }: {
   async function submitDetails(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const form: Record<string, unknown> = Object.fromEntries(data);
+    const { street, houseNumber, ...form }: Record<string, unknown> = Object.fromEntries(data);
+    form.address = formatParticipantAddress(String(street || ""), String(houseNumber || ""), String(form.town || ""));
     for (const [name] of checks) form[name] = data.has(name);
     await request("code", form);
   }
@@ -78,48 +71,55 @@ export default function ConfirmationForm({ groups, documents }: {
   return (
     <>
       <form onSubmit={submitDetails} hidden={!!verification} className="mt-5 space-y-5">
-        <p>Wybierz grupę wskazaną w mailu o wstępnej kwalifikacji i uzupełnij dane. Po potwierdzeniu adresu e-mail prześlemy umowę do podpisania.</p>
-        <label className="block">
-          Grupa
-          <select name="groupId" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>Wybierz grupę</option>
-            {groups.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
-          </select>
-        </label>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {fields.map(({ name, label, type, placeholder }) => (
-            <label key={name} className="block">
-              {label}
-              <input required name={name} type={type || "text"} placeholder={placeholder} className={fieldClass}
-                maxLength={name === "address" ? 500 : name === "email" ? 180 : 100}
-                autoComplete={name === "address" ? "street-address" : type === "email" || type === "tel" ? type : "off"} />
-            </label>
-          ))}
-          <label className="block">
-            Gmina zamieszkania
-            <select name="municipality" required defaultValue="" className={fieldClass}>
-              <option value="" disabled>Wybierz gminę</option>
-              {municipalityOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
-          <label className="block">
-            Osoba podpisująca
-            <select name="signerType" required defaultValue="" className={fieldClass}>
+        <p>Uzupełnij dane i wybierz grupę wskazaną w mailu o wstępnej kwalifikacji. Po potwierdzeniu adresu e-mail prześlemy umowę do podpisania.</p>
+        <p className="text-sm text-slate-700">Pola i potwierdzenia oznaczone * są obowiązkowe.</p>
+        <fieldset className={sectionClass}>
+          <legend className={legendClass}>1. Dane opiekuna</legend>
+          <p className="text-sm text-slate-600">Pełnoletni uczestnik wpisuje tutaj własne dane.</p>
+          <ConfirmationSelect label="Osoba podpisująca" name="signerType" required defaultValue="">
               <option value="" disabled>Wybierz</option>
               <option value="parent">Rodzic</option>
               <option value="guardian">Opiekun prawny</option>
               <option value="adult">Pełnoletni uczestnik</option>
-            </select>
-          </label>
-          <label className="block">
-            Płeć uczestnika (do formularza LGD)
-            <select name="sex" required defaultValue="" className={fieldClass}>
+          </ConfirmationSelect>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ConfirmationField label="Imię opiekuna" name="signerFirstName" required maxLength={100} autoComplete="section-guardian given-name" />
+            <ConfirmationField label="Nazwisko opiekuna" name="signerLastName" required maxLength={100} autoComplete="section-guardian family-name" />
+            <ConfirmationField label="E-mail podany przy zgłoszeniu" name="email" type="email" required maxLength={180} autoComplete="email" />
+            <ConfirmationField label="Telefon kontaktowy" name="phone" type="tel" required maxLength={30} autoComplete="tel" />
+          </div>
+        </fieldset>
+        <fieldset className={sectionClass}>
+          <legend className={legendClass}>2. Dane dziecka / uczestnika</legend>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ConfirmationField label="Imię uczestnika" name="participantFirstName" required maxLength={100} autoComplete="section-participant given-name" />
+            <ConfirmationField label="Nazwisko uczestnika" name="participantLastName" required maxLength={100} autoComplete="section-participant family-name" />
+            <ConfirmationField label="Data urodzenia" name="birthDate" type="date" required autoComplete="section-participant bday" />
+            <ConfirmationSelect label="Płeć uczestnika (do formularza LGD)" name="sex" required defaultValue="">
               <option value="" disabled>Wybierz</option>
               <option value="K">Kobieta lub dziewczynka</option>
               <option value="M">Mężczyzna lub chłopiec</option>
-            </select>
-          </label>
-        </div>
+            </ConfirmationSelect>
+          </div>
+          <ConfirmationSelect label="Grupa" name="groupId" required defaultValue="">
+            <option value="" disabled>Wybierz grupę</option>
+            {groups.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
+          </ConfirmationSelect>
+        </fieldset>
+        <fieldset className={sectionClass}>
+          <legend className={legendClass}>3. Adres zamieszkania uczestnika</legend>
+          <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
+            <ConfirmationField label="Ulica (jeśli jest)" name="street" maxLength={150} autoComplete="off" />
+            <ConfirmationField label="Numer domu / lokalu" name="houseNumber" required maxLength={40} placeholder="np. 23A/2" autoComplete="off" />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ConfirmationField label="Miejscowość" name="town" required maxLength={120} autoComplete="address-level2" />
+            <ConfirmationSelect label="Gmina" name="municipality" required defaultValue="">
+              <option value="" disabled>Wybierz gminę</option>
+              {municipalityOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+            </ConfirmationSelect>
+          </div>
+        </fieldset>
         <details className="rounded-lg border p-4">
           <summary className="cursor-pointer">Warunki udziału i informacje o danych</summary>
           <div className="mt-3 space-y-3 text-sm">
@@ -135,7 +135,8 @@ export default function ConfirmationForm({ groups, documents }: {
         <div className="space-y-2">
           {checks.map(([name, label]) => (
             <label key={name} className="flex items-start gap-2">
-              <input type="checkbox" name={name} required={name !== "accessibilityContact"} className="mt-1" />{label}
+              <input type="checkbox" name={name} required={name !== "accessibilityContact"} className="mt-1" />
+              <span>{label}{name !== "accessibilityContact" && <span aria-hidden="true" className="text-red-800"> *</span>}</span>
             </label>
           ))}
         </div>
@@ -150,10 +151,7 @@ export default function ConfirmationForm({ groups, documents }: {
           void request("confirm", verification, code);
         }}>
           <p>Jeśli dane odpowiadają zgłoszeniu, kod dotrze na podany adres e-mail. Sprawdź też folder spam.</p>
-          <label className="block max-w-64">
-            Sześciocyfrowy kod z maila
-            <input required name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} className={fieldClass} />
-          </label>
+          <div className="max-w-64"><ConfirmationField label="Sześciocyfrowy kod z maila" name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} /></div>
           <div className="flex flex-wrap items-center gap-4">
             <button disabled={busy} className="rounded-lg bg-slate-900 px-5 py-2 text-white disabled:opacity-60">Potwierdź udział i wyślij umowę</button>
             <button type="button" disabled={busy} className="underline" onClick={() => { setVerification(null); setError(""); }}>Wróć do danych</button>
