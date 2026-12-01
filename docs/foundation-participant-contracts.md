@@ -2,6 +2,8 @@
 
 Adres `/uczestnictwo/potwierdz` udostępnia grupy z aktywnych, wysłanych zaproszeń kampanii. Wybór grupy nie zmienia przydziału: serwer dopasowuje grupę, imię i nazwisko oraz adres e-mail do istniejącego zaproszenia. Prośba o kod przekazuje tylko te cztery pola. Dopiero potwierdzenie kodu przesyła komplet danych.
 
+Formularz prowadzi kolejno przez dane opiekuna, dane dziecka i adres zamieszkania. Ulica i numer domu/lokalu mają osobne pola, a gmina jest wybierana z czterech gmin projektu. Brak nazwy ulicy jest dozwolony; numer i miejscowość pozostają wymagane. Adres jest składany do dotychczasowego pola umowy, więc starsze otwarte formularze i zapisane dane zachowują zgodność. Obowiązkowe potwierdzenia są oznaczone gwiazdką i natywnym atrybutem `required`.
+
 Pełny adres zamieszkania uczestnika jest wymagany w formularzu i umieszczany w umowie PDF. Nowe pakiety mają logo Fundacji w lewym dolnym rogu i logo LGD w prawym dolnym rogu stron tworzonych przez generator; oryginalne załączniki zachowują własny układ. Dawniejsze zapisy bez adresu pozostają czytelne i nie są przepisywane.
 
 Kod jest ważny 15 minut, można go ponowić po 5 minutach, a pięć błędnych prób blokuje sprawdzenie. Baza zapisuje atomowo odpowiedź „tak”, dane do panelu i niezmienny PDF. Ponowienie nie tworzy kolejnej umowy. Resend wysyła zapisany pakiet z kluczem idempotencji; błąd wysyłki pozwala ponowić tym samym kodem. Rodzina drukuje, podpisuje i przynosi oryginał na pierwsze zajęcia. Pakiet zawiera umowę, informacje o danych, uzupełniony formularz LGD i informację Województwa. Indywidualne linki zachowują dotychczasowe działanie.
