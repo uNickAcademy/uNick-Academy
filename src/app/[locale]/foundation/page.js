@@ -6,6 +6,7 @@ import Reveal from '../../components/Reveal'
 import { getDictionary } from '../../lib/dictionaries'
 import { buildMetadata } from '../../lib/seo'
 import { foundationConfig, siteConfig } from '../../lib/site-config'
+import { WINTER } from '@/lib/winter/event'
 import styles from './FoundationPage.module.css'
 
 export async function generateMetadata({ params }) {
@@ -40,7 +41,7 @@ const projects = [
   {
     id: 'ferie',
     href: '/ferie',
-    image: '/foundation/winter-project-week-2027.webp',
+    image: WINTER.posterPath,
     width: 1414,
     height: 2000,
     tone: 'navy',

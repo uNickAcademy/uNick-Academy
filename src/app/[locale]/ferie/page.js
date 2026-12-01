@@ -18,7 +18,7 @@ const description = `Five days of creative work for young people from different 
 
 const quickFacts = [
   [DATE_LABEL, 'dates'],
-  ['5 days · 9:00–15:00', '30 hours in total with a native speaker'],
+  [`5 days · ${WINTER.hours}`, `${WINTER.totalHours} hours in total with a native speaker`],
   ['PLN 0', 'free of charge'],
   ['20 participants', 'snacks and hot drinks provided'],
 ]
@@ -98,7 +98,7 @@ export default async function WinterWeekPage({ params }) {
               <strong>Your ideas, shared decisions and one project that you create together.</strong>
             </p>
             <p>
-              Winter Project Week by <strong>UNICK ACADEMY FOUNDATION</strong> is five days of creative work, getting to know each other and collaborating for young people from different towns as part of "Creators of the Future".
+              Winter Project Week by <strong>UNICK ACADEMY FOUNDATION</strong> is five days of creative work, getting to know each other and collaborating for young people from different towns as part of “Creators of the Future”.
             </p>
             <p>
               You choose the shared result, divide the roles and decide how to make it happen.
@@ -117,8 +117,8 @@ export default async function WinterWeekPage({ params }) {
           <Reveal>
             <span className="eyebrow">Who is it for?</span>
             <h2>For young people who create together with us</h2>
-            <p>For young people aged 10+ who have taken part in the project's regular classes and live in the municipalities of Tarnowo Podgórne, Rokietnica, Kaźmierz or Szamotuły.</p>
-            <p><strong>Priority goes to participants of the regular "Creators of the Future" classes.</strong></p>
+            <p>For young people aged 10+ who have taken part in the project’s regular classes and live in the municipalities of Tarnowo Podgórne, Rokietnica, Kaźmierz or Szamotuły.</p>
+            <p><strong>Priority goes to participants of the regular “Creators of the Future” classes.</strong></p>
           </Reveal>
           <Reveal>
             <h3 className={styles.creatorConditionsTitle}>Conditions of participation</h3>
@@ -146,7 +146,7 @@ export default async function WinterWeekPage({ params }) {
 
       <footer className={styles.creatorGrantNote}>
         <div className="container">
-          <p><em>"Creators of the Future: a programme developing social, entrepreneurial and creative competences of young people" is a project carried out under the grant project of the Local Action Group Dolina Samy Association, "Social activation in the Sama Valley", no. FEWP.09.06-IZ.00-0084/24, co-financed by the European Union from the European Social Fund Plus and from the state budget under the European Funds for Wielkopolska 2021–2027 programme.</em></p>
+          <p><em>“Creators of the Future: a programme developing social, entrepreneurial and creative competences of young people” is a project carried out under the grant project of the Local Action Group Dolina Samy Association, “Social activation in the Sama Valley”, no. FEWP.09.06-IZ.00-0084/24, co-financed by the European Union from the European Social Fund Plus and from the state budget under the European Funds for Wielkopolska 2021–2027 programme.</em></p>
           <p>#FunduszeUE #FunduszeEuropejskie</p>
         </div>
       </footer>
