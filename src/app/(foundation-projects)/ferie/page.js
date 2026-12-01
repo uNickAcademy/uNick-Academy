@@ -13,7 +13,7 @@ const description = `Pięć dni twórczej pracy młodzieży z różnych miejscow
 
 const quickFacts = [
   [WINTER.dateLabel, 'termin'],
-  ['5 dni · 9:00–15:00', 'łącznie 30 godzin z native speakerem'],
+  [`5 dni · ${WINTER.hours}`, `łącznie ${WINTER.totalHours} godzin z native speakerem`],
   ['0 zł', 'udział bezpłatny'],
   ['20 uczestników', 'zapewnione przekąski i ciepłe napoje'],
 ]
