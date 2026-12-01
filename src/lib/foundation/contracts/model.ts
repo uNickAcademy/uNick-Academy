@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { calculateAgeOnDate, municipalityOptions } from "../options";
 
-export const CONTRACT_VERSION = "2026-11-30.2";
+export const CONTRACT_VERSION = "2026-12-01.1";
 export const tokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
 const name = z
   .string()
