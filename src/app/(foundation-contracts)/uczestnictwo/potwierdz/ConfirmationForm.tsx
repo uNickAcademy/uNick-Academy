@@ -133,9 +133,11 @@ export default function ConfirmationForm({ groups, documents }: {
           </div>
         </details>
         <div className="space-y-2">
+          <p className="text-sm text-slate-700">Potwierdzenia oznaczone * są obowiązkowe.</p>
           {checks.map(([name, label]) => (
             <label key={name} className="flex items-start gap-2">
-              <input type="checkbox" name={name} required={name !== "accessibilityContact"} className="mt-1" />{label}
+              <input type="checkbox" name={name} required={name !== "accessibilityContact"} className="mt-1" />
+              <span>{label}{name !== "accessibilityContact" && <span aria-hidden="true" className="text-red-800"> *</span>}</span>
             </label>
           ))}
         </div>
