@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { correctedContractSchedule } from "@/lib/foundation/contracts/schedule-correction";
 import type {
   ContractInvitation,
   ParticipantData,
@@ -344,6 +345,10 @@ export default function ContractAdmin({
                   .join(" · ")}
               </p>
               {row.snapshot.documents.draft&&<p className="mt-2 text-amber-900">Wersja do uzupełnienia — przed podpisaniem przygotuj ostateczny pakiet.</p>}
+              {correctedContractSchedule(row.snapshot) && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-amber-950">
+                Ta wersja zawiera błąd godzin: Podcasts w Kaźmierzu powinno być 17:30–18:30, a nie 17:30–19:30.
+                Pobierz poprawioną wersję i uzgodnij z rodziną wymianę dokumentu. Pierwotny PDF i dane o odbiorze podpisów pozostają w historii.
+              </p>}
               <p className="mt-2 font-medium">
                 {row.signed_at
                   ? "Oryginał otrzymany"
@@ -355,12 +360,17 @@ export default function ContractAdmin({
                   : "Oczekujemy skanu e-mailem"}
               </p>}
               <div className="mt-3 flex flex-wrap gap-4">
+                {correctedContractSchedule(row.snapshot) && <Link
+                  prefetch={false}
+                  href={`/api/admin/foundation-contracts/${row.id}?version=corrected`}
+                  className="font-semibold text-teal-800 underline"
+                >Pobierz poprawioną umowę PDF</Link>}
                 <Link
                   prefetch={false}
                   href={`/api/admin/foundation-contracts/${row.id}`}
                   className="text-teal-800 underline"
                 >
-                  Pobierz umowę PDF
+                  {correctedContractSchedule(row.snapshot) ? 'Pobierz pierwotną umowę PDF' : 'Pobierz umowę PDF'}
                 </Link>
                 {!row.scan_received_at && !row.snapshot.documents.paperOnly && (
                   <button

@@ -21,6 +21,7 @@ export async function generateContractPdf(
   data: ParticipantData,
   invite: ContractInvitation,
   generatedAt: string,
+  correctionNotice?: string,
 ) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -147,6 +148,7 @@ export async function generateContractPdf(
       : "Umowa uczestnictwa",
   );
   text(`Numer: ${contractNumber(invite)}`, 9);
+  if (correctionNotice) text(correctionNotice, 9);
   text(
     `${invite.documents.project} | nr grantu: ${invite.documents.grantNumber}`,
   );

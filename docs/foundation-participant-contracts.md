@@ -1,5 +1,7 @@
 ## Wspólny formularz i umowa PDF (30.11.2026)
 
+Korekta z 1.12.2026: G4 Podcasts w Kaźmierzu trwa 17:30–18:30. Zgodnie z potwierdzeniem Fundacji czwartkowe Tarnowo jest w ZST: G7 Teenage Talk 15:00–16:00, G8 Podcasts 16:15–17:15. Aktywne zaproszenia poprawiono, a pierwotne snapshoty i PDF-y zachowano bez zmian. Panel umów oznacza dotknięte dokumenty G4 i udostępnia osobną poprawioną wersję (`?version=corrected`), z jawną notą o zmianie godzin. Pobranie korekty nie wysyła maila ani nie potwierdza podpisu. Ponowienie starego zgłoszenia nie wyśle błędnego PDF-u. Nowe powiadomienia i generator używają jednej konfiguracji `contractGroups` zamiast osobnych kopii godzin. Test `foundation-schedule.cjs` sprawdza wszystkie grupy: tylko G2 i G9 trwają dwie godziny.
+
 Adres `/uczestnictwo/potwierdz` udostępnia grupy z aktywnych, wysłanych zaproszeń kampanii. Wybór grupy nie zmienia przydziału: serwer dopasowuje grupę, imię i nazwisko oraz adres e-mail do istniejącego zaproszenia. Prośba o kod przekazuje tylko te cztery pola. Dopiero potwierdzenie kodu przesyła komplet danych.
 
 Formularz prowadzi kolejno przez dane opiekuna, dane dziecka i adres zamieszkania. Ulica i numer domu/lokalu mają osobne pola, a gmina jest wybierana z czterech gmin projektu. Brak nazwy ulicy jest dozwolony; numer i miejscowość pozostają wymagane. Adres jest składany do dotychczasowego pola umowy, więc starsze otwarte formularze i zapisane dane zachowują zgodność. Obowiązkowe potwierdzenia są oznaczone gwiazdką i natywnym atrybutem `required`.

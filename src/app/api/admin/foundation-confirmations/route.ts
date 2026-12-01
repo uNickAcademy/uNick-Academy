@@ -10,6 +10,7 @@ import {
 } from "@/lib/foundation/contracts/server";
 import { draftContractDocuments } from "@/lib/foundation/contracts/documents";
 import { readContractSettings } from "@/lib/foundation/contracts/settings";
+import { contractGroups } from "@/lib/foundation/contracts/groups";
 import {
   CONFIRMATION_CAMPAIGN,
   CONFIRMATION_SENDER,
@@ -176,6 +177,11 @@ export async function POST(request: NextRequest) {
       );
     if (!z.string().email().safeParse(row.to_email).success)
       throw new Error("Adres e-mail wymaga poprawienia.");
+    const groups = (row.groups as {id: string}[]).map(assigned => {
+      const current = contractGroups.find(group => group.id === assigned.id);
+      if (!current) throw new Error("Sprawdź przypisaną grupę i jej harmonogram.");
+      return current;
+    });
     const { error: revokeError } = await context.db
       .from("foundation_contract_invites")
       .update({
@@ -195,7 +201,7 @@ export async function POST(request: NextRequest) {
       .insert({
         declaration_id: row.declaration_id,
         participant_label: row.participant_label,
-        groups: row.groups,
+        groups,
         first_support: row.first_support,
         last_support: row.last_support,
         documents,

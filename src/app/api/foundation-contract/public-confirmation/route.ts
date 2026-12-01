@@ -11,6 +11,7 @@ import { generateContractPdf } from "@/lib/foundation/contracts/pdf";
 import { normalizeParticipantName, publicCodeRequestSchema, publicConfirmationSchema } from "@/lib/foundation/contracts/public-confirmation";
 import { json, readBody } from "@/lib/foundation/contracts/server";
 import { readContractSettings } from "@/lib/foundation/contracts/settings";
+import { correctedContractSchedule } from "@/lib/foundation/contracts/schedule-correction";
 
 export const runtime = "nodejs";
 
@@ -120,6 +121,8 @@ export async function POST(request: NextRequest) {
     if (savedError || deliveryError || !saved) return json({ error: mailError }, 503);
     if (saved.snapshot.documents.paperOnly !== true || saved.participant.email !== recipient)
       return json({ error: "Umowa jest już zapisana. Skontaktuj się z Fundacją, aby otrzymać swój egzemplarz." }, 409);
+    if (correctedContractSchedule(saved.snapshot as ContractInvitation))
+      return json({ error: "Wcześniejsza umowa zawierała błędne godziny zajęć w Kaźmierzu. Fundacja udostępni poprawioną wersję — napisz na hello@unick-academy.pl." }, 409);
     if (!delivery?.delivered_at) {
       const result = await resend.emails.send({
         from: CONFIRMATION_SENDER,

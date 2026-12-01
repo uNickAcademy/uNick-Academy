@@ -1,5 +1,8 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
+import { generateContractPdf } from "@/lib/foundation/contracts/pdf";
+import { correctedContractSchedule, SCHEDULE_CORRECTION_NOTICE } from "@/lib/foundation/contracts/schedule-correction";
+import type { ContractInvitation, ParticipantData } from "@/lib/foundation/contracts/model";
 import {
   adminContext,
   json,
@@ -8,7 +11,7 @@ import {
 } from "@/lib/foundation/contracts/server";
 export const runtime = "nodejs";
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const context = await adminContext();
@@ -18,10 +21,22 @@ export async function GET(
     return json({ error: "Nieprawidłowy numer dokumentu." }, 400);
   const { data, error } = await context.db
     .from("foundation_contract_submissions")
-    .select("pdf_base64")
+    .select("pdf_base64,participant,snapshot,created_at")
     .eq("id", id)
     .maybeSingle();
   if (error) return json({ error: "Nie udało się pobrać umowy." }, 503);
+  if (data && request.nextUrl.searchParams.get('version') === 'corrected') {
+    const snapshot = correctedContractSchedule(data.snapshot as ContractInvitation);
+    if (!snapshot) return json({ error: "Ta umowa nie wymaga korekty godzin Kaźmierza." }, 409);
+    try {
+      const pdf = await generateContractPdf(data.participant as ParticipantData, snapshot, data.created_at, SCHEDULE_CORRECTION_NOTICE);
+      const response = pdfResponse(Buffer.from(pdf).toString('base64'));
+      response.headers.set('Content-Disposition', 'attachment; filename="Umowa-Kreatorzy-Przyszlosci-KOREKTA.pdf"');
+      return response;
+    } catch {
+      return json({ error: "Nie udało się przygotować poprawionej wersji. Spróbuj ponownie." }, 503);
+    }
+  }
   return data
     ? pdfResponse(data.pdf_base64)
     : json({ error: "Nie znaleziono umowy." }, 404);

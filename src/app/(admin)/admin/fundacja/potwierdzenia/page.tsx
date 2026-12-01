@@ -18,6 +18,9 @@ export default async function Page() {
         indywidualnym formularzem.
       </p>
       <ConfirmationMailing />
+      <Link className="mt-6 inline-block text-teal-800 underline" href="/admin/fundacja/umowy">
+        Zapisane umowy PDF i poprawione wersje →
+      </Link>
     </main>
   );
 }
