@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard, Users, BookOpen, Calendar,
-  GraduationCap, CreditCard, Gift, LogOut, UsersRound, Tag, Megaphone, Building2, Target, BarChart3, Repeat, FileCheck, Inbox, Landmark, Bell, Menu, X, AlertTriangle, Copy, HeartHandshake, CalendarCheck, Sparkles, Snowflake, Mail,
+  GraduationCap, CreditCard, Gift, LogOut, UsersRound, Tag, Megaphone, Building2, Target, BarChart3, Repeat, FileCheck, Inbox, Landmark, Bell, Menu, X, AlertTriangle, Copy, HeartHandshake, CalendarCheck, Sparkles, Snowflake, Mail, FolderOpen,
 } from 'lucide-react'
 
 // adminOnly: pozycje konfiguracyjne niedostępne dla recepcji
@@ -33,6 +33,7 @@ const NAV = [
   { href: '/admin/platnosci', label: 'Płatności', icon: CreditCard },
   { href: '/admin/zaleglosci', label: 'Zaległości', icon: AlertTriangle },
   { href: '/admin/komunikacja', label: 'Komunikacja', icon: Megaphone },
+  { href: '/admin/komunikacja/materialy', label: 'Kontakty z materiałów', icon: FolderOpen },
   // Agent Skrzynki: treści maili to dane osobowe, więc tylko dla admina.
   { href: '/admin/skrzynka', label: 'Skrzynka', icon: Mail, adminOnly: true },
   { href: '/admin/vouchery', label: 'Vouchery', icon: Gift },
@@ -123,7 +124,9 @@ export function AdminSidebar({ role, pendingRequests = 0, unreadNotifications = 
 
       <nav className="flex-1 space-y-0.5 overflow-y-auto">
         {items.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(href + '/')
+          // Podświetla tylko najdokładniej pasującą pozycję (np. /admin/komunikacja/materialy, a nie także /admin/komunikacja).
+          const matches = (h: string) => pathname === h || pathname.startsWith(h + '/')
+          const active = matches(href) && !items.some((i) => i.href.length > href.length && matches(i.href))
           const badge = href === '/admin/zapisy' && pending > 0 ? pending : null
           return (
             <Link key={href} href={href}
