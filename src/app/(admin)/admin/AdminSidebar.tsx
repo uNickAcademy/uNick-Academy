@@ -29,6 +29,7 @@ const NAV = [
   { href: '/admin/regulamin', label: 'Regulamin i zgody', icon: FileCheck, adminOnly: true },
   { href: '/admin/fundacja', label: 'Fundacja', icon: HeartHandshake, adminOnly: true },
   { href: '/admin/ferie', label: 'Winter Project Week', icon: Snowflake, adminOnly: true },
+  { href: '/admin/akademia', label: 'Teacher Academy', icon: GraduationCap },
   { href: '/admin/bal', label: 'Bal charytatywny', icon: Sparkles, adminOnly: true },
   { href: '/admin/platnosci', label: 'Płatności', icon: CreditCard },
   { href: '/admin/zaleglosci', label: 'Zaległości', icon: AlertTriangle },
