@@ -1,4 +1,4 @@
--- PROPOSED, NOT APPLIED. Waiting for Milly's approval.
+-- Approved by Milly and applied to the live project on 2026-12-04.
 --
 -- Log of uNick Teacher Academy launch emails, one row per person per email.
 -- Stops anyone getting the same email twice and gives each send its own
