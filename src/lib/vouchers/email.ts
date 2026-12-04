@@ -1,6 +1,6 @@
 import { createAdminClient } from '@/lib/supabase/server'
 import { expiryLabel, renderVoucher } from './artwork'
-import { escapeHtml, voucherTerms } from './terms'
+import { escapeHtml, termsForVersion } from './terms'
 import { VOUCHER_SELLER } from './terms'
 import type { VoucherOrder } from './types'
 
@@ -28,7 +28,7 @@ export async function deliverVoucher(orderId: string) {
         subject: 'Twój voucher uNick Academy jest gotowy', html: voucherEmail(order),
         attachments: [
           { filename: `uNick-Academy-voucher-${order.value}.png`, content: png.toString('base64'), content_type: 'image/png', content_id: 'unick-voucher' },
-          { filename: 'Regulamin-voucherow-Black-Friday-2026.txt', content: Buffer.from(voucherTerms).toString('base64'), content_type: 'text/plain; charset=utf-8' },
+          { filename: `Regulamin-voucherow-${order.terms_version}.txt`, content: Buffer.from(termsForVersion(order.terms_version)).toString('base64'), content_type: 'text/plain; charset=utf-8' },
         ],
       }),
     })

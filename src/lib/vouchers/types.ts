@@ -1,5 +1,6 @@
 export interface VoucherOrder {
   id: string
+  terms_version: string
   idempotency_key: string
   request_hash: string
   buyer_name: string

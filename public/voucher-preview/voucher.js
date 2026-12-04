@@ -4,13 +4,13 @@ import { voucherArtworkData } from './assets/voucher-art-data.js';
 const escapeXml = value => String(value).replace(/[<>&"']/g, character => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[character]));
 
 /** Render-only demonstration artwork. DEMO codes have no monetary value. */
-export function createVoucherSvg({value, code, validUntil = '27.11.2027', demo = true}) {
+export function createVoucherSvg({value, code, validUntil = '27.11.2027', demo = true, occasion = 'gift'}) {
   const amount = new Intl.NumberFormat('pl-PL').format(value);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
   <title>Voucher uNick Academy ${amount} zł${demo ? ', wzór nieaktywny' : ''}</title>
   <image href="${voucherArtworkData}" x="0" y="0" width="1600" height="1000" preserveAspectRatio="xMidYMid slice"/>
   <image href="${officialLogoData}" x="36" y="10" width="255" height="112" style="mix-blend-mode:multiply"/>
-  <text x="1040" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="91" letter-spacing="1" fill="#fff7e7">BLACK FRIDAY</text>
+  <text x="1040" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${occasion === 'black-friday' ? 91 : 75}" letter-spacing="1" fill="#fff7e7">${occasion === 'black-friday' ? 'BLACK FRIDAY' : 'PODARUJ ROZMOWY'}</text>
   <text x="1033" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" letter-spacing="5" fill="#fff7e7">VOUCHER NA ZAJĘCIA</text>
   <text x="1034" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="91" fill="#ffffff">${amount} zł</text>
   <text x="626" y="526" font-family="Arial,sans-serif" font-weight="700" font-size="35" fill="#082547">Z native speakerami</text>

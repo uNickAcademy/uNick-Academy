@@ -1,6 +1,8 @@
-export const VOUCHER_TERMS_VERSION = 'bf2026-v1'
-export const SALES_START = Date.parse('2026-11-26T00:00:00+01:00')
-export const SALES_END = Date.parse('2026-12-01T00:00:00+01:00')
+import { VOUCHER_CAMPAIGN } from './campaign'
+
+export const VOUCHER_TERMS_VERSION = VOUCHER_CAMPAIGN.termsVersion
+export const SALES_START = Date.parse(VOUCHER_CAMPAIGN.startsAt)
+export const SALES_END = Date.parse(VOUCHER_CAMPAIGN.endsAt)
 export const VOUCHER_ORIGIN = 'https://unick-academy.pl'
 
 export const VOUCHER_OFFERS = [

@@ -30,7 +30,7 @@ export async function createPayuOrder(order: VoucherOrder, customerIp: string) {
       notifyUrl: `${VOUCHER_ORIGIN}/api/vouchers/payu/notify`,
       continueUrl: `${VOUCHER_ORIGIN}/voucher/potwierdzenie#order=${order.id}&access=${accessToken(order.id)}`,
       customerIp, merchantPosId: process.env.PAYU_POS_ID,
-      description: `uNick Academy — voucher ${order.value} zł Black Friday 2026`,
+      description: `uNick Academy — voucher ${order.value} zł ${order.terms_version === 'bf2026-v1' ? 'Black Friday 2026' : 'na świąteczny prezent'}`,
       currencyCode: 'PLN', totalAmount: String(order.cash_grosze), extOrderId: order.id,
       buyer: { email: order.buyer_email, firstName: names[0], lastName: names.slice(1).join(' ') || names[0], language: 'pl' },
       products: [{ name: `Voucher ${order.value} zł na zajęcia z native speakerami`, unitPrice: String(order.cash_grosze), quantity: '1' }],

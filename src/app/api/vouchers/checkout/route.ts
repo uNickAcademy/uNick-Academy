@@ -19,7 +19,7 @@ function existingResponse(order: VoucherOrder) {
 
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return voucherError('Otwórz formularz na stronie uNick Academy.', 403)
-  if (!salesEnabled()) return voucherError('Sprzedaż voucherów jest dostępna 27–30 listopada. Jeśli trwa promocja, spróbuj ponownie za chwilę.', 503)
+  if (!salesEnabled()) return voucherError('Zakup online jest teraz niedostępny. Aby zamówić voucher, napisz na hello@unick-academy.pl.', 503)
   let input
   try { input = checkoutSchema.parse(await readSmallJson(request)) } catch { return voucherError('Sprawdź imię, e-mail, wybrany voucher i akceptację zasad.') }
   try {

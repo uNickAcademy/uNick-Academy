@@ -10,7 +10,7 @@ const receiptId=receipt.get('order')||'';
 const receiptAccess=receipt.get('access')||'';
 const headers=()=>({Authorization:`Bearer ${receiptAccess}`});
 
-function statusLabel(){return configuration?.window==='before'?'Sprzedaż od 26 listopada':configuration?.window==='after'?'Promocja zakończona':'Sprzedaż chwilowo niedostępna';}
+function statusLabel(){return configuration?.window==='before'?`Sprzedaż od ${configuration.startLabel}`:configuration?.window==='after'?'Promocja zakończona':'Zakup online chwilowo niedostępny';}
 function updateSummary(){
   document.querySelector('[data-summary-value]').textContent=currency(selectedOffer.value);
   document.querySelector('[data-summary-bonus]').textContent=currency(selectedOffer.bonus);
@@ -35,7 +35,7 @@ async function shop(){
     const form=document.querySelector('#purchase-form');
     const notice=document.createElement('p');notice.id='checkout-feedback';notice.className='field-error';notice.setAttribute('role','alert');
     document.querySelector('.summary').append(notice);
-    if(!configuration.available){const info=document.createElement('p');info.className='sale-status';info.textContent=statusLabel();document.querySelector('.offer-section').prepend(info);}
+    if(!configuration.available){const info=document.createElement('p');info.className='sale-status';info.textContent=statusLabel();if(configuration.window==='open'){const contact=document.createElement('a');contact.href='mailto:hello@unick-academy.pl?subject=Voucher%20na%20%C5%9Bwi%C4%85teczny%20prezent';contact.className='inline-link';contact.textContent='Napisz do nas, aby zamówić voucher';info.append(document.createElement('br'),contact);}document.querySelector('.offer-section').prepend(info);}
     form.addEventListener('change',event=>{
       idempotencyKey=crypto.randomUUID();
       if(event.target.name==='voucherValue'){selectedOffer=offers.find(offer=>offer.value===Number(event.target.value));updateSummary();}

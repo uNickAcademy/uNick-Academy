@@ -1,15 +1,16 @@
 import { VOUCHER_TERMS_VERSION } from './config'
+import { blackFridayTerms } from './legacy-terms'
 
 export const VOUCHER_SELLER = 'UNICK ACADEMY INTERNATIONAL SP. Z O.O., ul. Nowa 23, 62-080 Rumianek, KRS 0001093339, NIP 7812067015, REGON 528044862'
 
 /** Keep this version unchanged once the first order accepts it; publish a new version for revisions. */
-export const voucherTerms = `REGULAMIN VOUCHERÓW BLACK FRIDAY 2026 — ${VOUCHER_TERMS_VERSION}
+export const voucherTerms = `REGULAMIN ŚWIĄTECZNYCH VOUCHERÓW 2026 — ${VOUCHER_TERMS_VERSION}
 
 1. Sprzedawca i kontakt
 ${VOUCHER_SELLER}. Kontakt: hello@unick-academy.pl, +48 666 661 750.
 
 2. Oferta
-Promocja trwa od 26 listopada 2026 r., godz. 00:00 do 30 listopada 2026 r., godz. 23:59 czasu polskiego. W tym okresie należy złożyć i opłacić zamówienie. Ceny są całkowite i w PLN; wysyłka elektroniczna jest bezpłatna.
+Promocja trwa od 4 grudnia 2026 r., godz. 00:00 do 24 grudnia 2026 r., godz. 23:59 czasu polskiego. W tym okresie należy złożyć i opłacić zamówienie. Ceny są całkowite i w PLN; wysyłka elektroniczna jest bezpłatna.
 Wartość 250 zł: cena 239 zł, bonus 11 zł.
 Wartość 500 zł: cena 449 zł, bonus 51 zł.
 Wartość 1000 zł: cena 849 zł, bonus 151 zł.
@@ -40,5 +41,12 @@ export function escapeHtml(value: string) {
 }
 
 export function termsHtml() {
-  return `<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zasady voucherów Black Friday | uNick Academy</title><body style="margin:0;background:#fffdf9;color:#1c2b4a;font:16px/1.8 Arial,sans-serif"><main style="max-width:800px;padding:32px 24px;margin:auto"><a href="/voucher" style="color:#C0392B">Wróć do voucherów</a><h1>Zasady voucherów Black Friday 2026</h1>${voucherTerms.split('\n\n').map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`).join('')}</main></body></html>`
+  return `<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zasady voucherów świątecznych | uNick Academy</title><body style="margin:0;background:#fffdf9;color:#1c2b4a;font:16px/1.8 Arial,sans-serif"><main style="max-width:800px;padding:32px 24px;margin:auto"><a href="/voucher" style="color:#C0392B">Wróć do voucherów</a><h1>Zasady voucherów świątecznych 2026</h1>${voucherTerms.split('\n\n').map(paragraph => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`).join('')}</main></body></html>`
+}
+
+/** Fulfilment must use the exact conditions accepted by the buyer. */
+export function termsForVersion(version: string) {
+  if (version === 'bf2026-v1') return blackFridayTerms
+  if (version === VOUCHER_TERMS_VERSION) return voucherTerms
+  throw new Error('Unknown voucher terms version')
 }
