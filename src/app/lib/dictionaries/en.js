@@ -17,6 +17,7 @@ const en = {
       teenagers: "Teenagers",
       adults: "Adults",
       companies: "Companies",
+      teachers: "Teachers",
       howWeTeach: "Our classes",
       meetUs: "Meet Us",
       meetAcademy: "Meet uNick Academy",
@@ -654,6 +655,49 @@ const en = {
     finalCta: {
       title: "Want to teach with us?",
       subtitle: "We're always looking for passionate, international teachers. Get in touch and tell us about yourself.",
+    },
+  },
+
+  teachersAcademy: {
+    meta: {
+      title: "uNick Teachers Academy — uNick Academy",
+      description: "uNick Teachers Academy: lesson plans, methodology and a community for English teachers. Launching January 2027 — join the waiting list.",
+    },
+    hero: {
+      eyebrow: "Coming soon — launching January 2027",
+      titleStart: "uNick Teachers Academy, ",
+      titleAccent: "for teachers who teach like we do.",
+      subtitle: "Lesson plans, methodology and a teacher community — everything you need to teach English through conversation, not the textbook. Leave your email and we'll let you know when we launch.",
+    },
+    whatToExpect: {
+      eyebrow: "What's inside",
+      title: "What to expect",
+      items: [
+        {
+          title: "A library of lesson plans",
+          text: "Ready-made lessons and activities, built for real classrooms — download and teach straight away.",
+        },
+        {
+          title: "Our methodology",
+          text: "How we teach: conversation from lesson one, mistakes welcome, learning through curiosity.",
+        },
+        {
+          title: "A community of teachers",
+          text: "Share experience and get support from other teachers who teach the same way.",
+        },
+      ],
+    },
+    waitlist: {
+      eyebrow: "Waiting list",
+      title: "Be first in line when we launch",
+      subtitle: "Leave your email — we'll write as soon as uNick Teachers Academy launches in January 2027.",
+    },
+    waitlistForm: {
+      submit: "Join the waiting list",
+      success: {
+        title: "You're on the list!",
+        text: "Thanks for your interest. We'll be in touch as soon as uNick Teachers Academy launches.",
+      },
     },
   },
 

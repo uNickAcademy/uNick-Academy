@@ -17,6 +17,7 @@ const pl = {
       teenagers: "Młodzież",
       adults: "Dorośli",
       companies: "Firmy",
+      teachers: "Nauczyciele",
       howWeTeach: "Nasze lekcje",
       meetUs: "Poznaj nas",
       meetAcademy: "Poznaj uNick Academy",
@@ -654,6 +655,49 @@ const pl = {
     finalCta: {
       title: "Chcesz uczyć z nami?",
       subtitle: "Zawsze szukamy pełnych pasji, międzynarodowych nauczycieli. Skontaktuj się i opowiedz nam o sobie.",
+    },
+  },
+
+  teachersAcademy: {
+    meta: {
+      title: "uNick Teachers Academy — uNick Academy",
+      description: "uNick Teachers Academy: konspekty, metodyka i społeczność dla nauczycieli angielskiego. Start: styczeń 2027. Zapisz się na listę oczekujących.",
+    },
+    hero: {
+      eyebrow: "Wkrótce — start styczeń 2027",
+      titleStart: "uNick Teachers Academy, ",
+      titleAccent: "dla nauczycieli, którzy uczą jak my.",
+      subtitle: "Konspekty, metodyka i społeczność nauczycieli — wszystko, czego potrzebujesz, by uczyć angielskiego konwersacjami, a nie podręcznikiem. Zostaw e-mail, a damy znać, gdy ruszymy.",
+    },
+    whatToExpect: {
+      eyebrow: "Co znajdziesz w środku",
+      title: "Czego się spodziewać",
+      items: [
+        {
+          title: "Biblioteka konspektów",
+          text: "Gotowe lekcje i aktywności, zaprojektowane do prawdziwych klas — pobierz i ucz od razu.",
+        },
+        {
+          title: "Nasza metodyka",
+          text: "Jak uczymy: rozmowa od pierwszej lekcji, błędy mile widziane, nauka przez ciekawość.",
+        },
+        {
+          title: "Społeczność nauczycieli",
+          text: "Wymiana doświadczeń i wsparcie od innych nauczycieli uczących w tym samym duchu.",
+        },
+      ],
+    },
+    waitlist: {
+      eyebrow: "Lista oczekujących",
+      title: "Bądź pierwszy/a, gdy ruszymy",
+      subtitle: "Zostaw e-mail — napiszemy, jak tylko uNick Teachers Academy wystartuje w styczniu 2027.",
+    },
+    waitlistForm: {
+      submit: "Zapisz mnie na listę",
+      success: {
+        title: "Jesteś na liście!",
+        text: "Dziękujemy za zainteresowanie. Napiszemy, gdy tylko uNick Teachers Academy wystartuje.",
+      },
     },
   },
 

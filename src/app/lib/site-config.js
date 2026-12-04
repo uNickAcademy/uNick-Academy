@@ -112,6 +112,7 @@ const NAV_ROUTES = [
       { key: "teenagers", path: "/teenagers" },
       { key: "adults", path: "/adults" },
       { key: "companies", path: "/companies" },
+      { key: "teachers", path: "/teachers-academy" },
     ],
   },
   { key: "howWeTeach", path: "/how-we-teach" },
@@ -158,6 +159,7 @@ export function getFooterNav(locale, dict) {
         { label: dict.common.nav.teenagers, href: `/${locale}/teenagers` },
         { label: dict.common.nav.adults, href: `/${locale}/adults` },
         { label: dict.common.nav.companies, href: `/${locale}/companies` },
+        { label: dict.common.nav.teachers, href: `/${locale}/teachers-academy` },
       ],
     },
     {
