@@ -12,6 +12,7 @@ const pl = {
     skipToContent: "Przejdź do treści",
     nav: {
       home: "Strona główna",
+      christmasVouchers: "Vouchery świąteczne",
       isItForMe: "Czy to dla mnie?",
       children: "Dzieci",
       teenagers: "Młodzież",

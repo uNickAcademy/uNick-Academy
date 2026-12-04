@@ -105,6 +105,7 @@ export const platformLinks = {
 
 const NAV_ROUTES = [
   { key: "home", path: "" },
+  { key: "christmasVouchers", href: "/voucher", locales: ["pl"] },
   {
     key: "isItForMe",
     children: [
@@ -125,7 +126,7 @@ const NAV_ROUTES = [
 ];
 
 export function getPrimaryNav(locale, dict) {
-  return NAV_ROUTES.map((item) => {
+  return NAV_ROUTES.filter((item) => !item.locales || item.locales.includes(locale)).map((item) => {
     if (item.children) {
       return {
         label: dict.common.nav[item.key],
@@ -136,7 +137,7 @@ export function getPrimaryNav(locale, dict) {
     }
     return {
       label: dict.common.nav[item.key],
-      href: `/${locale}${item.path}`,
+      href: item.href || `/${locale}${item.path}`,
     };
   });
 }

@@ -7,7 +7,10 @@ Ważność 12 miesięcy od opłacenia, częściowe wykorzystanie, prezent lub dl
 ## Strona
 `/voucher` i popup na polskiej stronie głównej korzystają z nowej grafiki
 `public/voucher-preview/assets/christmas-voucher-art.webp`. Popup pokazuje się
-raz na sesję, obsługuje Escape i zamknięcie, respektuje daty kampanii.
+przy każdym wejściu na stronę główną, obsługuje Escape i zamknięcie, respektuje daty kampanii.
+Wcześniejszy zapis zamknięcia w sessionStorage nie blokuje już wyświetlania.
+Link „Vouchery świąteczne” jest w menu i stopce; na telefonie także w osobnym
+pasku nagłówka, bez konieczności otwierania menu.
 `?voucher-preview=1` umożliwia sprawdzenie okienka ponownie w okresie kampanii.
 Ceny, tekst i daty zmieniono z Black Friday na ofertę świąteczną.
 
@@ -30,5 +33,5 @@ jest przekazany przez użytkowniczkę `black friday.png`.
 ## Sprawdzenie
 `node tests/vouchers.cjs`: granice dat, kwoty, bezpieczeństwo, dawny i nowy regulamin,
 SVG/PNG, brak wydawania vouchera przed płatnością. `npm run build`: kompilacja i typy.
-Lokalne sterowanie przeglądarką w tym czacie było niedostępne; nie potwierdzono
-interakcji popupu w rzeczywistej przeglądarce.
+Sterowanie kartą Chrome było niedostępne; sprawdzenie okienka wykonano przez
+natywną aplikację Google Chrome.

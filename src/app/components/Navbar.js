@@ -157,6 +157,12 @@ export default function Navbar({ locale, dict, hideLanguageSwitcher = false }) {
         </div>
       </div>
 
+      {locale === "pl" && (
+        <Link href="/voucher" className={styles.voucherMobileLink} onClick={() => setOpen(false)}>
+          Vouchery świąteczne · wybierz prezent
+        </Link>
+      )}
+
       {open && (
         <div className={styles.mobilePanel}>
           {primaryNav.map((item) => {

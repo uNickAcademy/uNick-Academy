@@ -13,6 +13,7 @@ export function Navbar() {
           <Image src="/logo.jpg" alt="uNick Academy" width={100} height={40} className="object-contain" />
         </Link>
         <div className="hidden md:flex items-center gap-8">
+          <Link href="/voucher" className="text-sm font-semibold text-[#C0392B]">Vouchery świąteczne</Link>
           <Link href="/dla-siebie" className="text-sm font-medium text-gray-600 hover:text-[#23479E] transition-colors">Dla siebie</Link>
           <Link href="/pl/companies" className="text-sm font-medium text-gray-600 hover:text-[#23479E] transition-colors">Dla firm</Link>
           <Link href="/pl/meet-us" className="text-sm font-medium text-gray-600 hover:text-[#23479E] transition-colors">Nauczyciele</Link>
@@ -27,6 +28,7 @@ export function Navbar() {
       </div>
       {open && (
         <div className="md:hidden bg-white border-t border-gray-100 px-4 py-4 flex flex-col gap-4">
+          <Link href="/voucher" className="font-semibold text-[#C0392B]" onClick={() => setOpen(false)}>Vouchery świąteczne</Link>
           <Link href="/dla-siebie" className="font-medium text-gray-700" onClick={() => setOpen(false)}>Dla siebie</Link>
           <Link href="/pl/companies" className="font-medium text-gray-700" onClick={() => setOpen(false)}>Dla firm</Link>
           <Link href="/pl/meet-us" className="font-medium text-gray-700" onClick={() => setOpen(false)}>Nauczyciele</Link>

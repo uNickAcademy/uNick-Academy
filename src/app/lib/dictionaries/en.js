@@ -12,6 +12,7 @@ const en = {
     skipToContent: "Skip to content",
     nav: {
       home: "Home",
+      christmasVouchers: "Christmas vouchers",
       isItForMe: "Is it for me?",
       children: "Children",
       teenagers: "Teenagers",
