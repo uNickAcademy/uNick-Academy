@@ -29,7 +29,11 @@ export default function GiftVoucherPopup({ locale }: { locale: string }) {
         const bounds = event.currentTarget.getBoundingClientRect()
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close()
       }}>
-      <button className={styles.close} type="button" onClick={close} aria-label="Zamknij ofertę świątecznych voucherów">×</button>
+      <button className={styles.close} type="button" onClick={close} aria-label="Zamknij ofertę świątecznych voucherów">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+          <path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      </button>
       <div className={styles.artwork}>
         {/* Supplied artwork preserves uNickorn's official shield. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
