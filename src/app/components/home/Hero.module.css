@@ -32,10 +32,21 @@
   max-width: 480px;
 }
 
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 .actions {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+.unicornPoint {
+  flex-shrink: 0;
 }
 
 .media {
@@ -55,13 +66,6 @@
   object-fit: cover;
 }
 
-.unicorn {
-  position: absolute;
-  top: -20px;
-  left: -28px;
-  z-index: 2;
-}
-
 @media (max-width: 940px) {
   .hero {
     grid-template-columns: 1fr;
@@ -74,9 +78,5 @@
 
   .copy {
     max-width: none;
-  }
-
-  .unicorn {
-    display: none;
   }
 }

@@ -18,11 +18,14 @@ export default function Hero({ dict, locale }) {
           <span className={styles.accent}>{t.titleAccent}</span>
         </h1>
         <p className={styles.subtitle}>{t.subtitle}</p>
-        <div className={styles.actions}>
-          <ConsultationButton>{dict.common.buttons.bookConsultation}</ConsultationButton>
-          <Button href={`/${locale}/how-we-teach`} variant="secondary">
-            {dict.common.buttons.seeHowWeTeach}
-          </Button>
+        <div className={styles.actionsRow}>
+          <div className={styles.actions}>
+            <ConsultationButton>{dict.common.buttons.bookConsultation}</ConsultationButton>
+            <Button href={`/${locale}/how-we-teach`} variant="secondary">
+              {dict.common.buttons.seeHowWeTeach}
+            </Button>
+          </div>
+          <UNickorn variant="point" size={76} className={styles.unicornPoint} float href={`/${locale}`} ariaLabel="Wróć na stronę główną" />
         </div>
       </Reveal>
 
@@ -38,7 +41,6 @@ export default function Hero({ dict, locale }) {
             className={styles.heroImg}
           />
         </div>
-        <UNickorn variant="wave" size={88} className={styles.unicorn} float href={`/${locale}`} ariaLabel="Wróć na stronę główną" />
       </Reveal>
     </div>
   );

@@ -7,7 +7,7 @@ import CTASection from "../../components/CTASection";
 import TeacherCard from "../../components/cards/TeacherCard";
 import JsonLd from "../../components/JsonLd";
 import { siteConfig } from "../../lib/site-config";
-import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
+import { breadcrumbNode, webPageNode, courseNode, faqNode } from "../../lib/structured-data";
 import { getTeachers } from "../../lib/teachers";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
@@ -42,6 +42,7 @@ export default async function TeenagersPage({ params }) {
         courseMode: ["onsite", "online"],
       }),
     },
+    faqNode(t.faq.items.map((i) => ({ question: i.title, answer: i.text }))),
   ];
 
   return (
@@ -129,6 +130,20 @@ export default async function TeenagersPage({ params }) {
           </div>
         </section>
       )}
+
+      <section className={`section ${styles.altSection}`}>
+        <div className="container">
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} subtitle={t.faq.subtitle} />
+          <div className={styles.cardGrid}>
+            {t.faq.items.map((item, i) => (
+              <Reveal as="div" key={item.title} delay={i * 70} className={styles.card}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <CTASection
         title={t.finalCta.title}

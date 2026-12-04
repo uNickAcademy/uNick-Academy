@@ -346,6 +346,18 @@ const en = {
       eyebrow: "Teachers who get it",
       title: "People who remember being the quiet one",
     },
+    faq: {
+      eyebrow: "What parents and teens ask",
+      title: "The questions we hear most",
+      subtitle: "Honest answers, before you decide to sign up.",
+      items: [
+        { title: "My teenager hates speaking English out loud.", text: "That's exactly who we're for. We start with listening and joining in at their own pace — nobody's pushed to speak before they're ready." },
+        { title: "Can we try it before signing up?", text: "Yes. Beyond the free consultation, you can book a paid trial lesson, or try short 15-minute online lessons with different teachers to find who your teenager clicks with best." },
+        { title: "Do you prepare for exams?", text: "Yes — if exams matter, we'll prepare properly, but never at the cost of being able to actually speak." },
+        { title: "How much do classes for teenagers cost?", text: "It depends on the format and frequency. During the free consultation we'll suggest an option that fits your budget and goals." },
+        { title: "Can a lesson be cancelled or rescheduled?", text: "Individual lessons can be cancelled free of charge up to 24 hours before and rescheduled to another time. For group lessons, an absence doesn't entitle you to a refund or an individual makeup lesson." },
+      ],
+    },
     finalCta: {
       title: "Ready to actually use your English?",
       subtitle: "Book a free consultation — no pressure, just a conversation about where you're at and where you'd like to go.",
@@ -410,6 +422,19 @@ const en = {
         { quote: "My teacher laughed at my joke — in English. That was the moment something clicked.", who: "Rafał, 52", context: "Adult learner, online" },
       ],
     },
+    faq: {
+      eyebrow: "Before you decide",
+      title: "What we hear most from adult learners",
+      subtitle: "Honest answers, no marketing gloss.",
+      items: [
+        { title: "I've studied English for years and still freeze up.", text: "That's the most common reason people come to us. We start with conversation, not a stressful level test — the grammar you already know comes back once the fear of a mistake disappears." },
+        { title: "Individual or group lessons?", text: "Both are available, matched to your pace and budget. We'll help you choose during the free consultation." },
+        { title: "Can I try before I commit?", text: "Yes. Beyond the free consultation, there's a paid trial lesson, and short 15-minute online lessons with different teachers to find someone you click with." },
+        { title: "Are there evening or weekend classes?", text: "Yes — we build lessons around real adult schedules: work, family, life." },
+        { title: "How much does it cost?", text: "It depends on the format (individual or group) and frequency. We'll give you an exact quote during the free consultation." },
+        { title: "Can a lesson be cancelled or rescheduled?", text: "An individual lesson can be cancelled free of charge up to 24 hours before and rescheduled to another time. Cancelling later, or not showing up, means the lesson counts as delivered." },
+      ],
+    },
     finalCta: {
       title: "Ready to stop pausing before you speak?",
       subtitle: "Book a free consultation — we'll talk about where you are, and where you'd like to get to.",
@@ -471,6 +496,19 @@ const en = {
         { quote: "Our team stopped avoiding international calls.", who: "Operations Lead", context: "Logistics company, group workshops" },
         { quote: "Our sales team finally sounds like themselves in English — not like they're reading a script.", who: "Head of Sales", context: "SaaS company, ongoing coaching" },
         { quote: "We expected a training course. We got a group of people who actually look forward to Tuesdays.", who: "HR Director", context: "Manufacturing company" },
+      ],
+    },
+    faq: {
+      eyebrow: "For HR and managers",
+      title: "What companies ask us",
+      subtitle: "Worth knowing before that first conversation.",
+      items: [
+        { title: "Where do the trainings take place?", text: "Wherever makes sense for your team — at your office, at our location in Rumianek, or online. We work it out in the first conversation." },
+        { title: "How does it start?", text: "With a free consultation, where we learn about your team, your goals, and where communication currently breaks down. Then we design the programme around that." },
+        { title: "Is the programme tailored to our industry?", text: "Yes — we learn your terminology, clients and context so lessons are relevant from day one, instead of a generic corporate English course." },
+        { title: "How many people do we need to start?", text: "We work with whole teams and with one-to-one coaching for individual staff. We settle on group size during the consultation." },
+        { title: "How much does it cost?", text: "It depends on the format (group workshops or individual coaching) and session frequency. We'll prepare a quote after the free consultation." },
+        { title: "Can a session be cancelled?", text: "Yes — under our terms, a session can be cancelled free of charge up to 24 hours before. For larger company programmes, we agree the specifics individually in the contract." },
       ],
     },
     finalCta: {
@@ -626,6 +664,12 @@ const en = {
       subtitle:
         "Log in to the teacher panel, browse ready-made lesson plans, and find resources to make your classes even better.",
     },
+    academyBanner: {
+      eyebrow: "Coming soon — launching January 2027",
+      title: "uNick Teachers Academy",
+      subtitle: "Lesson plans, methodology and a teacher community — leave your email and we'll let you know when we launch.",
+      learnMore: "Learn more",
+    },
     login: {
       eyebrow: "Teacher login",
       title: "Access your panel",
@@ -656,6 +700,27 @@ const en = {
     finalCta: {
       title: "Want to teach with us?",
       subtitle: "We're always looking for passionate, international teachers. Get in touch and tell us about yourself.",
+    },
+    applicationForm: {
+      eyebrow: "Join the team",
+      title: "Apply as a teacher",
+      subtitle: "Tell us about yourself and why you'd like to teach with uNick Academy. You can also include a short video.",
+      fullName: "Full name",
+      fullNamePlaceholder: "Your full name",
+      city: "City (optional)",
+      cityPlaceholder: "e.g. Poznań",
+      experience: "Your experience (optional)",
+      experiencePlaceholder: "Where and how long you've taught, your qualifications...",
+      motivation: "Why do you want to join uNick Academy?",
+      motivationPlaceholder: "Tell us what motivates you and how you teach...",
+      videoUrl: "Link to a short video (optional)",
+      videoUrlPlaceholder: "https://...",
+      videoUrlHelp: "YouTube, Google Drive, Loom — paste a link to a short video introducing yourself.",
+      submit: "Send application",
+      success: {
+        title: "Thanks for applying!",
+        text: "We'll read it over and get in touch if your profile matches what we're looking for.",
+      },
     },
   },
 

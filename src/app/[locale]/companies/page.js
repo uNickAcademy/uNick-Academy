@@ -8,7 +8,7 @@ import StoryCard from "../../components/cards/StoryCard";
 import B2bInquiryFormSection from "../../components/B2bInquiryFormSection";
 import JsonLd from "../../components/JsonLd";
 import { siteConfig } from "../../lib/site-config";
-import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
+import { breadcrumbNode, webPageNode, courseNode, faqNode } from "../../lib/structured-data";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
 import styles from "../../components/sections.module.css";
@@ -39,6 +39,7 @@ export default async function CompaniesPage({ params }) {
         courseMode: ["onsite", "online"],
       }),
     },
+    faqNode(t.faq.items.map((i) => ({ question: i.title, answer: i.text }))),
   ];
 
   return (
@@ -119,6 +120,20 @@ export default async function CompaniesPage({ params }) {
             {t.stories.items.map((story, i) => (
               <Reveal as="div" key={story.who} delay={i * 70}>
                 <StoryCard {...story} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`section ${styles.altSection}`}>
+        <div className="container">
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} subtitle={t.faq.subtitle} />
+          <div className={styles.cardGrid}>
+            {t.faq.items.map((item, i) => (
+              <Reveal as="div" key={item.title} delay={i * 70} className={styles.card}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </Reveal>
             ))}
           </div>

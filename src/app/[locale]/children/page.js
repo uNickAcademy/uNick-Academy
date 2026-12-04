@@ -7,7 +7,7 @@ import Button from "../../components/Button";
 import CTASection from "../../components/CTASection";
 import JsonLd from "../../components/JsonLd";
 import { siteConfig } from "../../lib/site-config";
-import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
+import { breadcrumbNode, webPageNode, courseNode, faqNode } from "../../lib/structured-data";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
 import styles from "../../components/sections.module.css";
@@ -38,6 +38,7 @@ export default async function ChildrenPage({ params }) {
         courseMode: ["onsite", "online"],
       }),
     },
+    faqNode(t.reassurances.items.map((i) => ({ question: i.title, answer: i.text }))),
   ];
 
   return (

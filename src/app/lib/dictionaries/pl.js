@@ -346,6 +346,18 @@ const pl = {
       eyebrow: "Nauczyciele, którzy to rozumieją",
       title: "Ludzie, którzy pamiętają, jak to jest być cichym w klasie",
     },
+    faq: {
+      eyebrow: "Pytania rodziców i nastolatków",
+      title: "To, o co pytają nas najczęściej",
+      subtitle: "Szczere odpowiedzi, zanim zdecydujecie się na zapis.",
+      items: [
+        { title: "Mój nastolatek nienawidzi mówić po angielsku na głos.", text: "Dokładnie dla takich osób tu jesteśmy. Zaczynamy od słuchania i uczestniczenia we własnym tempie — nikt nie jest zmuszany, by mówić, zanim poczuje się gotowy." },
+        { title: "Czy można spróbować, zanim się zapiszemy?", text: "Tak. Oprócz bezpłatnej konsultacji można zarezerwować płatną lekcję próbną, a także krótkie, 15-minutowe lekcje online z różnymi nauczycielami, żeby znaleźć osobę, z którą wasz nastolatek czuje się najswobodniej." },
+        { title: "Czy przygotowujecie do egzaminów?", text: "Tak — jeśli egzaminy są ważne, przygotujemy do nich solidnie, ale nigdy kosztem umiejętności mówienia." },
+        { title: "Ile kosztują zajęcia dla młodzieży?", text: "Zależy od formy i częstotliwości zajęć. Podczas bezpłatnej konsultacji zaproponujemy opcję dopasowaną do budżetu i celów." },
+        { title: "Czy można odwołać lub przełożyć lekcję?", text: "Zajęcia indywidualne można odwołać bezkosztowo do 24 godzin przed terminem i odrobić w innym ustalonym terminie. W zajęciach grupowych nieobecność nie uprawnia do zwrotu ani indywidualnego odrobienia zajęć." },
+      ],
+    },
     finalCta: {
       title: "Gotowy naprawdę używać angielskiego?",
       subtitle: "Zarezerwuj bezpłatną konsultację — bez presji, po prostu rozmowa o tym, gdzie jesteś i dokąd chcesz dojść.",
@@ -410,6 +422,19 @@ const pl = {
         { quote: "Mój nauczyciel zaśmiał się z mojego żartu — po angielsku. To był moment, w którym coś kliknęło.", who: "Rafał, 52 lata", context: "Uczeń, zajęcia online" },
       ],
     },
+    faq: {
+      eyebrow: "Zanim się zdecydujesz",
+      title: "Pytania, które najczęściej słyszymy od dorosłych",
+      subtitle: "Szczere odpowiedzi, bez marketingowego lukru.",
+      items: [
+        { title: "Uczę się angielskiego od lat i wciąż się boję mówić.", text: "To najczęstszy powód, dla którego ludzie do nas trafiają. Zaczynamy od rozmowy, nie od testu poziomującego pod presją — gramatyka, którą już znasz, wraca, kiedy znika strach przed błędem." },
+        { title: "Zajęcia indywidualne czy grupowe?", text: "Oboje są dostępne — dopasowane do twojego tempa i budżetu. Podczas bezpłatnej konsultacji pomożemy wybrać." },
+        { title: "Czy można spróbować, zanim się zdecyduję?", text: "Tak. Oprócz bezpłatnej konsultacji oferujemy płatną lekcję próbną oraz krótkie, 15-minutowe lekcje online z różnymi nauczycielami, żeby znaleźć kogoś, z kim dobrze ci się rozmawia." },
+        { title: "Czy są zajęcia wieczorami lub w weekendy?", text: "Tak — planujemy zajęcia wokół prawdziwych grafików dorosłych: pracy, rodziny, życia." },
+        { title: "Ile to kosztuje?", text: "Zależy od formy zajęć (indywidualne czy grupowe) i częstotliwości. Dokładną wycenę ustalimy podczas bezpłatnej konsultacji." },
+        { title: "Czy można odwołać lub przełożyć lekcję?", text: "Lekcję indywidualną można odwołać bezkosztowo do 24 godzin przed terminem i odrobić w innym ustalonym terminie. Odwołanie później lub nieobecność bez informacji oznacza, że lekcja jest uznana za zrealizowaną." },
+      ],
+    },
     finalCta: {
       title: "Gotowy, żeby przestać się zawahać przed mówieniem?",
       subtitle: "Zarezerwuj bezpłatną konsultację — porozmawiamy o tym, gdzie jesteś i dokąd chcesz dojść.",
@@ -471,6 +496,19 @@ const pl = {
         { quote: "Nasz zespół przestał unikać międzynarodowych rozmów.", who: "Kierownik operacyjny", context: "Firma logistyczna, warsztaty grupowe" },
         { quote: "Nasz zespół sprzedaży wreszcie brzmi naturalnie po angielsku — nie jakby czytał scenariusz.", who: "Dyrektor sprzedaży", context: "Firma SaaS, stały coaching" },
         { quote: "Oczekiwaliśmy kursu. Otrzymaliśmy grupę ludzi, którzy naprawdę czekają na wtorki.", who: "Dyrektor HR", context: "Firma produkcyjna" },
+      ],
+    },
+    faq: {
+      eyebrow: "Dla działów HR i managerów",
+      title: "Pytania, które zadają nam firmy",
+      subtitle: "To, co warto wiedzieć, zanim umówimy pierwszą rozmowę.",
+      items: [
+        { title: "Gdzie odbywają się szkolenia?", text: "Tam, gdzie to ma sens dla waszego zespołu — u was w biurze, w naszej sali w Rumianku albo online. Ustalamy to podczas pierwszej rozmowy." },
+        { title: "Jak zaczyna się współpraca?", text: "Od bezpłatnej konsultacji, podczas której poznajemy wasz zespół, cele i miejsca, w których komunikacja się zacina. Potem projektujemy program pod te potrzeby." },
+        { title: "Czy program jest dopasowany do naszej branży?", text: "Tak — uczymy się waszej terminologii, klientów i kontekstu, żeby lekcje były trafne od pierwszego dnia, a nie generycznym kursem angielskiego korporacyjnego." },
+        { title: "Ile osób potrzeba, żeby zacząć?", text: "Pracujemy zarówno z całymi zespołami, jak i w coachingu indywidualnym dla pojedynczych osób z kadry. Wielkość grupy ustalamy podczas konsultacji." },
+        { title: "Ile to kosztuje?", text: "Zależy od formatu (warsztaty grupowe czy coaching indywidualny) i częstotliwości sesji. Wycenę przygotujemy po bezpłatnej konsultacji." },
+        { title: "Czy można odwołać zaplanowaną sesję?", text: "Tak, zgodnie z Regulaminem — sesję można odwołać bezkosztowo do 24 godzin przed terminem. Szczegóły dla większych programów firmowych ustalamy indywidualnie w umowie." },
       ],
     },
     finalCta: {
@@ -626,6 +664,12 @@ const pl = {
       subtitle:
         "Zaloguj się do panelu nauczyciela, przeglądaj gotowe konspekty lekcji i znajdź materiały, dzięki którym Twoje zajęcia będą jeszcze lepsze.",
     },
+    academyBanner: {
+      eyebrow: "Wkrótce — start styczeń 2027",
+      title: "uNick Teachers Academy",
+      subtitle: "Konspekty, metodyka i społeczność nauczycieli — zostaw e-mail, a damy znać, gdy wystartujemy.",
+      learnMore: "Dowiedz się więcej",
+    },
     login: {
       eyebrow: "Logowanie nauczyciela",
       title: "Wejdź do panelu",
@@ -656,6 +700,27 @@ const pl = {
     finalCta: {
       title: "Chcesz uczyć z nami?",
       subtitle: "Zawsze szukamy pełnych pasji, międzynarodowych nauczycieli. Skontaktuj się i opowiedz nam o sobie.",
+    },
+    applicationForm: {
+      eyebrow: "Dołącz do zespołu",
+      title: "Zgłoś się jako nauczyciel",
+      subtitle: "Opowiedz nam o sobie i o tym, dlaczego chcesz uczyć z uNick Academy. Możesz też dołączyć krótkie nagranie wideo.",
+      fullName: "Imię i nazwisko",
+      fullNamePlaceholder: "Twoje imię i nazwisko",
+      city: "Miasto (opcjonalnie)",
+      cityPlaceholder: "np. Poznań",
+      experience: "Twoje doświadczenie (opcjonalnie)",
+      experiencePlaceholder: "Gdzie i jak długo uczysz, jakie masz kwalifikacje...",
+      motivation: "Dlaczego chcesz dołączyć do uNick Academy?",
+      motivationPlaceholder: "Opowiedz nam, co Cię motywuje i jak uczysz...",
+      videoUrl: "Link do krótkiego nagrania wideo (opcjonalnie)",
+      videoUrlPlaceholder: "https://...",
+      videoUrlHelp: "YouTube, Google Drive, Loom — wklej link do krótkiego nagrania, w którym się przedstawiasz.",
+      submit: "Wyślij zgłoszenie",
+      success: {
+        title: "Dziękujemy za zgłoszenie!",
+        text: "Przeczytamy je i skontaktujemy się z Tobą, jeśli Twój profil będzie odpowiadał temu, czego szukamy.",
+      },
     },
   },
 

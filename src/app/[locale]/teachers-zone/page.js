@@ -2,8 +2,9 @@ import MaterialsResourceLinks from "../../components/MaterialsResourceLinks";
 import Link from "next/link";
 import Reveal from "../../components/Reveal";
 import SectionHeading from "../../components/SectionHeading";
-import ConsultationButton from "../../components/ConsultationButton";
 import LessonPlanShop from "../../components/LessonPlanShop";
+import TeachersAcademyWaitlistForm from "../../components/TeachersAcademyWaitlistForm";
+import TeacherApplicationForm from "../../components/TeacherApplicationForm";
 import { createClient } from "@/lib/supabase/server";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
@@ -59,6 +60,22 @@ export default async function TeachersZonePage({ params, searchParams }) {
         <MaterialsResourceLinks language={locale === "en" ? "en" : "pl"} compact />
       </div>
 
+      <section className={`section ${styles.altSection}`}>
+        <div className="container" style={{ maxWidth: 640 }}>
+          <Reveal as="div">
+            <SectionHeading eyebrow={t.academyBanner.eyebrow} title={t.academyBanner.title} subtitle={t.academyBanner.subtitle} />
+            <div style={{ marginTop: "2rem" }}>
+              <TeachersAcademyWaitlistForm dict={dict} locale={locale} />
+            </div>
+            <p style={{ textAlign: "center", marginTop: "1rem" }}>
+              <Link href={`/${locale}/teachers-academy`} className={styles.link || ""}>
+                {t.academyBanner.learnMore} →
+              </Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className={`container ${styles.section}`}>
         <Reveal as="div">
           <SectionHeading eyebrow={t.login.eyebrow} title={t.login.title} subtitle={t.login.subtitle} />
@@ -90,12 +107,13 @@ export default async function TeachersZonePage({ params, searchParams }) {
         </div>
       </section>
 
-      <section className={`container ${styles.cta}`}>
-        <Reveal as="div" style={{ textAlign: "center" }}>
-          <h2 className={styles.ctaTitle}>{t.finalCta.title}</h2>
-          <p className={styles.subtitle}>{t.finalCta.subtitle}</p>
-          <ConsultationButton>{locale === "pl" ? "Skontaktuj się" : "Get in touch"}</ConsultationButton>
-        </Reveal>
+      <section className={`section ${styles.altSection}`}>
+        <div className="container" style={{ maxWidth: 760 }}>
+          <SectionHeading eyebrow={t.applicationForm.eyebrow} title={t.applicationForm.title} subtitle={t.applicationForm.subtitle} />
+          <Reveal as="div" style={{ marginTop: "2rem" }}>
+            <TeacherApplicationForm dict={dict} locale={locale} />
+          </Reveal>
+        </div>
       </section>
     </>
   );
