@@ -9,9 +9,9 @@ export function safeCheckoutUrl(value: string) {
   return url.protocol === 'https:' && url.origin === baseUrl() ? url.href : null
 }
 
-async function payuToken() {
+export async function payuToken(timeoutMs = 15000) {
   const response = await fetch(`${baseUrl()}/pl/standard/user/oauth/authorize`, {
-    method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(15000),
+    method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(timeoutMs),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'client_credentials',
       client_id: process.env.PAYU_CLIENT_ID!, client_secret: process.env.PAYU_CLIENT_SECRET! }),

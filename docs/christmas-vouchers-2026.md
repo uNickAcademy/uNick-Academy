@@ -14,8 +14,11 @@ pasku nagłówka, bez konieczności otwierania menu.
 `?voucher-preview=1` umożliwia sprawdzenie okienka ponownie w okresie kampanii.
 Ceny, tekst i daty zmieniono z Black Friday na ofertę świąteczną.
 
-Zakup online nadal respektuje `VOUCHER_SALES_ENABLED` i komplet konfiguracji.
-Nie odblokowywano płatności ani nie zmieniano istniejących sald. Przy wyłączonym
+Zakup online respektuje `VOUCHER_SALES_ENABLED`, komplet konfiguracji oraz aktywne
+metody pobrane bezpośrednio z PayU. Publiczny endpoint zwraca jedynie gotowość
+i rodzaje metod (BLIK/karta/przelew), bez tokenów, kluczy i danych konta.
+Sprawdzenie jest współdzielone i buforowane przez 60 s (15 s przy błędzie).
+Nie zmieniano istniejących sald. Przy wyłączonym
 zakupie formularz podaje kontakt do zamówienia vouchera.
 
 ## Historia i dostarczenie
@@ -35,3 +38,6 @@ jest przekazany przez użytkowniczkę `black friday.png`.
 SVG/PNG, brak wydawania vouchera przed płatnością. `npm run build`: kompilacja i typy.
 Sterowanie kartą Chrome było niedostępne; sprawdzenie okienka wykonano przez
 natywną aplikację Google Chrome.
+
+Diagnostyka: `node tests/voucher-payment-readiness.cjs` sprawdza niedostępną konfigurację,
+autoryzację, metody wyłączone i aktywne, brak wycieku sekretów oraz cache.

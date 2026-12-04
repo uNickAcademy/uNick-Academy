@@ -32,6 +32,7 @@ async function shop(){
     offers=configuration.offers.map(offer=>({value:offer.value,price:offer.cash/100,bonus:offer.bonus/100}));
     selectedOffer=offers.find(offer=>offer.value===1000)||offers[0];
     main.innerHTML=voucherPage(offers,selectedOffer,{preview:false});
+    const paymentMethods=document.querySelector('.payment-methods');if(paymentMethods){paymentMethods.textContent='PayU';for(const method of configuration.methods||[]){const label=document.createElement('span');label.textContent=({blik:'BLIK',card:'Karta',transfer:'Przelew'})[method];paymentMethods.append(label);}}
     const form=document.querySelector('#purchase-form');
     const notice=document.createElement('p');notice.id='checkout-feedback';notice.className='field-error';notice.setAttribute('role','alert');
     document.querySelector('.summary').append(notice);

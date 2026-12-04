@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { checkoutSchema } from '@/lib/vouchers/validation'
 import { offerFor, salesEnabled, VOUCHER_TERMS_VERSION } from '@/lib/vouchers/config'
 import { accessToken, requestFingerprint, sha256 } from '@/lib/vouchers/security'
+import { paymentReadiness } from '@/lib/vouchers/payment-readiness'
 import { createPayuOrder } from '@/lib/vouchers/payu'
 import { noStore, readSmallJson, sameOrigin, voucherError } from '@/lib/vouchers/http'
 import type { VoucherOrder } from '@/lib/vouchers/types'
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
   let input
   try { input = checkoutSchema.parse(await readSmallJson(request)) } catch { return voucherError('Sprawdź imię, e-mail, wybrany voucher i akceptację zasad.') }
   try {
+    if (!(await paymentReadiness()).ready) return voucherError('Płatność jest chwilowo niedostępna. Spróbuj ponownie za chwilę lub napisz na hello@unick-academy.pl.', 503)
     const db = createAdminClient()
     const ip = request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '0.0.0.0'
     const limit = await db.rpc('voucher_allow_checkout', { p_fingerprint: requestFingerprint(ip) })
