@@ -1,0 +1,150 @@
+/* Teacher Academy sales page: only the pieces sections.module.css lacks. */
+
+.heroMascot {
+  max-width: 360px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.narrow {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.narrow p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-ink-soft);
+  margin-bottom: 18px;
+}
+
+.stack {
+  margin-top: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.stackRow {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+}
+
+.stackRow:last-child {
+  border-bottom: none;
+}
+
+.worry {
+  color: var(--color-muted);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.what {
+  color: var(--color-ink);
+  font-size: 16px;
+}
+
+.value {
+  color: var(--color-blue);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stackNote {
+  margin-top: 16px;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.tiers {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tier {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tierHighlighted {
+  border: 2px solid var(--color-red);
+}
+
+.tierName {
+  font-size: 22px;
+}
+
+.tierPrice {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 40px;
+  color: var(--color-red);
+  line-height: 1;
+}
+
+.tierTagline {
+  color: var(--color-ink-soft);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.tierFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.tierFeatures li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.tierFeatures li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.callout {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border-radius: var(--radius-sm);
+  background: var(--color-red-soft);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .stackRow {
+    grid-template-columns: 1fr auto;
+  }
+
+  .worry {
+    grid-column: 1 / -1;
+  }
+}
