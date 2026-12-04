@@ -5,6 +5,9 @@ import ConsultationButton from "../../components/ConsultationButton";
 import Button from "../../components/Button";
 import CTASection from "../../components/CTASection";
 import TeacherCard from "../../components/cards/TeacherCard";
+import JsonLd from "../../components/JsonLd";
+import { siteConfig } from "../../lib/site-config";
+import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
 import { getTeachers } from "../../lib/teachers";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
@@ -24,8 +27,26 @@ export default async function TeenagersPage({ params }) {
     .filter((teacher) => teacher.audiences.includes("teen"))
     .slice(0, 2);
 
+  const jsonLd = [
+    webPageNode({ name: t.meta.title, description: t.meta.description, path: "/teenagers", locale }),
+    breadcrumbNode([
+      { name: siteConfig.name, path: `/${locale}` },
+      { name: dict.common.nav.teenagers, path: `/${locale}/teenagers` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      ...courseNode({
+        name: t.meta.title,
+        description: t.meta.description,
+        path: `/${locale}/teenagers`,
+        courseMode: ["onsite", "online"],
+      }),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <div className={`container ${styles.hero}`}>
         <Reveal as="div">
           <span className="eyebrow">{t.hero.eyebrow}</span>

@@ -6,6 +6,9 @@ import ClassesShowcase from "../../components/ClassesShowcase";
 import ConsultationButton from "../../components/ConsultationButton";
 import CTASection from "../../components/CTASection";
 import PrincipleCard from "../../components/cards/PrincipleCard";
+import JsonLd from "../../components/JsonLd";
+import { siteConfig } from "../../lib/site-config";
+import { breadcrumbNode, webPageNode } from "../../lib/structured-data";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
 import styles from "../../components/sections.module.css";
@@ -26,8 +29,17 @@ export default async function HowWeTeachPage({ params }) {
   const dict = getDictionary(locale);
   const t = dict.howWeTeach;
 
+  const jsonLd = [
+    webPageNode({ name: t.meta.title, description: t.meta.description, path: "/how-we-teach", locale }),
+    breadcrumbNode([
+      { name: siteConfig.name, path: `/${locale}` },
+      { name: dict.common.nav.howWeTeach, path: `/${locale}/how-we-teach` },
+    ]),
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <div className={`container ${styles.hero}`}>
         <Reveal as="div">
           <span className="eyebrow">{t.hero.eyebrow}</span>

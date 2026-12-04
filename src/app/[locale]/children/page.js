@@ -5,6 +5,9 @@ import UNickorn from "../../components/UNickorn";
 import ConsultationButton from "../../components/ConsultationButton";
 import Button from "../../components/Button";
 import CTASection from "../../components/CTASection";
+import JsonLd from "../../components/JsonLd";
+import { siteConfig } from "../../lib/site-config";
+import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
 import styles from "../../components/sections.module.css";
@@ -20,8 +23,26 @@ export default async function ChildrenPage({ params }) {
   const dict = getDictionary(locale);
   const t = dict.children;
 
+  const jsonLd = [
+    webPageNode({ name: t.meta.title, description: t.meta.description, path: "/children", locale }),
+    breadcrumbNode([
+      { name: siteConfig.name, path: `/${locale}` },
+      { name: dict.common.nav.children, path: `/${locale}/children` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      ...courseNode({
+        name: t.meta.title,
+        description: t.meta.description,
+        path: `/${locale}/children`,
+        courseMode: ["onsite", "online"],
+      }),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <div className={`container ${styles.hero}`}>
         <Reveal as="div">
           <span className="eyebrow">{t.hero.eyebrow}</span>

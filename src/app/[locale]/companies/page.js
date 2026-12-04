@@ -6,6 +6,9 @@ import Button from "../../components/Button";
 import CTASection from "../../components/CTASection";
 import StoryCard from "../../components/cards/StoryCard";
 import B2bInquiryFormSection from "../../components/B2bInquiryFormSection";
+import JsonLd from "../../components/JsonLd";
+import { siteConfig } from "../../lib/site-config";
+import { breadcrumbNode, webPageNode, courseNode } from "../../lib/structured-data";
 import { getDictionary } from "../../lib/dictionaries";
 import { buildMetadata } from "../../lib/seo";
 import styles from "../../components/sections.module.css";
@@ -21,8 +24,26 @@ export default async function CompaniesPage({ params }) {
   const dict = getDictionary(locale);
   const t = dict.companies;
 
+  const jsonLd = [
+    webPageNode({ name: t.meta.title, description: t.meta.description, path: "/companies", locale }),
+    breadcrumbNode([
+      { name: siteConfig.name, path: `/${locale}` },
+      { name: dict.common.nav.companies, path: `/${locale}/companies` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      ...courseNode({
+        name: t.meta.title,
+        description: t.meta.description,
+        path: `/${locale}/companies`,
+        courseMode: ["onsite", "online"],
+      }),
+    },
+  ];
+
   return (
     <>
+      <JsonLd data={jsonLd} />
       <div className={`container ${styles.hero}`}>
         <Reveal as="div">
           <span className="eyebrow">{t.hero.eyebrow}</span>
