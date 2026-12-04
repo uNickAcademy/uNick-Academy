@@ -178,7 +178,7 @@ export default async function GuidePage({ params }) {
             <h2>The lesson library</h2>
             <p className={own.muted}>
               The full library of 100+ ready-to-teach plans comes with the Full and Mentored tiers.{" "}
-              <Link href={`/${locale}/teacher-academy#inside`}>See what's included</Link>.
+              <Link href={`/${locale}/teacher-academy#inside`}>See what&apos;s included</Link>.
             </p>
           </section>
         )}

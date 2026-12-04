@@ -1,5 +1,7 @@
 import {NextRequest, NextResponse} from 'next/server'
 import {createAdminClient} from '@/lib/supabase/server'
+import {notifySchoolEmail, sendTeacherAcademyEmail} from '@/lib/email/send'
+import {applicationReceivedEmail} from '@/lib/teacher-academy/emails'
 import {
   CONTACT_CONSENT_TEXT,
   CURRENT_INTAKE,
@@ -95,6 +97,17 @@ export async function POST(request: NextRequest) {
       body: [data.tier, data.email, data.phone, data.heardFrom ? `źródło: ${data.heardFrom}` : null].filter(Boolean).join(' · '),
     })
     .then(undefined, (e: unknown) => console.error('[TeacherAcademy] notify failed', e))
+
+  const confirmation = applicationReceivedEmail({fullName: data.fullName, reference: row.reference})
+  await Promise.all([
+    sendTeacherAcademyEmail(data.email, confirmation.subject, confirmation.html),
+    notifySchoolEmail({
+      title: `Teacher Academy: nowe zgłoszenie ${row.reference}, ${data.fullName}`,
+      lines: [`Pakiet: ${data.tier}`, `E-mail: ${data.email}`, data.phone ? `Telefon: ${data.phone}` : '', data.motivation ? `Dlaczego: ${data.motivation}` : ''].filter(Boolean),
+      actionLabel: 'Otwórz zgłoszenia',
+      actionPath: '/admin/akademia',
+    }),
+  ]).catch((e) => console.error('[TeacherAcademy] emails failed', e))
 
   return NextResponse.json({success: true, reference: row.reference}, {status: 201})
 }

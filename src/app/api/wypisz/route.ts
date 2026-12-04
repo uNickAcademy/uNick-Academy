@@ -31,19 +31,30 @@ export async function POST(req: NextRequest) {
     console.error('[Wypisanie] Błąd odczytu logu:', readErr)
     return NextResponse.json({ error: 'Nie udało się teraz zapisać rezygnacji. Spróbuj za chwilę.' }, { status: 500 })
   }
-  if (!wpis?.email) {
+  // Linki z maili Teacher Academy mają własny log (bez wiersza students).
+  let found = wpis as { email: string; campaign: string | null; student_id: string | null } | null
+  if (!found?.email) {
+    const { data: ta } = await admin
+      .from('teacher_academy_email_log')
+      .select('email, step')
+      .eq('track_token', token)
+      .maybeSingle()
+    if (ta?.email) found = { email: ta.email as string, campaign: `teacher-academy:${ta.step}`, student_id: null }
+  }
+
+  if (!found?.email) {
     return NextResponse.json({ error: 'Nie rozpoznajemy tego linku.' }, { status: 404 })
   }
 
-  const email = (wpis.email as string).trim().toLowerCase()
+  const email = found.email.trim().toLowerCase()
 
   const { error: writeErr } = await admin
     .from('email_optouts')
     .upsert(
       {
         email_norm: email,
-        student_id: (wpis.student_id as string | null) ?? null,
-        campaign: (wpis.campaign as string | null) ?? null,
+        student_id: found.student_id ?? null,
+        campaign: found.campaign ?? null,
         source: 'link_w_mailu',
       },
       { onConflict: 'email_norm', ignoreDuplicates: true },

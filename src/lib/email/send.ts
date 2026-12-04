@@ -234,6 +234,11 @@ export async function sendBulkMessage(
   return sent
 }
 
+// Teacher Academy: gotowy HTML z src/lib/teacher-academy/emails.ts.
+export async function sendTeacherAcademyEmail(to: string, subject: string, html: string) {
+  await send(to, subject, html, 'Milly & Nick, uNick Academy <hello@unick-academy.pl>')
+}
+
 // ──────────────────────────────────────────
 // Publiczne funkcje
 // ──────────────────────────────────────────
