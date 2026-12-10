@@ -636,7 +636,7 @@ const POLL_MS = 1200;
   // ---------- boot ----------
   async function boot() {
     try {
-      const res = await fetch("gamedata.json");
+      const res = await fetch("/games/gamedata.json");
       GAMEDATA = await res.json();
       LOGO_URI = `data:image/png;base64,${GAMEDATA.logo}`;
       const bootLogo = document.getElementById("boot-logo");
