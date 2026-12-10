@@ -21,6 +21,20 @@ export default function MaterialsResourceLinks({ language, compact = false }: { 
           </div>
         </div>
       </Link>
+      <Link className={styles.feature} href="/games">
+        <div className={styles.featureArt} aria-hidden="true">
+          <div className={styles.samplePicture}>
+            <Image src="/games/preview-tree.png" alt="" width={240} height={234} unoptimized />
+          </div>
+          <div className={styles.sampleWord}>?</div>
+        </div>
+        <div className={styles.featureBody}>
+          <div>
+            <span className={styles.featureTitle}>{pl ? 'Gry' : 'Games'}</span>
+            <span className={styles.featureHint}>{pl ? 'Memory online · graj z innymi na żywo' : 'Memory online · play live with others'}</span>
+          </div>
+        </div>
+      </Link>
       <Link className={styles.feature} href={`/${language}/conversation-cards`}>
         <div className={styles.conversationArt} aria-hidden="true">
           <div className={styles.miniQuestion}>

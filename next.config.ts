@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "unickacademy.pl", pathname: "/wp-content/uploads/**" },
     ],
   },
+  // Gra Memory (public/games/index.html) jest statyczną stroną — /games bez
+  // rozszerzenia ma serwować wprost ten plik, bez przekierowania w adresie.
+  async rewrites() {
+    return [
+      { source: "/games", destination: "/games/index.html" },
+    ];
+  },
   // Polskie aliasy tras prawnych/kontaktu — stopka i CTA linkowały do /kontakt,
   // /polityka-prywatnosci i /regulamin, które nie istniały (404). Właściwe strony
   // żyją pod [locale]; przekierowujemy zamiast utrzymywać duplikaty treści.
