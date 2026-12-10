@@ -127,15 +127,22 @@ const POLL_MS = 1200;
   }
 
   // ---------- game construction ----------
+  // Pairs store only { cat, idx } — every player already has the full
+  // gamedata.json locally, so re-sending word text + base64 images through
+  // the synced room row would bloat every write/poll for no reason.
   function buildPairs(categoryKeys) {
     const pairs = [];
     categoryKeys.forEach((key) => {
       const cat = GAMEDATA.categories[key];
-      cat.items.forEach((item) => {
-        pairs.push({ cat: key, label: cat.label, word: item.word, img: item.img });
+      cat.items.forEach((item, idx) => {
+        pairs.push({ cat: key, idx });
       });
     });
     return pairs;
+  }
+
+  function pairItem(pair) {
+    return GAMEDATA.categories[pair.cat].items[pair.idx];
   }
 
   function buildCards(pairCount) {
@@ -535,12 +542,12 @@ const POLL_MS = 1200;
 
     const cardsHtml = data.cards.map((c, pos) => {
       const state = data.cardState[pos];
-      const pair = data.words[c.pairIndex];
+      const item = pairItem(data.words[c.pairIndex]);
       let front = "";
       if (c.type === "img") {
-        front = `<img src="data:image/png;base64,${pair.img}" alt="">`;
+        front = `<img src="data:image/png;base64,${item.img}" alt="">`;
       } else {
-        front = `<span class="word">${esc(pair.word)}</span>`;
+        front = `<span class="word">${esc(item.word)}</span>`;
       }
       const cls = ["card"];
       if (state === "flipped" || state === "matched") cls.push("flipped");
