@@ -11,11 +11,45 @@ Przekierowania **na poziomie ścieżek na nowej domenie** działają przez
 - stare slugi WordPress (`/dla-firm`, `/o-nas`, `/nauczyciele`, `/metoda`,
   `/dzieci`, `/mlodziez`, `/dorosli`, `/angielski-dla-*`, `/regulamin*`) →
   odpowiednie strony `/pl/...` (301),
-- polskie aliasy prawne/kontakt (`/kontakt`, `/polityka-prywatnosci`,
-  `/regulamin`) → `/pl/...` (307, zastane),
+- rzeczywiste slugi obecnej strony WordPress, zweryfikowane w jej sitemapie
+  (`/o-unick-academy`, `/nasi-lektorzy`, `/zapisy-na-zajecia-grupowe`,
+  `/zapisy-na-zajecia-indywidualne`, `/galeria`) → `/pl/meet-us`,
+  `/zapisy/grupowe`, `/zapisy/indywidualne` (301; `/galeria` tymczasowo na
+  `/pl/meet-us` — patrz uwaga o galerii niżej),
+- polskie aliasy prawne/kontaktu (`/kontakt`, `/polityka-prywatnosci`,
+  `/regulamin`) → `/pl/...` (301; `/kontakt` był wcześniej 307 — poprawione),
 - ujednolicenie slugów lokalnych per język (301).
 
 Pełna lista: `docs/redirect-map.csv`.
+
+### Audyt WordPressa (2026-12-11)
+
+Strona `unickacademy.pl` to WordPress + motyw **Divi** (v4.27.1), **bez
+wtyczki SEO** (brak Yoast i Rank Math — sprawdzone po meta tagach, sitemapie
+i nagłówkach HTTP). Wynika z tego:
+- brak meta description na jakiejkolwiek stronie (puste),
+- brak własnej mapy przekierowań po stronie WP (nie ma czego migrować poza
+  samymi slugami),
+- sitemapa to natywna sitemapa rdzenia WP (`/wp-sitemap.xml`), nie wtyczki.
+
+Wszystkie opublikowane strony (7, zweryfikowane w `/wp-sitemap-posts-page-1.xml`):
+`/` (strona główna), `/o-unick-academy/`, `/nasi-lektorzy/`, `/galeria/`,
+`/kontakt/`, `/zapisy-na-zajecia-grupowe/`, `/zapisy-na-zajecia-indywidualne/`.
+Brak osobnych wpisów (bloga).
+
+**Galeria** (`/galeria/`) ma 20 zdjęć z zajęć bez opisów/alt, bez odpowiednika
+na nowej stronie — brakująca treść, patrz punkt 4 niżej.
+
+### WHOIS domeny `unickacademy.pl` (dns.pl, 2026-12-11)
+- Abonent (właściciel): **Micom Jacek Mikołajczak**, ul. Młyńska 5/9,
+  61-729 Poznań — to firma marketingowa, nie uNick Academy.
+- Rejestrator: OVH SAS.
+- Serwery DNS: `ns1.microhost.pl`, `ns2.microhost.pl` (hosting Microhost).
+- Utworzona: 2024-09-24, opłacona do 2027-09-24.
+
+Żeby przejąć domenę, trzeba wystąpić do obecnego abonenta (Micom Jacek
+Mikołajczak) o transfer/zmianę abonenta w rejestrze .pl — to krok poza
+repozytorium i poza Vercel, patrz punkt 3 niżej.
 
 ## Co trzeba zrobić poza repozytorium (Vercel / DNS)
 
@@ -71,10 +105,24 @@ Then: Dynamic redirect → concat("https://unick-academy.pl", http.request.uri.p
 > hurtem na stronę główną.
 
 ### 4. Zasoby (zdjęcia nauczycieli)
-`src/app/lib/teachers.js` linkuje zdjęcia z `unickacademy.pl/wp-content/uploads/...`.
-Po wygaszeniu starej domeny te obrazy przestaną działać. **Do zrobienia:**
-przenieś pliki do `public/` (lub Supabase Storage) i zaktualizuj `PHOTO_BASE`.
-Zapisane w `SEO_CONTENT_NEEDED.md`.
+✅ Zrobione (2026-12-11): zdjęcia Nick, Adriana, Mada, Jack, Elliott, Gio
+pobrane z `unickacademy.pl/wp-content/uploads/...` i przeniesione do
+`public/team/`; `src/app/lib/teachers.js` i `next.config.ts` (remotePattern
+obrazów) już nie zależą od starej domeny.
+
+Nadal brakuje (nie są to zdjęcia profilowe, więc poza zakresem tej migracji):
+treść strony `/galeria/` (20 zdjęć z zajęć) — jeśli ma zostać, przenieś
+pliki do `public/gallery/` i zbuduj stronę `/galeria` zamiast tymczasowego
+przekierowania na `/pl/meet-us`.
+
+### 4a. Jeśli uda się odzyskać `unickacademy.pl` jako domenę główną
+Obecnie kanoniczna jest `unick-academy.pl` (ładniejszy branding, ale słabsze
+SEO). Jeśli `unickacademy.pl` wróci pod kontrolę uNick Academy, zamiana ról
+wymaga w repo: `siteConfig.url` w `src/app/lib/site-config.js`, `BASE` w
+`src/app/sitemap.ts` (pośrednio, bo czyta z `siteConfig.url`), oraz
+odwrócenia kierunku przekierowania domenowego w Vercel (`unick-academy.pl`
+→ `unickacademy.pl` zamiast odwrotnie). To osobna, późniejsza decyzja — nie
+robimy tego teraz, bo domena nie jest jeszcze odzyskana.
 
 ### 5. Weryfikacja po wdrożeniu
 - `curl -I http://unick-academy.pl` → 301 na https.

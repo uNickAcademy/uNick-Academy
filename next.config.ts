@@ -20,8 +20,6 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "xkydfgunafxfuzsggmca.supabase.co" },
-      // Zdjęcia nauczycieli na stronie marketingowej (z obecnej strony WP).
-      { protocol: "https", hostname: "unickacademy.pl", pathname: "/wp-content/uploads/**" },
     ],
   },
   // Gra Memory (public/games/index.html) jest statyczną stroną — /games bez
@@ -36,7 +34,9 @@ const nextConfig: NextConfig = {
   // żyją pod [locale]; przekierowujemy zamiast utrzymywać duplikaty treści.
   async redirects() {
     return [
-      { source: "/kontakt", destination: "/pl/contact", permanent: false },
+      // Stały adres kontaktu (również stary slug WordPress /kontakt/) — był
+      // tymczasowy (307), a to jeden kanoniczny URL od dawna, więc 301.
+      { source: "/kontakt", destination: "/pl/contact", permanent: true },
       // Bal został zdjęty ze strony; stare linki i kody QR prowadzą do Fundacji.
       { source: "/ball", destination: "/pl/foundation", permanent: false },
       { source: "/meterials", destination: "/pl/meterials", permanent: false },
@@ -69,6 +69,18 @@ const nextConfig: NextConfig = {
       { source: "/angielski-dla-dzieci", destination: "/pl/children", permanent: true },
       { source: "/angielski-dla-firm", destination: "/pl/companies", permanent: true },
       { source: "/regulamin-serwisu", destination: "/pl/terms-of-service", permanent: true },
+
+      // Rzeczywiste slugi obecnej strony WordPress (zweryfikowane w jej
+      // sitemapie, nie w domysłach) — brakowało dla nich mapowania, więc
+      // ruch z Google na te adresy łapał 404 po migracji domeny.
+      { source: "/o-unick-academy", destination: "/pl/meet-us", permanent: true },
+      { source: "/nasi-lektorzy", destination: "/pl/meet-us", permanent: true },
+      { source: "/zapisy-na-zajecia-grupowe", destination: "/zapisy/grupowe", permanent: true },
+      { source: "/zapisy-na-zajecia-indywidualne", destination: "/zapisy/indywidualne", permanent: true },
+      // Brak odpowiednika treści (patrz docs/HOSTING_AND_DOMAIN_REDIRECTS.md,
+      // sekcja o galerii) — kierujemy na najbliższą stronę ze zdjęciami,
+      // zamiast zostawiać 404 albo kierować na stronę główną.
+      { source: "/galeria", destination: "/pl/meet-us", permanent: true },
     ];
   },
 };

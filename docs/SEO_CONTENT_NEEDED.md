@@ -38,10 +38,10 @@ poprawiają widoczność w AI/Google). Uzupełnić, jeśli dane są aktualne:
 
 - Prawdziwe zdjęcie **wejścia/budynku** i **sali** w Rumianku → strona kontaktu
   i lokalna (obecnie hero kontaktu używa dekoracyjnego `PlaceholderMedia`).
-- Zdjęcia nauczycieli: obecnie linkowane ze starej domeny
-  `unickacademy.pl/wp-content/uploads/...` (`src/app/lib/teachers.js`). **Przenieść
-  do `public/` lub Supabase** przed wygaszeniem starej domeny — inaczej zdjęcia
-  przestaną się ładować.
+- ✅ Zdjęcia nauczycieli przeniesione do `public/team/` (2026-12-11) —
+  `src/app/lib/teachers.js` już nie zależy od starej domeny.
+- Galeria zajęć (`unickacademy.pl/galeria/`, 20 zdjęć) nie ma odpowiednika na
+  nowej stronie — patrz `docs/HOSTING_AND_DOMAIN_REDIRECTS.md`, sekcja 4.
 - Materiały case study (np. „100 Day Language Transformation”): punkt wyjścia,
   cel, czas trwania, mierzalne zmiany, cytaty ucznia/nauczyciela, link do playlisty.
 

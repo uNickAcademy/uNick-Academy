@@ -12,9 +12,14 @@ https://unickacademy.pl/mlodziez,https://unick-academy.pl/pl/teenagers,301,Stara
 https://unickacademy.pl/dorosli,https://unick-academy.pl/pl/adults,301,Stara oferta dla dorosłych,done_next_config
 https://unickacademy.pl/angielski-dla-dzieci,https://unick-academy.pl/pl/children,301,Stary URL frazowy,done_next_config
 https://unickacademy.pl/angielski-dla-firm,https://unick-academy.pl/pl/companies,301,Stary URL frazowy,done_next_config
-https://unickacademy.pl/kontakt,https://unick-academy.pl/pl/contact,301,Stary kontakt,done_next_config
+https://unickacademy.pl/kontakt,https://unick-academy.pl/pl/contact,301,Stary kontakt (slug zweryfikowany w sitemapie WP: /kontakt/) — był 307 w next.config.ts, poprawione na 301,done_next_config
 https://unickacademy.pl/regulamin,https://unick-academy.pl/pl/terms-of-service,301,Stary regulamin,done_next_config
 https://unickacademy.pl/regulamin-serwisu,https://unick-academy.pl/pl/terms-of-service,301,Stary regulamin (wariant),done_next_config
 https://unickacademy.pl/polityka-prywatnosci,https://unick-academy.pl/pl/privacy-policy,301,Stara polityka prywatności,done_next_config
+https://unickacademy.pl/o-unick-academy,https://unick-academy.pl/pl/meet-us,301,Rzeczywisty slug WP (zweryfikowany w sitemapie) — strona „O nas”; brakowało mapowania (/o-nas nie istnieje na WP),done_next_config
+https://unickacademy.pl/nasi-lektorzy,https://unick-academy.pl/pl/meet-us,301,Rzeczywisty slug WP (zweryfikowany w sitemapie) — strona z lektorami; brakowało mapowania (/nauczyciele nie istnieje na WP),done_next_config
+https://unickacademy.pl/zapisy-na-zajecia-grupowe,https://unick-academy.pl/zapisy/grupowe,301,Rzeczywisty slug WP — formularz zapisów grupowych; brakowało mapowania,done_next_config
+https://unickacademy.pl/zapisy-na-zajecia-indywidualne,https://unick-academy.pl/zapisy/indywidualne,301,Rzeczywisty slug WP — formularz zapisów indywidualnych; brakowało mapowania,done_next_config
+https://unickacademy.pl/galeria,https://unick-academy.pl/pl/meet-us,301,"Rzeczywisty slug WP — galeria 20 zdjęć z zajęć, bez opisów/alt. Na nowej stronie NIE MA odpowiednika (brak treści) — tymczasowo kierujemy na najbliższą stronę ze zdjęciami zamiast zostawiać 404; do zrobienia: właściwa strona /galeria z przeniesionymi zdjęciami",done_next_config_tymczasowe
 https://unick-academy.pl/en/szkola-jezykowa-tarnowo-podgorne,https://unick-academy.pl/en/english-school-tarnowo-podgorne,301,Ujednolicenie slugów lokalnych per język,done_next_config
 https://unick-academy.pl/pl/english-school-tarnowo-podgorne,https://unick-academy.pl/pl/szkola-jezykowa-tarnowo-podgorne,301,Ujednolicenie slugów lokalnych per język,done_next_config

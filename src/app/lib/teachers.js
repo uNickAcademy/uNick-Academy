@@ -10,31 +10,30 @@
 // przesuwa się w górę — ta sama reguła siedzi w kolumnie `sort_order` w bazie
 // (migracja 20260916120000), żeby panel admina i strona pokazywały to samo.
 //
-// Zdjęcia w trakcie przeprowadzki: część leży już na naszym Supabase (wgrana
-// przez panel, z usuniętym tłem), część wciąż wisi na starej stronie
-// WordPress. Te drugie znikną razem z nią, więc docelowo wszystkie mają być
-// nasze. Tłumaczone pola (role) żyją w dictionaries/{en,pl}.js pod teachers.<id>.
+// Zdjęcia: wszystkie leżą teraz u nas (część na Supabase, część w public/team/,
+// przeniesione z WordPressa przy okazji migracji domeny — patrz
+// docs/HOSTING_AND_DOMAIN_REDIRECTS.md). Tłumaczone pola (role) żyją w
+// dictionaries/{en,pl}.js pod teachers.<id>.
 
-const WP = "https://unickacademy.pl/wp-content/uploads/2024/08";
 const STORAGE = "https://xkydfgunafxfuzsggmca.supabase.co/storage/v1/object/public/teacher-photos";
 
 export const teachers = [
   // Założyciele
-  { id: "nick", name: "Nick", tone: "blue", photo: `${WP}/Nick.png`, audiences: [] },
+  { id: "nick", name: "Nick", tone: "blue", photo: "/team/nick.png", audiences: [] },
   { id: "toni", name: "Toni", tone: "red", photo: "/team/toni.png", audiences: [] },
 
   // Z filmem
   { id: "bertie", name: "Bertie", tone: "cream", photo: "/team/bertie.png", audiences: [] },
-  { id: "gio", name: "Gio", tone: "sand", photo: "https://unickacademy.pl/wp-content/uploads/2024/09/Gio.png", audiences: [] },
-  { id: "jack", name: "Jack", tone: "blue", photo: `${WP}/Jack.png`, audiences: [] },
+  { id: "gio", name: "Gio", tone: "sand", photo: "/team/gio.png", audiences: [] },
+  { id: "jack", name: "Jack", tone: "blue", photo: "/team/jack.png", audiences: [] },
   { id: "shakina", name: "Shakina", tone: "red", photo: `${STORAGE}/09c96b8e-e714-46bc-9a76-6ab46789b66f/photo.png`, audiences: [] },
   { id: "tim", name: "Tim", tone: "cream", photo: `${STORAGE}/e6ac28dd-0fcf-4b24-bedd-a7d0c2403db5/photo.png`, audiences: [] },
   { id: "yan", name: "Yan", tone: "sand", photo: `${STORAGE}/ad4ca664-90b5-4a2c-9de9-0fabd79da03e/photo.png`, audiences: [] },
 
   // Ze zdjęciem, bez filmu
-  { id: "adriana", name: "Adriana", tone: "blue", photo: `${WP}/Adriana.png`, audiences: [] },
-  { id: "elliot", name: "Elliott", tone: "red", photo: `${WP}/Elliott.png`, audiences: [] },
-  { id: "mada", name: "Mada", tone: "cream", photo: `${WP}/Mada.png`, audiences: [] },
+  { id: "adriana", name: "Adriana", tone: "blue", photo: "/team/adriana.png", audiences: [] },
+  { id: "elliot", name: "Elliott", tone: "red", photo: "/team/elliott.png", audiences: [] },
+  { id: "mada", name: "Mada", tone: "cream", photo: "/team/mada.png", audiences: [] },
 
   // Bez zdjęcia i filmu
   { id: "michelle", name: "Michelle", tone: "sand", photo: null, audiences: [] },
