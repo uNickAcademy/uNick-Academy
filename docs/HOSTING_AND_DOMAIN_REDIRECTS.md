@@ -51,6 +51,38 @@ na nowej stronie — brakująca treść, patrz punkt 4 niżej.
 Mikołajczak) o transfer/zmianę abonenta w rejestrze .pl — to krok poza
 repozytorium i poza Vercel, patrz punkt 3 niżej.
 
+### Kolejność: najpierw odzyskać domenę, dopiero potem kończyć z BestLine (2026-12-11)
+
+Analiza widoczności w Google (raport SEO/LLM z grudnia 2026) pokazuje, że
+to **`unickacademy.pl`** ma realnie zaindeksowane podstrony i widoczność w
+wyszukiwarce (`/o-unick-academy/`, `/nasi-lektorzy/`, `/kontakt/`, itd.),
+podczas gdy `unick-academy.pl` w wynikach wyszukiwania praktycznie nie
+istnieje jako serwis — pojawia się głównie jako adres e-mail
+(`hello@unick-academy.pl`) i w rejestrach firmowych. Innymi słowy: to stara
+domena niesie całą dotychczasową wartość SEO, nie nowa.
+
+Z tego wynika konkretna kolejność działań, **ważniejsza niż szybkie
+zamknięcie umowy z BestLine**:
+
+1. Najpierw wynegocjować z obecnym abonentem (Micom Jacek Mikołajczak /
+   BestLine) transfer `unickacademy.pl` na uNick Academy. Dopóki to trwa,
+   domena powinna **zostać aktywna i z ważnym SSL** — jeśli przez ten czas
+   przestanie działać albo straci certyfikat, Google może ją zacząć
+   traktować jako niedostępną/niebezpieczną i ta przewaga SEO przepadnie.
+   (Praktyczna konsekwencja: faktury za utrzymanie `unickacademy.pl` u
+   BestLine, np. za odnowienie SSL, warto w tym okresie płacić — to koszt
+   utrzymania czegoś wartościowego, nie zbędny wydatek).
+2. Dopiero po faktycznym przejęciu domeny: dodać `unickacademy.pl` do
+   projektu w Vercel i zdecydować, która domena jest kanoniczna (patrz
+   punkt 4a niżej — prawdopodobnie `unickacademy.pl` zamiast
+   `unick-academy.pl`, zgodnie z preferencją i danymi SEO).
+3. Dopiero wtedy kończyć relację z BestLine (hosting, SSL, inne usługi) —
+   nie wcześniej, żeby nie zostać bez kontroli nad domeną w trakcie
+   negocjacji.
+
+Odwrócenie tej kolejności (najpierw zerwanie z BestLine) ryzykuje utratę
+dostępu do domeny z realną wartością SEO, zanim zdąży się ją przejąć.
+
 ## Co trzeba zrobić poza repozytorium (Vercel / DNS)
 
 Poniższych rzeczy **nie da się** zrobić samym kodem aplikacji — wymagają
