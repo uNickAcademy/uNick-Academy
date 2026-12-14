@@ -8,7 +8,6 @@ const POLL_MS = 1200;
 
   const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const FLIP_BACK_DELAY = 950;
-  const MAX_CATEGORIES = 3;
 
   let GAMEDATA = null;
   let LOGO_URI = "";
@@ -127,18 +126,14 @@ const POLL_MS = 1200;
   }
 
   // ---------- game construction ----------
-  // Pairs store only { cat, idx } — every player already has the full
-  // gamedata.json locally, so re-sending word text + base64 images through
-  // the synced room row would bloat every write/poll for no reason.
-  function buildPairs(categoryKeys) {
-    const pairs = [];
-    categoryKeys.forEach((key) => {
-      const cat = GAMEDATA.categories[key];
-      cat.items.forEach((item, idx) => {
-        pairs.push({ cat: key, idx });
-      });
-    });
-    return pairs;
+  // One topic per game, every one of its pictures used, each picture
+  // appearing twice (picture-to-picture matching, no word cards). Pairs
+  // store only { cat, idx } — every player already has the full
+  // gamedata.json locally, so re-sending the base64 image through the
+  // synced room row would bloat every write/poll for no reason.
+  function buildPairs(categoryKey) {
+    const cat = GAMEDATA.categories[categoryKey];
+    return cat.items.map((item, idx) => ({ cat: categoryKey, idx }));
   }
 
   function pairItem(pair) {
@@ -148,19 +143,19 @@ const POLL_MS = 1200;
   function buildCards(pairCount) {
     const cards = [];
     for (let i = 0; i < pairCount; i++) {
-      cards.push({ pairIndex: i, type: "img" });
-      cards.push({ pairIndex: i, type: "word" });
+      cards.push({ pairIndex: i });
+      cards.push({ pairIndex: i });
     }
     return shuffle(cards);
   }
 
-  async function createRoom(categoryKeys, hostName) {
+  async function createRoom(categoryKey, hostName) {
     const code = randomCode();
-    const words = buildPairs(categoryKeys);
+    const words = buildPairs(categoryKey);
     const cards = buildCards(words.length);
     const store = createRoomStore(code);
     const data = {
-      categories: categoryKeys,
+      category: categoryKey,
       words,
       cards,
       cardState: cards.map(() => "hidden"),
@@ -199,7 +194,7 @@ const POLL_MS = 1200;
     if (Date.now() - (data.flippedAt || 0) < FLIP_BACK_DELAY) return;
     const a = data.cards[data.flipped[0]];
     const b = data.cards[data.flipped[1]];
-    const isMatch = a.pairIndex === b.pairIndex && a.type !== b.type;
+    const isMatch = a.pairIndex === b.pairIndex;
     if (isMatch) return;
     const cardState = data.cardState.slice();
     cardState[data.flipped[0]] = "hidden";
@@ -211,7 +206,7 @@ const POLL_MS = 1200;
   async function handleCardClick(store, data, pos) {
     const myTurnId = data.order[data.turnIdx % data.order.length];
     if (myTurnId !== myId) {
-      toast("Poczekaj na swoją kolej ⏳");
+      toast("Wait for your turn ⏳");
       return;
     }
     if (data.status !== "playing") return;
@@ -229,7 +224,7 @@ const POLL_MS = 1200;
 
     const a = data.cards[flipped[0]];
     const b = data.cards[flipped[1]];
-    const isMatch = a.pairIndex === b.pairIndex && a.type !== b.type;
+    const isMatch = a.pairIndex === b.pairIndex;
 
     if (isMatch) {
       cardState[flipped[0]] = "matched";
@@ -261,7 +256,7 @@ const POLL_MS = 1200;
   }
 
   async function restartRoom(store, data) {
-    const words = buildPairs(data.categories);
+    const words = buildPairs(data.category);
     const cards = buildCards(words.length);
     const players = {};
     Object.keys(data.players).forEach((id) => {
@@ -313,8 +308,8 @@ const POLL_MS = 1200;
   function renderHome(prefillCode) {
     const offlineNote = !db
       ? `<div class="note-box">
-          Grasz w <strong>trybie lokalnym</strong> (na jednym urządzeniu) — serwer gry jest chwilowo
-          niedostępny. Nadal możesz zagrać na zmianę z kolegą/koleżanką przy jednym ekranie.
+          You're playing in <strong>local mode</strong> (one device) — the game server is temporarily
+          unavailable. You can still play by taking turns with a friend on one screen.
         </div>`
       : "";
 
@@ -322,35 +317,35 @@ const POLL_MS = 1200;
       ${topbarHtml()}
       <div class="screen">
         <div class="hero">
-          <h1>Memory z fiszkami uNick Academy 🧠</h1>
-          <p>Dopasuj obrazek do słówka. Graj ze znajomymi online albo przy jednym ekranie.</p>
+          <h1>uNick Academy Memory 🧠</h1>
+          <p>Match the pictures. Play with friends online or take turns on one screen.</p>
         </div>
         ${offlineNote}
         <div class="home-actions">
           <div class="action-card">
             <div class="emoji">🎮</div>
-            <h3>Stwórz grę</h3>
-            <p>Wybierz kategorię i zaproś innych kodem pokoju.</p>
-            <button class="btn-primary" id="btn-create">Stwórz grę</button>
+            <h3>Create a game</h3>
+            <p>Pick a topic and invite others with a room code.</p>
+            <button class="btn-primary" id="btn-create">Create game</button>
           </div>
           <div class="action-card">
             <div class="emoji">🔑</div>
-            <h3>Dołącz do gry</h3>
-            <p>Wpisz 4-znakowy kod pokoju od nauczyciela.</p>
+            <h3>Join a game</h3>
+            <p>Enter the 4-character room code from your teacher.</p>
             <div class="field" style="width:100%">
-              <input type="text" id="join-code" maxlength="4" placeholder="np. AB3D" style="text-transform:uppercase;text-align:center;font-weight:800;letter-spacing:0.2em" value="${esc(prefillCode || "")}">
+              <input type="text" id="join-code" maxlength="4" placeholder="e.g. AB3D" style="text-transform:uppercase;text-align:center;font-weight:800;letter-spacing:0.2em" value="${esc(prefillCode || "")}">
             </div>
-            <button class="btn-secondary" id="btn-join">Dołącz</button>
+            <button class="btn-secondary" id="btn-join">Join</button>
           </div>
         </div>
       </div>
-      <footer class="credit">uNick Academy · fiszki do nauki angielskiego</footer>
+      <footer class="credit">uNick Academy · English flashcards</footer>
     `);
 
     document.getElementById("btn-create").onclick = () => renderSetup();
     document.getElementById("btn-join").onclick = () => {
       const code = document.getElementById("join-code").value.trim().toUpperCase();
-      if (code.length !== 4) { toast("Podaj 4-znakowy kod pokoju"); return; }
+      if (code.length !== 4) { toast("Enter a 4-character room code"); return; }
       renderNamePrompt("join", code);
     };
     const codeInput = document.getElementById("join-code");
@@ -362,12 +357,12 @@ const POLL_MS = 1200;
 
   function renderSetup() {
     const cats = Object.keys(GAMEDATA.categories);
-    let selected = [cats[0]];
+    let selected = cats[0];
 
     function catChip(key) {
       const cat = GAMEDATA.categories[key];
       const img = `data:image/png;base64,${cat.items[0].img}`;
-      const sel = selected.includes(key) ? "selected" : "";
+      const sel = selected === key ? "selected" : "";
       return `<div class="cat-chip ${sel}" data-cat="${esc(key)}">
         <img src="${img}" alt="">
         <span>${esc(cat.label)}</span>
@@ -378,14 +373,14 @@ const POLL_MS = 1200;
       ${topbarHtml()}
       <div class="screen">
         <div class="panel">
-          <h2>Wybierz kategorie (max ${MAX_CATEGORIES})</h2>
-          <p class="cat-hint">Każda kategoria dodaje 4 pary kart (8 kart na planszy).</p>
+          <h2>Choose a topic</h2>
+          <p class="cat-hint">You'll play with every picture in this topic, each one paired with itself.</p>
           <div class="category-grid" id="cat-grid">
             ${cats.map(catChip).join("")}
           </div>
           <div class="row center">
-            <button class="btn-ghost" id="btn-back">← Wróć</button>
-            <button class="btn-primary" id="btn-next">Dalej →</button>
+            <button class="btn-ghost" id="btn-back">← Back</button>
+            <button class="btn-primary" id="btn-next">Next →</button>
           </div>
         </div>
       </div>
@@ -393,46 +388,36 @@ const POLL_MS = 1200;
 
     function refreshChips() {
       document.querySelectorAll(".cat-chip").forEach((el) => {
-        el.classList.toggle("selected", selected.includes(el.dataset.cat));
+        el.classList.toggle("selected", el.dataset.cat === selected);
       });
     }
 
     document.getElementById("cat-grid").addEventListener("click", (e) => {
       const chip = e.target.closest(".cat-chip");
       if (!chip) return;
-      const key = chip.dataset.cat;
-      if (selected.includes(key)) {
-        selected = selected.filter((k) => k !== key);
-      } else {
-        if (selected.length >= MAX_CATEGORIES) {
-          toast(`Możesz wybrać maksymalnie ${MAX_CATEGORIES} kategorie`);
-          return;
-        }
-        selected = selected.concat([key]);
-      }
+      selected = chip.dataset.cat;
       refreshChips();
     });
 
     document.getElementById("btn-back").onclick = goHome;
     document.getElementById("btn-next").onclick = () => {
-      if (selected.length === 0) { toast("Wybierz przynajmniej jedną kategorię"); return; }
       renderNamePrompt("create", null, selected);
     };
   }
 
-  function renderNamePrompt(mode, code, categories) {
+  function renderNamePrompt(mode, code, categoryKey) {
     setView(`
       ${topbarHtml()}
       <div class="screen">
         <div class="panel">
-          <h2>${mode === "create" ? "Jak masz na imię?" : `Dołączasz do pokoju ${esc(code)}`}</h2>
+          <h2>${mode === "create" ? "What's your name?" : `Joining room ${esc(code)}`}</h2>
           <div class="field">
-            <label for="name-input">Twoje imię</label>
-            <input type="text" id="name-input" maxlength="18" placeholder="np. Zosia" value="${esc(localPlayerName)}">
+            <label for="name-input">Your name</label>
+            <input type="text" id="name-input" maxlength="18" placeholder="e.g. Sophie" value="${esc(localPlayerName)}">
           </div>
           <div class="row">
-            <button class="btn-ghost" id="btn-back">← Wróć</button>
-            <button class="btn-primary" id="btn-go">${mode === "create" ? "Stwórz pokój" : "Dołącz"}</button>
+            <button class="btn-ghost" id="btn-back">← Back</button>
+            <button class="btn-primary" id="btn-go">${mode === "create" ? "Create room" : "Join"}</button>
           </div>
         </div>
       </div>
@@ -441,14 +426,14 @@ const POLL_MS = 1200;
     input.focus();
     document.getElementById("btn-back").onclick = () => (mode === "create" ? renderSetup() : goHome());
     const go = async () => {
-      const name = input.value.trim().slice(0, 18) || "Gracz";
+      const name = input.value.trim().slice(0, 18) || "Player";
       localPlayerName = name;
       if (mode === "create") {
-        const c = await createRoom(categories, name);
+        const c = await createRoom(categoryKey, name);
         enterRoom(c);
       } else {
         const res = await joinRoom(code, name);
-        if (!res.ok) { toast("Nie znaleziono pokoju o tym kodzie"); return; }
+        if (!res.ok) { toast("No room found with that code"); return; }
         enterRoom(code);
       }
     };
@@ -463,7 +448,7 @@ const POLL_MS = 1200;
     const store = createRoomStore(code);
     currentUnsub = store.subscribe((data) => {
       if (!data) {
-        setView(`${topbarHtml()}<div class="screen"><div class="panel"><h2>Pokój zniknął</h2><p>Ten pokój gry już nie istnieje.</p><button class="btn-primary" id="btn-home">Strona główna</button></div></div>`);
+        setView(`${topbarHtml()}<div class="screen"><div class="panel"><h2>Room not found</h2><p>This game room no longer exists.</p><button class="btn-primary" id="btn-home">Home</button></div></div>`);
         const b = document.getElementById("btn-home");
         if (b) b.onclick = goHome;
         return;
@@ -497,25 +482,25 @@ const POLL_MS = 1200;
     const isHost = data.hostId === myId;
     const link = location.origin + location.pathname + "#" + currentCode;
     setView(`
-      ${topbarHtml("Poczekalnia")}
+      ${topbarHtml("Waiting room")}
       <div class="screen">
         <div class="panel">
-          <h2>Kod pokoju</h2>
+          <h2>Room code</h2>
           <div class="room-code-display">${esc(currentCode)}</div>
           <div class="row center">
-            <button class="btn-secondary" id="btn-copy">Kopiuj link do pokoju</button>
+            <button class="btn-secondary" id="btn-copy">Copy room link</button>
           </div>
         </div>
         <div class="panel">
-          <h2>Gracze (${data.order.length})</h2>
+          <h2>Players (${data.order.length})</h2>
           ${playerListHtml(data)}
         </div>
         ${isHost ? `
         <div class="row center">
-          <button class="btn-primary" id="btn-start" ${data.order.length < 1 ? "disabled" : ""}>Rozpocznij grę ▶</button>
-        </div>` : `<p style="text-align:center;color:#5a5447">Czekasz, aż host rozpocznie grę…</p>`}
+          <button class="btn-primary" id="btn-start" ${data.order.length < 1 ? "disabled" : ""}>Start game ▶</button>
+        </div>` : `<p style="text-align:center;color:#5a5447">Waiting for the host to start the game…</p>`}
         <div class="row center" style="margin-top:0.5rem">
-          <button class="btn-ghost" id="btn-leave">Opuść pokój</button>
+          <button class="btn-ghost" id="btn-leave">Leave room</button>
         </div>
       </div>
     `);
@@ -523,9 +508,9 @@ const POLL_MS = 1200;
     if (copyBtn) copyBtn.onclick = async () => {
       try {
         await navigator.clipboard.writeText(link);
-        toast("Skopiowano link!");
+        toast("Link copied!");
       } catch (e) {
-        toast("Nie udało się skopiować — przekaż kod: " + currentCode);
+        toast("Couldn't copy — share the code instead: " + currentCode);
       }
     };
     const startBtn = document.getElementById("btn-start");
@@ -543,12 +528,7 @@ const POLL_MS = 1200;
     const cardsHtml = data.cards.map((c, pos) => {
       const state = data.cardState[pos];
       const item = pairItem(data.words[c.pairIndex]);
-      let front = "";
-      if (c.type === "img") {
-        front = `<img src="data:image/png;base64,${item.img}" alt="">`;
-      } else {
-        front = `<span class="word">${esc(item.word)}</span>`;
-      }
+      const front = `<img src="data:image/png;base64,${item.img}" alt="${esc(item.word)}">`;
       const cls = ["card"];
       if (state === "flipped" || state === "matched") cls.push("flipped");
       if (state === "matched") cls.push("matched");
@@ -562,17 +542,17 @@ const POLL_MS = 1200;
     }).join("");
 
     setView(`
-      ${topbarHtml("Kod: " + currentCode)}
+      ${topbarHtml("Code: " + currentCode)}
       <div class="screen">
         <div class="turn-banner ${isMyTurn ? "my-turn" : ""}">
-          ${isMyTurn ? "Twoja kolej! Wybierz kartę 🎯" : `Kolej: ${esc(myTurnName)}`}
+          ${isMyTurn ? "Your turn! Pick a card 🎯" : `Turn: ${esc(myTurnName)}`}
         </div>
         <div class="board">${cardsHtml}</div>
         <div class="panel">
-          <h2>Wyniki</h2>
+          <h2>Scores</h2>
           ${playerListHtml(data)}
         </div>
-        ${isHost ? `<div class="row center"><button class="btn-ghost" id="btn-skip">Pomiń turę (gdy ktoś zniknął)</button></div>` : ""}
+        ${isHost ? `<div class="row center"><button class="btn-ghost" id="btn-skip">Skip turn (if someone disappeared)</button></div>` : ""}
       </div>
     `);
 
@@ -599,13 +579,13 @@ const POLL_MS = 1200;
     </li>`).join("");
 
     setView(`
-      ${topbarHtml("Koniec gry")}
+      ${topbarHtml("Game over")}
       <div class="screen">
-        <div class="hero"><h1>Brawo! 🎉</h1><p>Wszystkie pary dopasowane.</p></div>
-        <div class="panel"><h2>Wyniki końcowe</h2><ul class="result-list">${rows}</ul></div>
+        <div class="hero"><h1>Well done! 🎉</h1><p>All pairs matched.</p></div>
+        <div class="panel"><h2>Final scores</h2><ul class="result-list">${rows}</ul></div>
         <div class="row center">
-          ${isHost ? `<button class="btn-primary" id="btn-again">Zagraj ponownie</button>` : ""}
-          <button class="btn-secondary" id="btn-home">Strona główna</button>
+          ${isHost ? `<button class="btn-primary" id="btn-again">Play again</button>` : ""}
+          <button class="btn-secondary" id="btn-home">Home</button>
         </div>
       </div>
     `);
@@ -649,7 +629,7 @@ const POLL_MS = 1200;
       const bootLogo = document.getElementById("boot-logo");
       if (bootLogo) bootLogo.src = LOGO_URI;
     } catch (e) {
-      setView(`<div class="screen"><div class="panel"><h2>Błąd ładowania</h2><p>Nie udało się wczytać danych gry. Odśwież stronę.</p></div></div>`);
+      setView(`<div class="screen"><div class="panel"><h2>Loading error</h2><p>Couldn't load the game data. Please refresh the page.</p></div></div>`);
       return;
     }
 
