@@ -43,8 +43,11 @@
 }
 
 .samplePicture .gameMascot {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
   object-fit: contain;
-  padding: 8px;
 }
 
 .sampleWord {
