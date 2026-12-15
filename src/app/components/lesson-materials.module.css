@@ -42,6 +42,11 @@
   object-fit: cover;
 }
 
+.samplePicture .gameMascot {
+  object-fit: contain;
+  padding: 8px;
+}
+
 .sampleWord {
   color: var(--color-blue);
   font-size: clamp(19px, 4vw, 29px);
