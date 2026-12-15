@@ -34,7 +34,7 @@ const NAV = [
   { href: '/admin/zaleglosci', label: 'Zaległości', icon: AlertTriangle },
   { href: '/admin/komunikacja', label: 'Komunikacja', icon: Megaphone },
   // Agent Skrzynki: treści maili to dane osobowe, więc tylko dla admina.
-  { href: '/admin/skrzynka', label: 'Skrzynka', icon: Mail, adminOnly: true },
+  { href: '/admin/skrzynka', label: 'Skrzynka', icon: Mail },
   { href: '/admin/vouchery', label: 'Vouchery', icon: Gift },
   { href: '/admin/polecenia', label: 'Polecenia', icon: Gift, adminOnly: true },
   { href: '/ufos', label: 'Finanse (uFOS)', icon: Landmark, adminOnly: true },
