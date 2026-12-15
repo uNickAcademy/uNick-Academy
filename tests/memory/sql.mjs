@@ -9,6 +9,7 @@ try {
   await db.exec(
     await readFile(new URL("../../supabase/migrations/20261215093454_memory_transactional_rooms_v2.sql", import.meta.url), "utf8"),
   );
+  await db.exec(await readFile(new URL("../../supabase/seeds/memory-food-topics.sql", import.meta.url), "utf8"));
   const call = async (command, input = {}, credential = "") =>
     (
       await db.query(
@@ -145,7 +146,7 @@ try {
   ).rows;
   assert(modes[0].relrowsecurity);
   console.log(
-    "PASS: PostgreSQL API, all 29 topic sizes, exactly two of every picture, credentials, joins, host controls, mismatch delay, turn order, repeat clicks, concurrent duplicates, scores, finish, replay, stale rounds, invalid inputs, anonymous RPC and table isolation.",
+    "PASS: PostgreSQL API, all catalogue topic sizes, exactly two of every picture, credentials, joins, host controls, mismatch delay, turn order, repeat clicks, concurrent duplicates, scores, finish, replay, stale rounds, invalid inputs, anonymous RPC and table isolation.",
   );
 } catch (e) {
   console.error("FAIL:", e.message, e.where || "");

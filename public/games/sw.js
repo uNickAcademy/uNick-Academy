@@ -1,5 +1,5 @@
 /* Cache only this game's shell and pictures. Never cache room traffic. */
-const CACHE = "unick-memory-v2-2";
+const CACHE = "unick-memory-v2-3";
 const shell = [
   "/games",
   "./",

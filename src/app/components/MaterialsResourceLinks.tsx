@@ -24,7 +24,7 @@ export default function MaterialsResourceLinks({ language, compact = false }: { 
       <Link className={styles.feature} href="/games">
         <div className={styles.featureArt} aria-hidden="true">
           <div className={styles.samplePicture}>
-            <Image src="/games/preview-tree.png" alt="" width={240} height={234} unoptimized />
+            <Image src="/games/assets/unickorn.png" alt="" width={300} height={300} unoptimized />
           </div>
           <div className={styles.sampleWord}>?</div>
         </div>

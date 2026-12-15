@@ -2,7 +2,7 @@
 
 One static page, plain HTML/CSS/JavaScript. No build step, framework or browser SDK.
 
-29 topics / 562 pictures. Every picture in the selected topic appears exactly twice.
+30 active topics / 562 pictures. Every picture in the selected topic appears exactly twice.
 Excluded by request: Numbers, Colours, Shapes, Time and Calendar.
 
 ## Run locally
@@ -71,3 +71,15 @@ No test credentials or room data should be committed or deployed.
 
 On phones, the score strip stays pinned while scrolling large boards and repeats
 the current turn. The horizontal player list can be focused and scrolled by keyboard.
+
+## Food topics
+
+Fruit & Vegetables: 29 pairs / 58 cards. Food: 35 pairs / 70 cards, including
+drinks and all remaining food pictures. Together they use every original Food
+illustration once. The original 64-pair Food topic is archived from the picker
+and retained for existing rooms and saved games. Archived entries are also
+excluded from topic counts and keyboard navigation. New catalogue rows are in
+`supabase/seeds/memory-food-topics.sql`. The crop source images are unchanged.
+
+The materials-page Games tile uses the existing waving uNickorn at
+`/games/assets/unickorn.png`; it no longer references the removed preview file.

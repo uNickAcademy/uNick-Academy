@@ -34,7 +34,7 @@ const esc = (value) =>
   );
 const uid = () => crypto.randomUUID();
 const topic = () =>
-  topics.find((item) => item.id === room?.topicId || item.id === selected);
+  topics.find((item) => item.id === (room?.topicId || selected));
 function toast(message) {
   notice.textContent = message;
   notice.classList.add("show");
@@ -91,8 +91,9 @@ function home() {
   );
 }
 function picker() {
+  const choices = topics.filter(item => !item.archived);
   show(
-    `${headingBack()}<div class="page-heading"><div><div class="eyebrow">Let’s make a little memory</div><h2>Choose your world.</h2><p>Pick one topic. We’ll use every picture, twice.</p></div><span class="count-tag">${topics.length} topics to explore</span></div><div class="topic-grid" role="radiogroup" aria-label="Choose one topic">${topics.map((item, i) => `<button class="topic" role="radio" aria-checked="${selected === item.id}" tabindex="${selected === item.id || (!selected && i === 0) ? 0 : -1}" data-topic="${item.id}"><span class="selected-check" aria-hidden="true">✓</span><img src="${item.cards[0].src}" alt="" loading="lazy"><strong>${esc(item.title)}</strong><small>${item.cards.length} pairs · ${item.cards.length * 2} cards</small></button>`).join("")}</div><div class="topic-action"><div id="selected-summary">${selected ? `<strong>${esc(topic().title)}</strong><small>${topic().cards.length} pairs to discover</small>` : "<strong>One topic, all its pictures.</strong><small>Choose a topic above to begin.</small>"}</div><button id="topic-next" class="button" data-action="topic-next" ${selected ? "" : "disabled"}>Next <span aria-hidden="true">→</span></button></div>`,
+    `${headingBack()}<div class="page-heading"><div><div class="eyebrow">Let’s make a little memory</div><h2>Choose your world.</h2><p>Pick one topic. We’ll use every picture, twice.</p></div><span class="count-tag">${choices.length} topics to explore</span></div><div class="topic-grid" role="radiogroup" aria-label="Choose one topic">${choices.map((item, i) => `<button class="topic" role="radio" aria-checked="${selected === item.id}" tabindex="${selected === item.id || (!selected && i === 0) ? 0 : -1}" data-topic="${item.id}"><span class="selected-check" aria-hidden="true">✓</span><img src="${item.cards[0].src}" alt="" loading="lazy"><strong>${esc(item.title)}</strong><small>${item.cards.length} pairs · ${item.cards.length * 2} cards</small></button>`).join("")}</div><div class="topic-action"><div id="selected-summary">${selected ? `<strong>${esc(topic().title)}</strong><small>${topic().cards.length} pairs to discover</small>` : "<strong>One topic, all its pictures.</strong><small>Choose a topic above to begin.</small>"}</div><button id="topic-next" class="button" data-action="topic-next" ${selected ? "" : "disabled"}>Next <span aria-hidden="true">→</span></button></div>`,
     "picker",
   );
 }
@@ -143,7 +144,7 @@ async function preload(item) {
     );
   if ("caches" in window) {
     try {
-      const cache = await caches.open("unick-memory-v2-2");
+      const cache = await caches.open("unick-memory-v2-3");
       await cache.addAll(
         item.cards.map((card) => new URL(card.src, document.baseURI).href),
       );
@@ -482,17 +483,18 @@ app.addEventListener("submit", async (event) => {
 app.addEventListener("keydown", (event) => {
   const target = event.target.closest("[data-topic]");
   if (!target) return;
-  const index = topics.findIndex((t) => t.id === target.dataset.topic);
+  const choices = topics.filter(item => !item.archived);
+  const index = choices.findIndex((t) => t.id === target.dataset.topic);
   let next;
   if (["ArrowRight", "ArrowDown"].includes(event.key))
-    next = (index + 1) % topics.length;
+    next = (index + 1) % choices.length;
   if (["ArrowLeft", "ArrowUp"].includes(event.key))
-    next = (index + topics.length - 1) % topics.length;
+    next = (index + choices.length - 1) % choices.length;
   if (event.key === "Home") next = 0;
-  if (event.key === "End") next = topics.length - 1;
+  if (event.key === "End") next = choices.length - 1;
   if (next !== undefined) {
     event.preventDefault();
-    selectTopic(topics[next].id, true);
+    selectTopic(choices[next].id, true);
   }
 });
 app.addEventListener("click", async (event) => {
