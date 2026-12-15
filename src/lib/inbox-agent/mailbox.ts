@@ -124,6 +124,16 @@ export async function ensureFolders(client: ImapFlow): Promise<FolderMap> {
     list = await client.list()
   }
 
+  // Telefony (np. iPhone) pokazują tylko foldery zasubskrybowane. Subskrybujemy
+  // wszystkie foldery agenta przy każdym przebiegu, także te utworzone wcześniej.
+  for (const path of new Set(resolved.values())) {
+    try {
+      await client.mailboxSubscribe(path)
+    } catch (err) {
+      console.error(`[AgentSkrzynki] Nie udało się zasubskrybować folderu „${path}":`, (err as Error).message)
+    }
+  }
+
   const special = (flag: string, names: string[]) => {
     const bySpecial = list.find((m) => m.specialUse === flag)
     if (bySpecial) return bySpecial.path
