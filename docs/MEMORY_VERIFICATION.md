@@ -19,10 +19,14 @@
 - Two browser clients completed a real Supabase game, with five mismatches, server
   turn changes, final score total eight, host replay and player reconnect.
 
-Production deployment: READY, commit 4e9e36a, deployment dpl_9N58EZBYEiUiS6BAWe37Ss1AZ8V2.
+Initial production deployment: READY, commit 4e9e36a, deployment dpl_9N58EZBYEiUiS6BAWe37Ss1AZ8V2.
 The public https://unick-academy.pl/games two-player check passed: room 3Q5C,
 five mismatches, server turn changes, final score total eight, host replay and reconnect.
 
 Optional legacy-table grant revocation was rejected by automatic approval review
 because other clients might still use it. No legacy grants were changed.
 The new game uses isolated private tables and its own credential-validated RPC.
+
+Final mobile refinement: 64 Food pictures / 128-card board passed scrolling with
+pinned turn/scores, no page overflow, automated WCAG checks, offline refresh and
+flipping a cached 300px picture. A concurrent reception-access update was preserved.
