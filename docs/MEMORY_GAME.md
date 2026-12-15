@@ -30,8 +30,9 @@ Rooms expire after six hours without a game action. Expired data is cleared on t
 next create request. Maximum 12 players per room; 2,000 stored active rooms. Do not
 collect sensitive information in names. A first name or nickname is sufficient.
 
-The original legacy `public.memory_rooms` table is separate and is not modified
-by this migration. Revoke its public grants after the new frontend is live.
+The original legacy `public.memory_rooms` table remains unchanged. Automatic review
+blocked optional retirement because other clients might still use it. The new game
+never accesses that store; retiring it needs separate compatibility review and approval.
 
 ## Offline behaviour
 
@@ -67,3 +68,6 @@ catalogue together. Never silently shorten the deck or mix topics.
 The companion workspace `tests/browser.mjs` runs Playwright with isolated host/guest contexts and axe checks.
 Playwright, PGlite and axe are temporary development dependencies, not app dependencies.
 No test credentials or room data should be committed or deployed.
+
+On phones, the score strip stays pinned while scrolling large boards and repeats
+the current turn. The horizontal player list can be focused and scrolled by keyboard.

@@ -1188,3 +1188,6 @@ input::placeholder {
 }
 
 .review-sheet{max-width:100%;height:auto}
+
+.compact-turn{display:none}
+@media(max-width:850px){.scoreboard{position:sticky;top:8px;z-index:5;box-shadow:0 4px 18px #1c2f5414}.compact-turn{display:block;font-size:.88rem;font-weight:900;margin-bottom:6px}.card{scroll-margin-top:170px}}

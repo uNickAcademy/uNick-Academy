@@ -143,7 +143,7 @@ async function preload(item) {
     );
   if ("caches" in window) {
     try {
-      const cache = await caches.open("unick-memory-v2-1");
+      const cache = await caches.open("unick-memory-v2-2");
       await cache.addAll(
         item.cards.map((card) => new URL(card.src, document.baseURI).href),
       );
@@ -278,7 +278,7 @@ function lobby() {
 }
 function board() {
   show(
-    `${roomHeading()}<div id="connection">${connectionBanner()}</div><div class="game-layout"><section aria-label="Picture matching board"><div class="game-topbar"><div><div id="turn" class="turn-heading" role="status" aria-live="polite"></div><div id="turn-sub" class="turn-sub"></div></div><div id="progress" class="progress"></div></div><div class="board" role="group" aria-label="Memory cards">${room.deck.map((_, index) => `<button class="card" data-card="${index}" aria-label="Card ${index + 1}, face down"><span class="card-inner"><span class="card-face card-back" aria-hidden="true"><img src="${mascot}" alt=""></span><span class="card-face card-front"><img alt="" hidden></span></span></button>`).join("")}</div></section><aside class="scoreboard" aria-label="Players and scores"><h3>Our players</h3><div id="players"></div><p class="help">A pair? Another go.<br>A little luck helps too.</p>${isHost() && room.players.length > 1 ? '<button class="button small secondary" data-action="skip">Help a player skip a turn</button>' : ""}</aside></div>`,
+    `${roomHeading()}<div id="connection">${connectionBanner()}</div><div class="game-layout"><section aria-label="Picture matching board"><div class="game-topbar"><div><div id="turn" class="turn-heading" role="status" aria-live="polite"></div><div id="turn-sub" class="turn-sub"></div></div><div id="progress" class="progress"></div></div><div class="board" role="group" aria-label="Memory cards">${room.deck.map((_, index) => `<button class="card" data-card="${index}" aria-label="Card ${index + 1}, face down"><span class="card-inner"><span class="card-face card-back" aria-hidden="true"><img src="${mascot}" alt=""></span><span class="card-face card-front"><img alt="" hidden></span></span></button>`).join("")}</div></section><aside class="scoreboard" aria-label="Players and scores"><div id="compact-turn" class="compact-turn" aria-hidden="true"></div><h3>Our players</h3><div id="players"></div><p class="help">A pair? Another go.<br>A little luck helps too.</p>${isHost() && room.players.length > 1 ? '<button class="button small secondary" data-action="skip">Help a player skip a turn</button>' : ""}</aside></div>`,
     "playing",
   );
   app.dataset.round = String(room.round);
@@ -301,6 +301,7 @@ function updateBoard() {
       : "Watch closely. Your turn is coming.";
   document.querySelector("#progress").textContent =
     `${room.matched.length / 2} / ${topic().cards.length} pairs`;
+  document.querySelector("#compact-turn").textContent = document.querySelector("#turn").textContent;
   document.querySelector("#players").innerHTML = playerList();
   document.querySelector("#connection").innerHTML = connectionBanner();
   document.querySelectorAll("[data-card]").forEach((button) => {
