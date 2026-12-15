@@ -6,7 +6,7 @@ import { approveAndSend, dismiss } from '@/lib/inbox-agent/actions'
 import { saveState } from '@/lib/inbox-agent/knowledge'
 
 // Akcje panelu /admin/skrzynka. Treści maili to dane osobowe, więc wszystko
-// tutaj jest tylko dla roli admin (recepcja nie ma dostępu).
+// tutaj jest tylko dla roli admin i recepcja.
 
 export const maxDuration = 300
 export const dynamic = 'force-dynamic'
@@ -16,7 +16,7 @@ async function requireAdmin(): Promise<{ userId: string } | NextResponse> {
   const { data: { user } } = await auth.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Brak autoryzacji' }, { status: 401 })
   const { data: prof } = await auth.from('profiles').select('role').eq('id', user.id).single()
-  if (prof?.role !== 'admin') return NextResponse.json({ error: 'Brak uprawnień' }, { status: 403 })
+  if (!['admin', 'reception'].includes(prof?.role ?? '')) return NextResponse.json({ error: 'Brak uprawnień' }, { status: 403 })
   return { userId: user.id }
 }
 

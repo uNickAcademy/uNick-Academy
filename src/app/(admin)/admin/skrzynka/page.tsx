@@ -14,13 +14,13 @@ const when = (iso: string | null) =>
     : ''
 
 export default async function SkrzynkaPage() {
-  // Treści maili widzi tylko admin. Tabele agenta nie mają polityk RLS, więc
+  // Treści maili widzą admin i recepcja. Tabele agenta nie mają polityk RLS, więc
   // czytamy je kluczem serwisowym dopiero po sprawdzeniu roli.
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
-  if (profile?.role !== 'admin') redirect('/admin/dashboard')
+  if (!['admin', 'reception'].includes(profile?.role ?? '')) redirect('/admin/dashboard')
 
   const admin = createAdminClient()
   const [state, knowledge, pendingRes, historyRes] = await Promise.all([
