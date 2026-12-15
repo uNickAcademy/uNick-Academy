@@ -21,7 +21,7 @@ export default function MaterialsResourceLinks({ language, compact = false }: { 
           </div>
         </div>
       </Link>
-      <Link className={styles.feature} href="/games">
+      <Link className={styles.feature} href="/games/library">
         <div className={styles.featureArt} aria-hidden="true">
           <div className={styles.samplePicture}>
             <Image className={styles.gameMascot} src="/games/assets/unickorn.png" alt="" width={300} height={300} unoptimized />
@@ -31,7 +31,7 @@ export default function MaterialsResourceLinks({ language, compact = false }: { 
         <div className={styles.featureBody}>
           <div>
             <span className={styles.featureTitle}>{pl ? 'Gry' : 'Games'}</span>
-            <span className={styles.featureHint}>{pl ? 'Memory online · graj z innymi na żywo' : 'Memory online · play live with others'}</span>
+            <span className={styles.featureHint}>{pl ? 'Memory i Signals · graj z innymi na żywo' : 'Memory & Signals · play live with others'}</span>
           </div>
         </div>
       </Link>

@@ -22,7 +22,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "xkydfgunafxfuzsggmca.supabase.co" },
     ],
   },
-  // Only the static Memory page gets these headers. Its worker also controls /games.
+  // Static games share restrictive headers. Memory’s worker controls /games.
   async headers() {
     return [
       { source: "/games/sw.js", headers: [
@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/games", destination: "/games/index.html" },
+      { source: "/games/library", destination: "/games/library.html" },
+      { source: "/games/signals", destination: "/games/signals/index.html" },
     ];
   },
   // Polskie aliasy tras prawnych/kontaktu — stopka i CTA linkowały do /kontakt,

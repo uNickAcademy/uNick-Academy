@@ -1,0 +1,200 @@
+# nature
+bark|The outer covering of a tree.|The rough bark protects the trunk.|The short, loud sound made by a dog.|A sudden bark interrupted the conversation.
+branch|A part of a tree growing from the trunk.|The branch reached across the path.|A local part of a larger organisation.|She works at the city-centre branch.
+crane|A large bird with long legs and a long neck.|A crane stood in the shallow water.|A machine used to lift heavy objects.|The crane lifted the panels into place.
+current|A flow of water, air or electricity.|The current carried the boat downstream.|Belonging to the present time.|The current arrangement works well for us.
+delta|An area formed where a river spreads into smaller channels.|The river delta supports a variety of birds.|A Greek letter used to represent a change in a quantity.|The diagram uses delta to indicate the change.
+field|An area of open land.|The path runs alongside a large field.|A particular area of activity or study.|She is respected in her field.
+flood|Water covering land that is usually dry.|The flood damaged the ground floor.|A very large arrival of people, things or messages.|The announcement produced a flood of enquiries.
+grain|A small seed from a crop such as wheat.|The container holds several varieties of grain.|The pattern of fibres in wood.|Polish the surface along the grain.
+ground|The surface of the earth.|The equipment must stand on level ground.|A reason supporting a decision, often plural.|There are reasonable grounds for concern.
+leaf|A flat, usually green part of a plant.|The leaf had turned yellow.|A page in a book, especially in formal use.|A loose leaf fell from the old volume.
+log|A thick piece of a tree trunk or branch.|They placed another log on the fire.|A written or digital record of events.|Keep a log of any technical faults.
+mine|A place where minerals are extracted from the ground.|The mine closed after several decades.|An explosive device designed to react to contact or movement.|The warning sign marked an area containing mines.
+mint|A plant with strongly scented leaves.|Add a few mint leaves before serving.|A place where coins are manufactured.|The museum displays machinery from the old mint.
+moss|A small green plant growing in dense patches on damp surfaces.|Moss covered the shaded stones.||
+palm|A tropical tree with a long trunk and large leaves.|A palm stood beside the entrance.|The inside surface of a hand.|She held the tiny shell in her palm.
+plain|A large, mostly flat area of land.|The road crosses an open plain.|Clear, simple or without decoration.|The instructions are written in plain English.
+quarry|A place where stone is extracted from the ground.|The old quarry is now filled with water.|A person or animal being pursued.|The detective finally caught sight of his quarry.
+rock|A hard natural material or a piece of it.|The steps were cut into the rock.|To move gently backwards and forwards.|The boat began to rock in the wind.
+root|The part of a plant that takes in water from the soil.|The roots spread beneath the wall.|The basic cause or origin of something.|We need to identify the root of the problem.
+seal|A sea mammal with flippers and a smooth body.|A seal rested on the rocks.|A closure that prevents air or liquid passing through.|Check that the seal on the container is intact.
+shell|The hard outer covering of an animal, egg or nut.|The shell protects the animal inside.|The outer structure of a building or object.|Only the shell of the old building remained.
+spring|The season following winter.|The garden changes rapidly in spring.|A coiled piece of metal that stretches and returns to shape.|A damaged spring made the seat uncomfortable.
+stream|A small, flowing body of water.|A narrow stream runs through the village.|To transmit sound or video over a network.|We can stream the discussion to remote participants.
+trunk|The main stem of a tree.|The trunk was wider than the doorway.|A large, strong container used for luggage or storage.|They discovered letters in an old travelling trunk.
+# tools
+anchor|A heavy device used to keep a boat in one place.|They lowered the anchor near the shore.|A person or thing providing stability.|Their regular meetings became an anchor during the changes.
+beam|A long piece of wood or metal supporting a structure.|The damaged beam needs to be replaced.|A narrow line of light or energy.|A beam of sunlight crossed the room.
+bolt|A metal fastening with a threaded end.|Tighten each bolt before using the frame.|To move away suddenly and quickly.|The horse tried to bolt through the gate.
+brush|A tool with bristles for cleaning, painting or arranging hair.|Use a soft brush on the surface.|A brief or slight encounter with something.|She described her brush with fame.
+chain|A connected series of metal links.|A chain secured the gate.|A group of connected businesses or events.|The mistake triggered a chain of delays.
+clamp|A device that holds things firmly together.|Use a clamp while the glue dries.||
+compass|An instrument that shows direction.|The compass helped us find the path.|An instrument for drawing circles, also called a pair of compasses.|Set the compass to the required radius.
+drill|A tool that makes holes.|The drill needs a different attachment.|Repeated practice of a skill or emergency procedure.|Staff took part in a fire drill.
+file|A tool with a rough surface for shaping material.|Use a file to smooth the edge.|A collection of documents or digital information.|The file contains the supporting evidence.
+filter|A device that removes unwanted material from a substance.|The filter needs cleaning.|To select or remove information according to criteria.|You can filter the results by date.
+fork|A tool with separated points, used for eating or lifting.|She placed a fork beside each plate.|A point where a path or process divides.|Take the left route at the fork.
+frame|A structure surrounding or supporting something.|The frame needs to be replaced.|To falsely make someone appear responsible for a crime.|The story follows a man who has been framed.
+hammer|A tool with a heavy head used for striking.|The carpenter reached for a hammer.||
+harness|Straps used to support or control a person or animal.|Check the safety harness before climbing.|To make effective use of a resource or force.|The project aims to harness energy from the river.
+hook|A curved piece used for catching, holding or hanging something.|Hang your coat on the hook.|Something that immediately attracts interest.|The opening sentence needs a stronger hook.
+joint|A place where two parts meet.|The joint must be completely secure.|Shared by two or more people.|They opened a joint account.
+ladder|A piece of equipment with steps for climbing.|Someone held the ladder steady.|A series of levels through which someone can progress.|She moved quickly up the career ladder.
+lever|A bar used to move or lift something.|Pull the lever to release the catch.|A way of influencing a situation.|The new rule gives consumers an additional lever.
+needle|A thin, pointed tool used for sewing or medical purposes.|She threaded the needle carefully.|A thin, pointed leaf of certain trees.|Pine needles covered the path.
+pin|A small, pointed piece of metal used for fastening.|A pin held the fabric in place.|To keep an item fixed in a particular position.|You can pin the message to the top of the chat.
+plug|A device connecting electrical equipment to a power supply.|Remove the plug before cleaning.|A favourable mention intended to advertise something.|The presenter gave the new book a plug.
+pump|A device that moves a liquid or gas.|The pump draws water from the tank.|To put a large amount of money or energy into something.|The company pumped funds into the new service.
+saw|A tool with a toothed edge for cutting.|He selected a saw for the thicker wood.|The past tense of see.|We saw the warning before entering.
+switch|A device that turns a circuit or machine on or off.|The switch is beside the entrance.|A change from one option or arrangement to another.|The switch to a different supplier saved time.
+# places
+bank|The land along the edge of a river.|They walked along the river bank.|A financial institution.|She contacted the bank about the payment.
+board|A flat piece of wood or other rigid material.|The shelf was made from a single board.|A group responsible for directing an organisation.|The board approved the proposal.
+bridge|A structure carrying a route across an obstacle.|The bridge connects the two neighbourhoods.|Something that connects different groups or ideas.|The event became a bridge between the communities.
+cabinet|A piece of furniture used for storage.|The documents are kept in a locked cabinet.|A group of senior government ministers.|The cabinet discussed the proposed changes.
+capital|A city where a government is based.|The conference takes place in the capital.|Money available for investment.|The business needs more capital to expand.
+channel|A passage through which water flows.|The boat entered a narrow channel.|A route or method for sharing information.|Use the appropriate channel for urgent requests.
+club|A place or group where people meet for a shared interest.|The club organises events every month.|A heavy stick used for striking, including in sport.|He selected a different golf club.
+column|A vertical support in a building.|The entrance is framed by stone columns.|A regular piece of writing in a publication.|She writes a weekly column about city life.
+court|An area marked out for a sport.|The tennis court is available this afternoon.|A place or institution where legal cases are considered.|The case will be heard in court.
+deck|A floor of a ship or an outdoor platform.|Passengers gathered on the upper deck.|A set of playing cards.|Shuffle the deck before dealing.
+estate|A large area of land or a planned group of buildings.|The office is on an industrial estate.|The money and property left by someone who has died.|The solicitor is managing the estate.
+gallery|A place where works of art are displayed.|The gallery is hosting a new exhibition.|An upper area for spectators in a hall or theatre.|They watched the performance from the gallery.
+harbour|A sheltered area where boats can stay.|The fishing boats returned to the harbour.|To keep a feeling or thought privately.|She still harbours doubts about the plan.
+lodge|A small house, often near a larger property or in the countryside.|We stayed in a lodge beside the lake.|To formally submit a complaint or request.|Residents can lodge an objection to the proposal.
+market|A place where goods are bought and sold.|The market opens early on Saturdays.|The demand for a particular product or service.|There is a growing market for flexible workspaces.
+passage|A narrow route through or between places.|The passage leads to the courtyard.|A short section of a written work.|Read the passage before answering the questions.
+pier|A structure extending from land over water.|Visitors gathered at the end of the pier.||
+platform|A raised area beside a railway track.|The train leaves from platform four.|A digital service that connects users or provides tools.|The platform allows teams to share documents.
+port|A place where ships load and unload.|The goods arrived at the port yesterday.|A connection point on an electronic device.|Connect the cable to the correct port.
+post|An upright piece of wood or metal.|The sign was fixed to a wooden post.|A job or position.|She accepted a teaching post abroad.
+range|An area used for practising an activity such as shooting or golf.|He practised at the driving range.|The variety of things available.|The service offers a broad range of options.
+square|An open area between buildings.|The market takes place in the main square.|To settle a debt or bring things into agreement.|We can square the remaining balance tomorrow.
+stable|A building where horses are kept.|The stable is behind the farmhouse.|Steady and unlikely to change suddenly.|The system has remained stable since the update.
+station|A place where a particular service or activity is based.|The station is a short walk from here.|To place someone or something in a particular position.|They stationed a member of staff at each entrance.
+# travel
+boot|A strong shoe covering the foot and ankle.|Wear suitable boots for the walk.|The luggage compartment of a car, especially in British English.|The suitcase fits in the boot.
+carriage|A vehicle or passenger compartment on a train.|Our seats are in the front carriage.|The transport of goods or the charge for transporting them.|The quotation includes packing and carriage.
+coach|A large bus used for longer journeys.|The coach leaves at seven.|Someone who helps others improve a skill.|She works with a professional communication coach.
+crossing|A place where you can pass across something.|Use the pedestrian crossing near the station.|A journey across a stretch of water.|The crossing was delayed by strong winds.
+drive|A journey in a motor vehicle.|The drive took longer than expected.|Strong determination to achieve something.|She has the drive to finish a difficult project.
+flight|A journey through the air.|Our flight was delayed.|A continuous set of stairs.|The office is two flights up.
+gate|A movable barrier at an entrance.|Please close the gate behind you.|An airport departure point.|Check the display for your gate number.
+jet|An aircraft powered by jet engines.|The jet landed just before sunset.|A strong, narrow stream of liquid or gas.|A jet of water cleaned the surface.
+lane|A narrow road or a marked section of a route.|Move into the left lane before the junction.||
+launch|A small motor boat.|A launch carried visitors across the harbour.|To introduce or begin a product, service or project.|They plan to launch the service in autumn.
+lift|A machine that carries people between floors.|The lift is temporarily out of service.|A journey offered in someone else's vehicle.|Could you give me a lift to the station?
+pack|A bundle or container carried on a journey.|Keep a first-aid kit in your pack.|A group of certain animals.|The wolves moved together as a pack.
+park|An area of land used for recreation.|The park is open until sunset.|To leave a vehicle in a particular place.|You can park behind the building.
+pilot|A person who controls an aircraft.|The pilot announced the arrival time.|A small trial of a larger project.|The pilot will run in two locations.
+rail|A long bar used as a support or part of a track.|Hold the rail while using the steps.|To complain or criticise strongly.|Several speakers railed against the decision.
+shuttle|A vehicle making repeated journeys between two places.|A shuttle connects the terminals.|The object hit over a net in badminton.|The shuttle landed near the line.
+tank|A large container for liquids or gases.|The tank supplies water to the building.|A heavily protected military vehicle.|The museum has a collection of historic tanks.
+terminal|A building where a transport service starts or ends.|The shuttle stops outside the terminal.|A device or connection point providing access to a system.|Use the terminal to check the booking.
+track|A prepared route for trains or sport.|The running track has been resurfaced.|To follow or monitor progress.|You can track the parcel online.
+train|A railway vehicle.|The train stops at every station.|To develop a skill through instruction and practice.|They train staff to handle difficult conversations.
+tube|A long, hollow object.|The liquid passes through a narrow tube.|The underground railway, especially in London.|We took the tube across the city.
+vessel|A ship or large boat.|The vessel entered the harbour slowly.|A container for a liquid or other substance.|Pour the mixture into a suitable vessel.
+wave|A moving ridge on the surface of water.|A large wave struck the side of the boat.|A movement of the hand used as a greeting.|She gave us a friendly wave.
+yard|An outdoor area beside a building.|The delivery vehicle waited in the yard.|A unit of length equal to three feet.|The fabric is sold by the yard.
+# people
+artery|A blood vessel carrying blood away from the heart.|The diagram shows the main artery.|An important transport route.|The bridge is a major artery into the city.
+chamber|An enclosed space within a body, object or structure.|The chamber must be completely sealed.|A room used for formal meetings or official activity.|The council met in the main chamber.
+cast|A hard protective support for a broken bone.|His arm was in a cast for six weeks.|The performers in a production.|The cast stayed behind to answer questions.
+cell|A small unit making up a living organism.|The image shows a single cell.|A small room in a prison.|The guide showed visitors an empty cell.
+chest|The upper front part of the body.|The doctor examined his chest.|A large, strong box used for storage.|The blankets were kept in a wooden chest.
+conductor|A person who directs a musical group.|The conductor raised her hands.|A material that allows heat or electricity to pass through it.|Copper is a good conductor.
+crown|A decorative head covering worn by a monarch.|The crown was displayed behind glass.|A protective covering fitted over a tooth.|The dentist fitted a new crown.
+figure|The shape or outline of a person's body.|A figure appeared in the doorway.|A number or amount.|The figures suggest a significant increase.
+iris|The coloured part of the eye.|The iris controls how much light enters.|A plant with large, colourful flowers.|An iris was growing beside the pond.
+porter|A person employed to carry luggage or provide assistance.|The porter helped with the heavy bags.|A dark type of beer.|The brewery produces a traditional porter.
+tendon|Strong tissue connecting a muscle to a bone.|A damaged tendon can take time to heal.||
+host|A person who welcomes guests or presents an event.|Our host introduced the speakers.|An organism in which another organism lives.|The parasite depends on its host.
+lap|The upper surface of the legs when someone is sitting.|She balanced the notebook on her lap.|One circuit of a track or course.|There is one lap remaining.
+limb|An arm, leg or similar part of a body.|The injury affected his lower limbs.|A large branch of a tree.|The old tree had several heavy limbs.
+model|A person employed to display clothes or pose.|The model waited beside the photographer.|A simplified representation used to explain something.|The model shows how the process works.
+organ|A part of the body with a particular function.|The heart is a vital organ.|A large keyboard instrument with pipes.|The concert features the restored organ.
+pupil|The opening in the centre of the eye.|The pupil becomes smaller in bright light.|A student, especially at school.|Each pupil received individual feedback.
+ruler|A straight tool used for measuring and drawing lines.|Measure the gap with a ruler.|A person who governs a country or territory.|The exhibition describes the life of a former ruler.
+sole|The underside of a foot or shoe.|The sole of the boot was damaged.|The only person or thing involved.|She has sole responsibility for the budget.
+spine|The column of bones supporting the back.|The model shows the human spine.|The edge of a book where its pages are joined.|The title is printed on the spine.
+staff|A long stick used for support or authority.|The walker leaned on a wooden staff.|The people working for an organisation.|The staff received additional training.
+temple|The side of the head between the eye and ear.|He touched his temple as he thought.|A building used for religious worship.|The temple stands above the town.
+vein|A blood vessel carrying blood towards the heart.|The image shows a small vein.|A narrow layer of mineral within rock.|They found a vein of copper.
+wing|A part of a bird or aircraft used for flight.|The bird stretched one wing.|A separate part of a building or organisation.|The new wing contains the research facilities.
+# home
+basin|A container or bowl used for washing.|The basin is beside the window.|A broad area of land drained by a river.|The river basin covers several regions.
+blanket|A thick covering used for warmth.|There is a spare blanket in the cupboard.|Applying to all cases without exceptions.|The council introduced a blanket ban.
+block|A solid piece of material.|They carved the shape from a block of wood.|A section of buildings bounded by streets.|The office is two blocks away.
+bowl|A deep, round container.|Serve the salad in a large bowl.|To send the ball towards a batter in cricket.|She learned to bowl with greater accuracy.
+canteen|A place where meals are served in a workplace or institution.|The canteen offers several vegetarian options.|A container for carrying drinking water.|Fill your canteen before starting the walk.
+cushion|A soft item used to support the body.|A cushion made the seat more comfortable.|To soften an impact or reduce a negative effect.|Savings helped cushion the sudden loss of income.
+drawer|A sliding storage compartment in furniture.|The receipt is in the top drawer.||
+dressing|Material placed over a wound.|The nurse replaced the dressing.|A sauce added to a salad.|The dressing contains lemon and olive oil.
+fan|A device that moves air.|Turn on the fan if the room feels warm.|Someone who strongly admires a person or activity.|She is a keen fan of live music.
+glass|A hard, transparent material.|The table has a glass surface.|A container used for drinking.|Would you like a glass of water?
+iron|A strong metal used in manufacturing.|The gate is made of iron.|A device used to smooth clothes.|The iron is stored beside the board.
+jar|A container with a wide opening and a lid.|Keep the spices in a sealed jar.|To seem unpleasantly out of place.|The cheerful music jarred with the serious message.
+kettle|A container used to boil water.|Fill the kettle before making tea.||
+mat|A small covering placed on a floor or other surface.|Leave your boots on the mat.|A tangled mass of hair, fibres or plants.|A thick mat of roots covered the ground.
+mould|A container used to give material a shape.|Pour the mixture into the mould.|A fungus growing on damp or old material.|Mould appeared behind the cupboard.
+plate|A flat dish used for serving food.|Place a clean plate at each seat.|One of the large sections forming the earth's surface.|The diagram shows where the plates meet.
+rack|A frame used for holding or storing things.|Leave the tray on the cooling rack.|To think very hard, in the expression rack your brains.|She racked her brains for a suitable example.
+scale|A device or system used for measuring.|The scale shows a much higher weight than expected.|The size or extent of something.|We had not understood the scale of the problem.
+screen|A surface on which images or information are displayed.|The message appeared on the screen.|To examine people or things for a particular condition or quality.|They screen applicants before arranging interviews.
+sheet|A large, thin piece of material.|Cover the surface with a protective sheet.|A page containing information or figures.|Please complete the attached information sheet.
+sink|A fixed basin used for washing.|The sink needs a new tap.|To move down below a surface.|The damaged boat began to sink.
+tap|A device controlling the flow of liquid.|Turn off the tap after use.|A light touch or strike.|She gave the door a gentle tap.
+tile|A shaped piece used to cover a surface.|One tile is missing from the floor.|A small piece used in a board game.|Choose a tile from the bag.
+wardrobe|A cupboard for storing clothes.|The wardrobe stands beside the window.|A person's collection of clothes.|She needs a practical wardrobe for work.
+# science
+battery|A device that stores electrical energy.|The battery needs to be replaced.|A set or series of similar things.|The assessment includes a battery of tests.
+charge|An amount of electrical energy held by something.|The battery has very little charge left.|A fee requested for a service.|There is an extra charge for delivery.
+circuit|A complete path through which electricity can flow.|A damaged wire broke the circuit.|A route linking several places or activities.|The festival is part of the international arts circuit.
+compound|A substance made by combining elements.|The compound is used in the manufacturing process.|An enclosed area containing buildings.|Visitors must show identification to enter the compound.
+core|The central part of an object.|Remove the core from the apple.|The most essential part of an idea or activity.|Trust is at the core of the partnership.
+crystal|A solid mineral with a regular structure.|The rock contained a small crystal.|High-quality glass used for decorative objects.|The cabinet contains a set of crystal glasses.
+cylinder|A solid or hollow shape with circular ends and straight sides.|The cylinder must fit securely inside the frame.|A chamber within an engine where a piston moves.|The engine has four cylinders.
+deposit|A layer of material left in a place.|The sample contained mineral deposits.|Money paid in advance or placed in an account.|We paid a deposit to secure the flat.
+element|A substance made of one type of atom.|The sample contains a rare element.|One important part of something.|Trust is a central element of the partnership.
+fibre|A thin strand of natural or manufactured material.|The fabric contains recycled fibres.|Plant material in food that supports digestion.|The meal contains plenty of fibre.
+foil|Metal rolled into a very thin sheet.|Cover the dish with foil.|To prevent a plan from succeeding.|The security measures foiled the attempt.
+force|Physical strength or energy.|The door opened with considerable force.|An organised group with a particular purpose.|She joined the police force.
+fuel|A substance used to produce energy.|The vehicle requires a different fuel.|To increase the strength of a feeling or activity.|The announcement fuelled further speculation.
+fuse|A safety device that breaks an electrical circuit.|A fuse had failed.|To join or blend things together.|The course fuses practical work with discussion.
+lens|A curved piece of glass or similar material used to focus light.|The lens needs cleaning.|A particular way of looking at an issue.|Try viewing the situation through a different lens.
+lead|A heavy metal used in various materials.|The old paint contained lead.|To guide a person or activity.|She will lead the next discussion.
+light|The energy that makes things visible.|The light was too bright for the display.|Not heavy.|Choose a light jacket for the journey.
+medium|A material used for artistic work.|The artist works in several different media.|A way of communicating information.|Radio remains an influential medium.
+mercury|A liquid metal formerly used in many measuring devices.|The old instrument contained mercury.|The planet closest to the sun.|Mercury is difficult to observe after sunrise.
+reservoir|A place where water is collected and stored.|The reservoir supplies several towns.||
+socket|A connection point for electrical equipment.|The socket is behind the desk.|A hollow part of a bone that holds another body part.|The joint fits into a shallow socket.
+specimen|A sample collected for examination or display.|The museum received a rare specimen.||
+strain|An injury caused by overstretching a muscle or similar tissue.|The player suffered a minor strain.|A particular variety of an organism.|Researchers identified a different strain.
+valve|A structure or device controlling the movement of a liquid or gas.|The valve regulates the flow of water.||
+# arts
+article|A piece of writing in a publication.|The article examines the impact of remote work.|An individual object or item.|Label each article before placing it in storage.
+card|A small, stiff piece of paper or plastic with a particular use.|She handed me her business card.|An entry in an application displaying a unit of information.|Each task appears on a separate card.
+check|A mark indicating that something is correct or selected.|Put a check beside the relevant option.|An examination to make sure something is right.|The equipment needs a safety check.
+copy|An example or reproduction of a document or object.|Please keep a copy of the receipt.|Written material prepared for publication or advertising.|The editor asked for clearer copy.
+draft|An early version of a piece of work.|Please send me the first draft.|A current of air, especially American spelling.|A cold draft came through the window.
+drum|A musical instrument with a stretched surface that is struck.|The drummer carried a large drum.|A large cylindrical container.|The liquid is stored in a sealed drum.
+film|A work of moving images, or the material used to record them.|The film was shown at the festival.|A thin layer covering a surface.|A film of dust covered the table.
+instrument|An object used to produce music.|She learned to play a new instrument.|A device used for a particular task.|The instrument measures air pressure.
+jacket|A piece of clothing worn over other clothes.|She left her jacket beside the door.|A removable cover protecting a book.|The original book jacket is still intact.
+letter|A written message sent to someone.|The letter explained the revised arrangements.|A symbol used in an alphabet.|The name begins with the same letter.
+line|A long, thin cord or similar connection.|The boat was secured with a line.|A single row of words or a short piece of text.|The final line changes the meaning of the poem.
+note|A short written message.|She left a note beside the keys.|A musical sound of a particular pitch.|The instrument produced a clear note.
+novel|A long work of fiction.|The novel follows a family over several generations.|New or unusual.|They proposed a novel solution to the problem.
+page|One side of a sheet in a book or document.|The instructions are on the final page.|To call someone through a public announcement or electronic message.|The receptionist paged the duty manager.
+paper|A thin material used for writing or wrapping.|Wrap the item in protective paper.|An academic article or formal written discussion.|Her paper presents evidence for the proposal.
+pen|An instrument used for writing.|Please complete the form with a pen.|An enclosed area for keeping animals.|The sheep were moved into a larger pen.
+pitch|An area marked out for certain sports, especially in British English.|The match will be played on the main pitch.|A presentation intended to persuade.|She prepared a short pitch for investors.
+press|A machine that applies pressure.|The parts are shaped using a press.|News organisations or journalists collectively.|The press reported the announcement immediately.
+print|A picture or text reproduced on a surface.|The gallery sells a limited edition print.|A mark left by contact with a surface.|A clear hand print remained on the glass.
+proof|A trial version of something prepared for checking.|The editor corrected the final proof.|Information establishing that something is true.|The documents provide proof of payment.
+record|A physical or digital account of information.|Keep a record of the changes.|A disc used to store and play recorded music.|The shop specialises in second-hand records.
+stamp|A small piece showing payment for postage.|The envelope needs a stamp.|A mark made by pressing a tool against a surface.|The document bears an official stamp.
+stage|A raised area for performances.|The speakers gathered beside the stage.|A distinct part of a process.|The project has reached its final stage.
+volume|One book in a series.|The final volume will be published next year.|The amount of space or quantity involved.|The volume of enquiries has increased.

@@ -51,3 +51,6 @@ uNick Graphics/
 # Local contract verification artifacts
 /tmp/
 /supabase/.temp/
+
+# Local Signals browser screenshots
+/docs/signals/review/
