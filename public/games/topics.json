@@ -2685,7 +2685,8 @@
         "alt": "not enough",
         "src": "assets/cards/quantities/012.png"
       }
-    ]
+    ],
+    "archived": true
   },
   {
     "id": "question-words",

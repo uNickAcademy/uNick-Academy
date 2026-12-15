@@ -12,6 +12,6 @@ for(const [id,count] of Object.entries(expected)){
  for(const c of topic.cards)assert.equal(room.deck.filter(id=>id===c.id).length,2);
 }
 assert.equal(new Set(sources).size,64);assert.deepEqual([...sources].sort(),food.cards.map(c=>c.src).sort());
-assert.equal(topics.filter(t=>!t.archived).length,30);
-assert.equal(topics.filter(t=>!t.archived).reduce((sum,t)=>sum+t.cards.length,0),562);
-console.log('PASS: two non-overlapping food topics, exact 29/35 pair counts, all 64 originals retained, every board doubles its own pictures, 30 active topics / 562 pictures, old Food available only for compatibility.');
+assert.equal(topics.filter(t=>!t.archived).length,29);
+assert.equal(topics.filter(t=>!t.archived).reduce((sum,t)=>sum+t.cards.length,0),550);
+console.log('PASS: two non-overlapping food topics, exact 29/35 pair counts, all 64 originals retained, every board doubles its own pictures, 29 active topics / 550 pictures, old Food available only for compatibility.');

@@ -2,7 +2,7 @@
 
 One static page, plain HTML/CSS/JavaScript. No build step, framework or browser SDK.
 
-30 active topics / 562 pictures. Every picture in the selected topic appears exactly twice.
+29 active topics / 550 pictures. Every picture in the selected topic appears exactly twice.
 Excluded by request: Numbers, Colours, Shapes, Time and Calendar.
 
 ## Run locally
@@ -83,3 +83,7 @@ excluded from topic counts and keyboard navigation. New catalogue rows are in
 
 The materials-page Games tile uses the existing waving uNickorn at
 `/games/assets/unickorn.png`; it no longer references the removed preview file.
+
+Quantities is archived from the game picker; existing rooms and saved games can
+still finish. Flashcards without an active game: Colours, Numbers, Shapes, Time
+and Calendar, and Quantities. The flashcard catalogue itself is unchanged.
