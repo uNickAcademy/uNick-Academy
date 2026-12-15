@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient, createAdminClient } from '@/lib/supabase/server'
-import { runInboxAgent, sweepCategory, sweepTeacherVideos } from '@/lib/inbox-agent/run'
+import { restoreClientMails, runInboxAgent, sweepCategory, sweepTeacherVideos } from '@/lib/inbox-agent/run'
 import { CATEGORY_KEYS, type CategoryKey } from '@/lib/inbox-agent/config'
 import { approveAndSend, dismiss } from '@/lib/inbox-agent/actions'
 import { saveState } from '@/lib/inbox-agent/knowledge'
@@ -39,6 +39,11 @@ export async function POST(req: NextRequest) {
       if (!CATEGORY_KEYS.includes(category)) return NextResponse.json({ error: 'Nieznana kategoria.' }, { status: 400 })
       const beforeUid = Number.isInteger(body.beforeUid) && body.beforeUid > 0 ? (body.beforeUid as number) : undefined
       return NextResponse.json(await sweepCategory(admin, { category, beforeUid }))
+    }
+    case 'restore_clients': {
+      const days = Number.isInteger(body.days) && body.days > 0 && body.days <= 365 ? (body.days as number) : 30
+      const offset = Number.isInteger(body.offset) && body.offset > 0 ? (body.offset as number) : 0
+      return NextResponse.json(await restoreClientMails(admin, { days, offset }))
     }
     case 'sweep_videos': {
       const c = body.cursor

@@ -798,3 +798,74 @@ export async function sweepTeacherVideos(admin: SupabaseClient, opts: { cursor?:
     await admin.from('inbox_agent_state').update({ run_started_at: null }).eq('id', true)
   }
 }
+
+
+// Kategorie z korespondencją klientów: ich maile mają być widoczne w odbiorczej.
+const CLIENT_CATEGORIES: CategoryKey[] = ['zapisy', 'uczniowie', 'platnosci', 'firmy']
+
+export type RestoreSummary = {
+  ok: boolean
+  skipped?: string
+  error?: string
+  checked: number
+  restored: number
+  errors: number
+  nextOffset: number | null
+  durationMs: number
+}
+
+// Oddaje do odbiorczej niedawne maile klientów, które agent wcześniej odłożył
+// do podfolderów. Lista pochodzi z bazy agenta (nie z całej skrzynki), a mail
+// wraca tylko wtedy, gdy faktycznie leży w folderze swojej kategorii.
+export async function restoreClientMails(
+  admin: SupabaseClient,
+  opts: { days: number; offset: number },
+): Promise<RestoreSummary> {
+  const startedAt = Date.now()
+  const summary: RestoreSummary = { ok: true, checked: 0, restored: 0, errors: 0, nextOffset: null, durationMs: 0 }
+  const finish = (patch: Partial<RestoreSummary>): RestoreSummary => ({ ...summary, ...patch, durationMs: Date.now() - startedAt })
+
+  const cfg = getInboxConfig()
+  if (!cfg) return finish({ ok: false, skipped: 'Brak danych logowania do skrzynki (INBOX_USER / INBOX_PASSWORD).' })
+  if (!(await acquireLock(admin))) return finish({ skipped: 'Inny przebieg agenta właśnie trwa.' })
+
+  let client: ImapFlow | null = null
+  try {
+    const since = new Date(Date.now() - opts.days * 24 * 3600_000).toISOString()
+    const { data: rows, error } = await admin
+      .from('inbox_agent_messages')
+      .select('message_id, category')
+      .in('category', CLIENT_CATEGORIES)
+      .in('status', ['sorted', 'replied_auto', 'replied_approved', 'replied_manually'])
+      .gte('received_at', since)
+      .not('message_id', 'like', '<brak-id-%')
+      .order('received_at', { ascending: false })
+      .range(opts.offset, opts.offset + 4000)
+    if (error) throw new Error(error.message)
+
+    client = await openMailbox(cfg)
+    const folders = await ensureFolders(client)
+    const list = rows ?? []
+    let i = 0
+    for (; i < list.length; i++) {
+      if (Date.now() - startedAt > RUN_TIME_BUDGET_MS) break
+      const row = list[i]
+      summary.checked++
+      try {
+        const from = folders.categories[row.category as CategoryKey]
+        const found = await findByMessageId(client, from, row.message_id as string)
+        if (found && (await moveMail(client, from, found.uid, folders.inbox))) summary.restored++
+      } catch (err) {
+        summary.errors++
+        console.error('[AgentSkrzynki] Nie udało się przywrócić maila:', (err as Error).message)
+      }
+    }
+    summary.nextOffset = i < list.length ? opts.offset + i : null
+    return finish({})
+  } catch (err) {
+    return finish({ ok: false, error: (err as Error).message || 'Nieznany błąd' })
+  } finally {
+    if (client) await closeMailbox(client)
+    await admin.from('inbox_agent_state').update({ run_started_at: null }).eq('id', true)
+  }
+}

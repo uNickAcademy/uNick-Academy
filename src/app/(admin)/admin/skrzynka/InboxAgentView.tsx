@@ -160,6 +160,31 @@ export function InboxAgentView(props: Props) {
     router.refresh()
   }
 
+  // Przywraca do odbiorczej niedawne maile klientów, które agent odłożył do folderów.
+  const restoreClients = async () => {
+    setNotice(null)
+    let restored = 0
+    let checked = 0
+    let offset = 0
+    for (let round = 1; round <= 60; round++) {
+      setRunning(`Przywracam maile klientów. Sprawdzone: ${checked}, wróciło do odbiorczej: ${restored}`)
+      const { ok, data } = await call({ action: 'restore_clients', days: 30, offset })
+      if (!ok || typeof data.error === 'string' || typeof data.skipped === 'string') {
+        setNotice({ kind: 'err', text: String(data.error ?? data.skipped ?? 'Nie udało się przywrócić maili.') })
+        break
+      }
+      restored += Number(data.restored ?? 0)
+      checked += Number(data.checked ?? 0)
+      if (typeof data.nextOffset !== 'number') {
+        setNotice({ kind: 'ok', text: `Gotowe. Sprawdzone maile klientów z ostatnich 30 dni: ${checked}, wróciło do odbiorczej: ${restored}.` })
+        break
+      }
+      offset = data.nextOffset
+    }
+    setRunning(null)
+    router.refresh()
+  }
+
   // Wideo od nauczycieli: przegląda odbiorczą i foldery agenta (głównie
   // „Teachers Applications"), przenosi tylko nagrania nauczycieli i kandydatów.
   const sweepVideos = async () => {
@@ -232,6 +257,14 @@ export function InboxAgentView(props: Props) {
             className="inline-flex items-center gap-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold px-4 py-2 rounded-xl disabled:opacity-40"
           >
             <GraduationCap size={16} />Przenieś aplikacje nauczycieli
+          </button>
+          <button
+            onClick={restoreClients}
+            disabled={!ready || !!running}
+            title="Zwraca do odbiorczej maile klientów z ostatnich 30 dni (zapisy, uczniowie i rodzice, płatności, firmy), które agent wcześniej odłożył do folderów."
+            className="inline-flex items-center gap-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold px-4 py-2 rounded-xl disabled:opacity-40"
+          >
+            <FolderInput size={16} />Przywróć maile klientów do odbiorczej
           </button>
           <button
             onClick={sweepVideos}
