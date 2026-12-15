@@ -22,6 +22,20 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "xkydfgunafxfuzsggmca.supabase.co" },
     ],
   },
+  // Only the static Memory page gets these headers. Its worker also controls /games.
+  async headers() {
+    return [
+      { source: "/games/sw.js", headers: [
+        { key: "Service-Worker-Allowed", value: "/games" },
+        { key: "Cache-Control", value: "no-cache" },
+      ] },
+      { source: "/games/:path*", headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://xkydfgunafxfuzsggmca.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'self'" },
+      ] },
+    ];
+  },
   // Gra Memory (public/games/index.html) jest statyczną stroną — /games bez
   // rozszerzenia ma serwować wprost ten plik, bez przekierowania w adresie.
   async rewrites() {

@@ -1,19 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Memory online — uNick Academy</title>
-<meta name="description" content="Online memory game for uNick Academy students — play together from different locations, match the pictures.">
-<link rel="stylesheet" href="/games/style.css">
-</head>
-<body>
-<div id="app">
-  <div class="loading-screen" id="initial-loading">
-    <img class="logo-spin" src="" id="boot-logo" alt="">
-    <p>Loading the game…</p>
-  </div>
-</div>
-<script type="module" src="/games/game.js"></script>
-</body>
+  <head>
+    <base href="/games/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf7ee" />
+    <meta
+      name="description"
+      content="A little looking. A little remembering. A lot of playing together. Picture Memory from uNick Academy."
+    />
+    <title>Memory · uNick Academy</title>
+    <link rel="icon" type="image/png" href="./assets/unickorn.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./config.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="uNick Academy Memory home"
+        ><img src="./assets/unickorn.png" alt="" width="44" height="50" /><span
+          >uNick Academy<span class="brand-sub"
+            >a little play, a little magic</span
+          ></span
+        ></a
+      >
+      <span class="header-tag">PLAY · CONNECT · REMEMBER</span>
+    </header>
+    <main id="app" tabindex="-1">
+      <section class="loading">
+        <img
+          src="./assets/unickorn.png"
+          width="130"
+          height="150"
+          alt="uNickorn waving"
+        />
+        <h1>Getting your game ready…</h1>
+      </section>
+    </main>
+    <p id="notice" class="toast" role="status" aria-live="polite"></p>
+    <footer class="site-footer">
+      <span>Made for little discoveries. And playing together.</span
+      ><span>uNick Academy</span>
+    </footer>
+    <noscript
+      ><p>
+        This game needs JavaScript. Please turn it on in your browser and come
+        back to play.
+      </p></noscript
+    >
+  </body>
 </html>
