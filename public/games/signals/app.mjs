@@ -145,7 +145,40 @@ function render(force = false) {
     : null;
   if (room.status === "lobby")
     show(view.lobby(room, isHost(), shareLink(), lost), "lobby");
-  else if (["won", "lost"].includes(room.status))
+  else if (room.status === "briefing") {
+    const expanded = (
+      screen === "briefing"
+        ? [...document.querySelectorAll("[data-review][open]")]
+        : []
+    ).map((el) => el.dataset.review);
+    const active = document.activeElement;
+    const focusedReview = active?.closest("[data-review]")?.dataset.review;
+    const readyFocused = active?.dataset.action === "ready";
+    const sameScreen = screen === "briefing",
+      top = scrollY;
+    app.innerHTML = view.briefing(room, lost);
+    screen = "briefing";
+    for (const index of expanded)
+      app.querySelector(`[data-review="${index}"]`)?.setAttribute("open", "");
+    if (sameScreen) {
+      if (focusedReview !== undefined)
+        app
+          .querySelector(`[data-review="${focusedReview}"] summary`)
+          ?.focus({ preventScroll: true });
+      else if (readyFocused)
+        app
+          .querySelector(
+            room.ready[room.viewer]
+              ? "[data-ready-status]"
+              : '[data-action="ready"]',
+          )
+          ?.focus({ preventScroll: true });
+      scrollTo({ top, behavior: "instant" });
+    } else {
+      app.focus({ preventScroll: true });
+      scrollTo({ top: 0, behavior: "instant" });
+    }
+  } else if (["won", "lost"].includes(room.status))
     show(view.results(room, isHost(), lost), "results");
   else {
     const previousScreen = screen;
@@ -239,7 +272,12 @@ async function move(command, input = {}) {
   try {
     const result = await request(
       command,
-      { code: room.code, round: room.round, ...input },
+      {
+        code: room.code,
+        round: room.round,
+        ...(["start", "replay"].includes(command) ? { preflight: true } : {}),
+        ...input,
+      },
       session.token,
     );
     room = result.room;
@@ -387,7 +425,8 @@ app.addEventListener("click", async (event) => {
       toast("You can copy the room link shown below.");
     }
   }
-  if (action === "start" || action === "replay") await move(action);
+  if (action === "start" || action === "replay" || action === "ready")
+    await move(action);
   if (action === "confirm" && selected !== null)
     await move("guess", { index: selected });
   if (action === "end") await move("end");

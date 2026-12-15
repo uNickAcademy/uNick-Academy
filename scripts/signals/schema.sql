@@ -51,11 +51,11 @@ $$;
 
 create function signals_private.snapshot(s jsonb,viewer integer) returns jsonb
 language plpgsql immutable set search_path='' as $$
-declare board jsonb; finished boolean:=s->>'status' in ('won','lost');result jsonb;
+declare board jsonb; finished boolean:=s->>'status' in ('won','lost'); studying boolean:=s->>'status'='briefing';result jsonb;
 begin
- select coalesce(jsonb_agg(case when finished then w else jsonb_build_object('id',w->>'id','word',w->>'word') end),'[]'::jsonb) into board from jsonb_array_elements(coalesce(s->'board','[]'::jsonb)) w;
+ select coalesce(jsonb_agg(case when finished or studying then w else jsonb_build_object('id',w->>'id','word',w->>'word') end),'[]'::jsonb) into board from jsonb_array_elements(coalesce(s->'board','[]'::jsonb)) w;
  result:=s-'keys'-'board';
- result:=result||jsonb_build_object('board',board,'viewer',viewer,'myKey',case when s->>'status'<>'lobby' then s->'keys'->viewer else null end,'myRemaining',case when s->>'status'<>'lobby' then signals_private.remaining(s,viewer) else 9 end);
+ result:=result||jsonb_build_object('board',board,'viewer',viewer,'myKey',case when s->>'status' in ('playing','won','lost') then s->'keys'->viewer else null end,'myRemaining',case when s->>'status' in ('playing','won','lost') then signals_private.remaining(s,viewer) else 9 end);
  if finished then result:=result||jsonb_build_object('reviewKeys',s->'keys');end if;
  return result;
 end;
@@ -70,7 +70,7 @@ declare
  now_ms bigint:=floor(extract(epoch from clock_timestamp())*1000);history jsonb;entry jsonb;board_word text;stem text;clue_stem text;
 begin
  if input is null or jsonb_typeof(input)<>'object' or octet_length(input::text)>4096 or credential is null or length(credential)>100 then raise exception 'Please try that again.';end if;
- if command is null or command not in ('create','join','get','start','clue','guess','end','replay','finish') then raise exception 'Please try that again.';end if;
+ if command is null or command not in ('create','join','get','start','clue','guess','end','replay','finish','ready') then raise exception 'Please try that again.';end if;
  if command in ('create','join') then
   player_name:=btrim(regexp_replace(coalesce(input->>'name',''),'[[:cntrl:]]','','g'));
   if length(player_name)<1 or length(player_name)>24 then raise exception 'Use a first name or nickname with 1 to 24 characters.';end if;
@@ -110,7 +110,24 @@ begin
  if command in ('start','replay') then
   if jsonb_array_length(s->'players')<>2 then raise exception 'Invite your partner before starting the mission.';end if;
   if command='start' and s->>'status'<>'lobby' or command='replay' and s->>'status' not in ('won','lost') then raise exception 'Finish this mission before starting another.';end if;
-  s:=signals_private.new_round(s);changed:=true;
+  s:=signals_private.new_round(s)-'ready';
+  -- New clients opt into vocabulary preparation; older clients keep their flow.
+  if input->'preflight'='true'::jsonb then
+   s:=s||jsonb_build_object('status','briefing','phase','vocabulary','ready','[false,false]'::jsonb);
+  end if;
+  changed:=true;
+ elsif command='ready' then
+  if (input->>'round')::int is distinct from (s->>'round')::int then raise exception 'A fresh round has started. Check these words first.';end if;
+  if s->>'status'='playing' and s->'ready'->actor='true'::jsonb then
+   return jsonb_build_object('room',signals_private.snapshot(s,actor));
+  end if;
+  if s->>'status'<>'briefing' then raise exception 'Your vocabulary check is not open. Refresh this page to continue.';end if;
+  if s->'ready'->actor='true'::jsonb then
+   return jsonb_build_object('room',signals_private.snapshot(s,actor));
+  end if;
+  s:=jsonb_set(s,array['ready',actor::text],'true'::jsonb);
+  if s->'ready'='[true,true]'::jsonb then s:=s||jsonb_build_object('status','playing','phase','clue');end if;
+  changed:=true;
  elsif command in ('clue','guess','end','finish') then
   if s->>'status'<>'playing' then raise exception 'This round has finished. Your host can start another.';end if;
   if (input->>'round')::int is distinct from (s->>'round')::int then raise exception 'A fresh round has started. Try again.';end if;

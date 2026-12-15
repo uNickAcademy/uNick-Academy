@@ -67,6 +67,11 @@ const visibleRoom = (index) =>
 try {
   await host.goto(base);
   await host.getByRole("button", { name: /Create a mission/ }).waitFor();
+  await host.waitForFunction(() =>
+    [...document.querySelectorAll(".brand img,.agent-image")].every(
+      (i) => i.complete && i.naturalWidth > 0,
+    ),
+  );
   await shot(host, "home");
   await axe(host, "home");
   await host.setViewportSize({ width: 320, height: 740 });
@@ -91,7 +96,53 @@ try {
   await guest.getByLabel("Your name", { exact: true }).fill("Sam");
   await guest.getByRole("button", { name: /Join the room/ }).click();
   await host.locator(".player-name").filter({ hasText: /Sam/ }).waitFor();
-  await host.getByRole("button", { name: /Start our mission/ }).click();
+  await host.getByRole("button", { name: /Review our words/ }).click();
+  await host
+    .getByRole("heading", { name: "Meet your mission words." })
+    .waitFor();
+  await guest
+    .getByRole("heading", { name: "Meet your mission words." })
+    .waitFor();
+  assert.equal(await host.locator("[data-review]").count(), 25);
+  assert.equal(await guest.locator("[data-review]").count(), 25);
+  assert.equal(await host.locator(".review-key-label").count(), 0);
+  assert.equal(await host.locator(".key-g,.key-d,[data-card]").count(), 0);
+  const preflight = responses[0]
+    .filter((r) => r.room?.status === "briefing")
+    .at(-1)?.room;
+  assert(preflight);
+  assert.equal(preflight.myKey, null);
+  assert(!("reviewKeys" in preflight));
+  assert(!("keys" in preflight));
+  const preparedWords = preflight.board.map((w) => w.id).sort();
+  await host.locator("[data-review] summary").first().click();
+  const openIndex = await host
+    .locator("[data-review][open]")
+    .first()
+    .getAttribute("data-review");
+  await shot(host, "vocabulary-before-mission");
+  await axe(host, "vocabulary before mission");
+  await guest.setViewportSize({ width: 320, height: 740 });
+  assert(
+    await guest.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await axe(guest, "mobile vocabulary");
+  await guest.setViewportSize({ width: 390, height: 844 });
+  await host.getByRole("button", { name: /I’m ready to play/ }).click();
+  await host
+    .getByText("Ready · waiting for your partner", { exact: true })
+    .waitFor();
+  assert.equal(
+    await host.locator(`[data-review="${openIndex}"][open]`).count(),
+    1,
+  );
+  await guest.reload();
+  await guest
+    .getByRole("heading", { name: "Meet your mission words." })
+    .waitFor();
+  await guest.getByRole("button", { name: /I’m ready to play/ }).click();
   await host.locator('[data-card="0"]').waitFor();
   await guest.locator('[data-card="0"]').waitFor();
   assert.equal(await host.locator("[data-card]").count(), 25);
@@ -103,6 +154,7 @@ try {
   await axe(host, "private key");
   let state = visibleRoom(0);
   assert(state);
+  assert.deepEqual(state.board.map((w) => w.id).sort(), preparedWords);
   assert(!("keys" in state));
   assert(!("reviewKeys" in state));
   assert(state.board.every((w) => !w.senses));
@@ -200,6 +252,14 @@ try {
   await shot(host, "results-review");
   await axe(host, "review");
   await host.getByRole("button", { name: /Try a fresh board/ }).click();
+  await host
+    .getByRole("heading", { name: "Meet your mission words." })
+    .waitFor();
+  await guest
+    .getByRole("heading", { name: "Meet your mission words." })
+    .waitFor();
+  await host.getByRole("button", { name: /I’m ready to play/ }).click();
+  await guest.getByRole("button", { name: /I’m ready to play/ }).click();
   await guest.locator('[data-card="0"]').waitFor();
   await host.locator('[data-card="0"]').waitFor();
   assert.equal(await host.locator(".found").count(), 0);
@@ -233,7 +293,7 @@ try {
   );
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: independent private-key browsers, clue roles and rejection, shared guesses, full cooperative win, post-round definitions, replay, reconnection, 320px, enlarged text, automated accessibility. Room:",
+    "PASS: branded agent hero and logo, pre-mission 25-word definitions, no pre-mission keys, both-player readiness and same board, independent private-key browsers, clue roles and rejection, shared guesses, full cooperative win, post-round definitions, replay, reconnection, 320px, enlarged text, automated accessibility. Room:",
     code,
   );
 } catch (e) {

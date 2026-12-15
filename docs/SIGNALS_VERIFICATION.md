@@ -8,3 +8,10 @@
 - Public deployment `205bc4f` reached READY. Two live browsers completed mission KJ6N, review, replay and reconnection, with private key projection and automated accessibility checks passing.
 - Public materials links in both languages and the mascot loaded; Memory retained 29 topics and a 58-card Fruit & Vegetables local game with picture flipping.
 - Final home artwork adjustment passed 320, 390, 540, 768, 1024 and 1440px widths, the 320px create form, enlarged home text and automated accessibility.
+
+## Branding and vocabulary preparation update
+
+- Approved Academy wordmark reused unchanged. Generated agent uNickorn retains the established character identity; transparent WebP exports are 54KB and 113KB. Original PNG and exact prompt saved in the authoring workspace.
+- Migration upgrade and full SQL tests passed: shared pre-mission definitions, no key exposure during preparation, same 25 words retained into play, only the credential owner becomes ready, both must be ready, repeats/concurrent readiness, replay reset and legacy flow compatibility.
+- Full local two-browser mission passed with vocabulary preparation, readiness, replay, reconnection, small screens and automated WCAG checks. Expanded word cards remain open across readiness updates.
+- Real backend independently verified with two player credentials. No Signals findings in the security advisor.

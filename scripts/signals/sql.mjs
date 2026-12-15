@@ -7,7 +7,22 @@ const db = new PGlite();
 try {
   await db.exec("create role anon;create role authenticated;");
   await db.exec(
-    await readFile(new URL("./schema.sql", import.meta.url), "utf8"),
+    await readFile(
+      new URL(
+        "../../supabase/migrations/20261215114634_signals_cooperative_word_game.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await db.exec(
+    await readFile(
+      new URL(
+        "../../supabase/migrations/20261215145337_signals_vocabulary_preparation.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
   );
   await db.exec(await readFile(new URL("./deck.sql", import.meta.url), "utf8"));
   for (const [a, b] of [
@@ -41,9 +56,55 @@ try {
   assert((await call("join", { code, name: "Third" })).error);
   assert((await call("get", { code }, "wrong")).error);
   assert((await call("start", { code }, guest.token)).error);
-  let result = await call("start", { code }, host.token);
+  let result = await call("start", { code, preflight: true }, host.token);
   assert(!result.error, JSON.stringify(result));
   let room = result.room;
+  assert.equal(room.status, "briefing");
+  assert.equal(room.myKey, null);
+  assert(!("keys" in room));
+  assert(!("reviewKeys" in room));
+  assert(room.board.every((w) => w.senses?.length));
+  const prepared = room.board.map((w) => w.id);
+  assert.deepEqual(room.ready, [false, false]);
+  const partnerPreparation = (await call("get", { code }, guest.token)).room;
+  assert.equal(partnerPreparation.myKey, null);
+  assert(!("reviewKeys" in partnerPreparation));
+  assert.deepEqual(room.board, partnerPreparation.board);
+  assert((await call("ready", { code, round: 0 }, host.token)).error);
+  assert((await call("ready", { code, round: 1 }, "bad-token")).error);
+  assert(
+    (await call("guess", { code, round: 1, index: 0 }, guest.token)).error,
+  );
+  assert(
+    (
+      await call(
+        "clue",
+        { code, round: 1, word: "harmony", count: 2 },
+        host.token,
+      )
+    ).error,
+  );
+  room = (await call("ready", { code, round: 1, actor: 1 }, host.token)).room;
+  assert.equal(room.status, "briefing");
+  assert.equal(room.myKey, null);
+  assert.deepEqual(room.ready, [true, false]);
+  const readyVersion = room.version;
+  room = (await call("ready", { code, round: 1 }, host.token)).room;
+  assert.equal(room.version, readyVersion);
+  room = (await call("ready", { code, round: 1 }, guest.token)).room;
+  assert.equal(room.status, "playing");
+  assert.deepEqual(room.ready, [true, true]);
+  assert.deepEqual(
+    room.board.map((w) => w.id),
+    prepared,
+  );
+  assert(room.board.every((w) => !w.senses));
+  room = (await call("get", { code }, host.token)).room;
+  assert.equal(
+    (await call("ready", { code, round: 1 }, host.token)).room.version,
+    room.version,
+  );
+
   assert.equal(room.board.length, 25);
   assert.equal(new Set(room.board.map((w) => w.id)).size, 25);
   assert(!("keys" in room));
@@ -178,7 +239,22 @@ try {
   assert.equal(room.reviewKeys.length, 2);
   const oldIds = room.board.map((w) => w.id);
   assert((await call("replay", { code }, guest.token)).error);
-  room = (await call("replay", { code }, host.token)).room;
+  room = (await call("replay", { code, preflight: true }, host.token)).room;
+  assert.equal(room.status, "briefing");
+  assert.deepEqual(room.ready, [false, false]);
+  assert.equal(room.myKey, null);
+  const nextPrepared = room.board.map((w) => w.id);
+  const readied = await Promise.all([
+    call("ready", { code, round: 2 }, guest.token),
+    call("ready", { code, round: 2 }, host.token),
+  ]);
+  assert(readied.every((r) => !r.error));
+  room = (await call("get", { code }, host.token)).room;
+  assert.equal(room.status, "playing");
+  assert.deepEqual(
+    room.board.map((w) => w.id),
+    nextPrepared,
+  );
   assert.equal(room.round, 2);
   assert.equal(room.clueBy, 1);
   assert(room.board.every((w) => !oldIds.includes(w.id)));
@@ -230,7 +306,7 @@ try {
   assert(denied);
   await db.exec("reset role");
   console.log(
-    "PASS: private independent keys; valid 9/3/13 distribution and 15 targets; 25 balanced unique words; role/host/credential checks; clue validation; green/neutral/danger; turn tokens; repeats; complete win; post-round meanings; replay; final chance; table isolation.",
+    "PASS: original migration plus upgrade; shared pre-mission definitions; both-player readiness; no key leaks before readiness; same 25 words retained; idempotent and concurrent ready; replay preparation reset; legacy flow compatibility; private independent keys; valid 9/3/13 distribution and 15 targets; 25 balanced unique words; role/host/credential checks; clue validation; green/neutral/danger; turn tokens; repeats; complete win; post-round meanings; replay; final chance; table isolation.",
   );
 } catch (error) {
   console.error("FAIL:", error.message, error.where || "");
