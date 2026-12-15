@@ -74,6 +74,7 @@ p {
 h1,
 h2,
 h3 {
+  overflow-wrap: anywhere;
   line-height: 1.13;
   letter-spacing: -0.035em;
 }
@@ -219,7 +220,7 @@ main {
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 60px;
   align-items: center;
   padding: 40px 0 55px;
@@ -243,6 +244,7 @@ main {
   margin-top: 24px;
 }
 .word-art {
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   min-height: 400px;
   display: grid;
@@ -1290,7 +1292,7 @@ legend {
     padding: 10px 20px 50px;
   }
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 25px 0 32px;
     gap: 20px;
   }
@@ -1303,11 +1305,16 @@ legend {
   .word-art {
     min-height: 260px;
     max-width: 340px;
-    width: 100%;
+    width: calc(100% - 24px);
+    min-width: 0;
     margin: auto;
   }
   .art-word {
     width: 130px;
+    flex: 1;
+    min-width: 0;
+    max-width: 130px;
+    overflow-wrap: anywhere;
     padding: 20px 10px;
     font-size: 0.8rem;
   }

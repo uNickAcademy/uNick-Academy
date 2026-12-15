@@ -69,6 +69,13 @@ try {
   await host.getByRole("button", { name: /Create a mission/ }).waitFor();
   await shot(host, "home");
   await axe(host, "home");
+  await host.setViewportSize({ width: 320, height: 740 });
+  assert(
+    await host.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await host.setViewportSize({ width: 1440, height: 1100 });
   await host.getByRole("button", { name: /How to play/ }).click();
   await host.getByRole("dialog").waitFor();
   await axe(host, "rules");
