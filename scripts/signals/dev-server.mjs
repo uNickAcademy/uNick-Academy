@@ -50,12 +50,22 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     let file;
-    if (url.pathname.startsWith("/games/assets/"))
+    if (["/games", "/games/", "/games/index.html"].includes(url.pathname))
+      file = path.resolve(root, "../index.html");
+    else if (
+      /^\/games\/(app\.mjs|api\.mjs|engine\.mjs|config\.js|styles\.css|topics\.json|sw\.js)$/.test(
+        url.pathname,
+      )
+    )
+      file = path.resolve(root, "..", url.pathname.split("/").at(-1));
+    else if (url.pathname.startsWith("/games/assets/"))
       file = path.resolve(
         root,
         "..",
         decodeURIComponent(url.pathname.slice("/games/".length)),
       );
+    else if (url.pathname === "/games/navigation.css")
+      file = path.resolve(root, "../navigation.css");
     else if (url.pathname === "/games/library.css")
       file = path.resolve(root, "../library.css");
     else if (

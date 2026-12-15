@@ -1,0 +1,56 @@
+/* Shared, persistent navigation for every static game screen. */
+.site-header .brand img {
+  display: block;
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+.games-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+.games-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.78rem;
+  color: #58647b;
+  text-decoration: none;
+}
+.games-navigation .academy-home {
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid #cdd2db;
+  border-radius: 11px;
+  background: #fffefa;
+  color: #1c2f54;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.games-navigation .academy-home:hover {
+  background: #f0f3f8;
+}
+@media (max-width: 540px) {
+  .site-header,
+  body > header {
+    gap: 12px;
+  }
+  .site-header .brand img,
+  body > header .brand img {
+    width: 125px;
+  }
+  .games-navigation {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+  .games-navigation a {
+    font-size: 0.72rem;
+  }
+  .games-navigation .academy-home {
+    padding: 9px 11px;
+  }
+}

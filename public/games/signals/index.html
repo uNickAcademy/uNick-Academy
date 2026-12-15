@@ -11,17 +11,22 @@
     />
     <title>Signals · B2+ word missions · uNick Academy</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="/games/navigation.css" />
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/games/library"
+      <a class="brand" href="/" aria-label="uNick Academy home"
         ><img
           src="/games/assets/unick-academy-logo.png"
           alt="uNick Academy"
           width="654"
-          height="286" /></a
-      ><a class="all-games" href="/games/library">← All games</a>
+          height="286"
+      /></a>
+      <nav class="games-navigation" aria-label="Games and Academy navigation">
+        <a class="all-games-link" href="/games/library">All games</a
+        ><a class="academy-home" href="/">Academy home ↗</a>
+      </nav>
     </header>
     <main id="app" tabindex="-1">
       <section class="loading">

@@ -110,7 +110,7 @@ function leave() {
     return;
   }
   openDialog(
-    '<h2 id="dialog-title">Leave this screen?</h2><p>Your room stays open. Use its link on this browser to return with your private key.</p><div class="actions"><button class="button secondary" data-cancel>Keep playing</button><button class="button" data-confirm>Go home</button></div>',
+    '<h2 id="dialog-title">Leave this screen?</h2><p>Your room stays open. Use its link on this browser to return with your private key.</p><div class="actions"><button class="button secondary" data-cancel>Keep playing</button><button class="button" data-confirm>Game home</button></div>',
     home,
   );
 }

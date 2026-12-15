@@ -5,6 +5,8 @@ const shell = [
   "./",
   "./index.html",
   "./styles.css",
+  "./navigation.css",
+  "./assets/unick-academy-logo.png",
   "./app.mjs",
   "./api.mjs",
   "./engine.mjs",

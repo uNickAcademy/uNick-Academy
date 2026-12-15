@@ -31,3 +31,5 @@ Future word packs can use the existing domain field. Add packs only when players
 ## Branding
 
 The home hero uses an original uNickorn agent illustration derived from the established mascot reference, with transparent WebP variants at 480/768px. The existing approved Academy wordmark is reused unchanged. The large illustration appears on the welcome screen, with a small guide during vocabulary preparation; the word board stays clear. The image prompt and original PNG are retained in the authoring workspace under `generated_images/unickorn-secret-agent-v1*`.
+
+The approved logo and an explicit Academy home link (`/`, the main website) live in the static header of the chooser, Memory and Signals, outside the per-step application content. In-game reset controls are labelled Game home. Shared navigation styles are in `public/games/navigation.css`; Memory caches them and the logo for offline use.

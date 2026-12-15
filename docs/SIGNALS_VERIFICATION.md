@@ -15,3 +15,9 @@
 - Migration upgrade and full SQL tests passed: shared pre-mission definitions, no key exposure during preparation, same 25 words retained into play, only the credential owner becomes ready, both must be ready, repeats/concurrent readiness, replay reset and legacy flow compatibility.
 - Full local two-browser mission passed with vocabulary preparation, readiness, replay, reconnection, small screens and automated WCAG checks. Expanded word cards remain open across readiness updates.
 - Real backend independently verified with two player credentials. No Signals findings in the security advisor.
+
+## Main website navigation
+
+- Approved Academy logo and explicit Academy home link (`/`) remain in the static header at every step of the chooser, Memory and Signals. In-game reset controls are labelled Game home.
+- Local navigation check passed Memory home, topic picker, name form, lobby, complete local round and results; Signals home/form and the complete two-player mission also passed the shared-header assertions. Phone layout and automated accessibility checks passed.
+- Memory caches the navigation stylesheet and logo for offline use. The original Memory turn/offline engine checks still pass.

@@ -46,6 +46,14 @@ const shot = async (page, name) =>
     fullPage: true,
   });
 const axe = async (page, name) => {
+  assert.equal(
+    await page.locator(".site-header .academy-home").getAttribute("href"),
+    "/",
+  );
+  assert.equal(
+    await page.locator(".site-header .brand").getAttribute("href"),
+    "/",
+  );
   const r = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();

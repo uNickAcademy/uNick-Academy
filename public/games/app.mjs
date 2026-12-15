@@ -72,7 +72,7 @@ function show(html, nextScreen = screen) {
   lastDraw = "";
 }
 function headingBack() {
-  return '<button class="button text back-link" data-action="home">← Back to home</button>';
+  return '<button class="button text back-link" data-action="home">← Back to game home</button>';
 }
 function home() {
   epoch++;
@@ -267,7 +267,7 @@ function connectionBanner() {
   return "";
 }
 function roomHeading() {
-  return `<div class="room-header"><div><h1>${esc(topic().title)}</h1><span class="room-badge">${local ? "Together on one device" : `Room <strong>${room.code}</strong>`} · ${topic().cards.length} pairs</span></div><div><span class="status-pill ${local ? "local" : ""}"><span class="dot"></span>${local ? "On this device" : "Playing together"}</span><button class="button text small" data-action="leave">Home</button></div></div>`;
+  return `<div class="room-header"><div><h1>${esc(topic().title)}</h1><span class="room-badge">${local ? "Together on one device" : `Room <strong>${room.code}</strong>`} · ${topic().cards.length} pairs</span></div><div><span class="status-pill ${local ? "local" : ""}"><span class="dot"></span>${local ? "On this device" : "Playing together"}</span><button class="button text small" data-action="leave">Game home</button></div></div>`;
 }
 function lobby() {
   const share = new URL(location.pathname, location.origin);
@@ -357,7 +357,7 @@ function results() {
       })
       .join(
         "",
-      )}</ol><div class="actions">${isHost() ? '<button class="button" data-action="replay">Play again ↻</button>' : '<p class="help" role="status">Your host can start another round.</p>'}<button class="button secondary" data-action="leave">Home</button></div><p class="help">${isHost() ? "Same lovely topic. A fresh shuffle." : "Keep this page open for the next game."}</p></section>`,
+      )}</ol><div class="actions">${isHost() ? '<button class="button" data-action="replay">Play again ↻</button>' : '<p class="help" role="status">Your host can start another round.</p>'}<button class="button secondary" data-action="leave">Game home</button></div><p class="help">${isHost() ? "Same lovely topic. A fresh shuffle." : "Keep this page open for the next game."}</p></section>`,
     "finished",
   );
 }
@@ -445,7 +445,7 @@ function confirmLeave() {
   const dialog = document.createElement("dialog");
   dialog.className = "dialog";
   dialog.innerHTML =
-    '<h2>Head back home?</h2><p>Your room will stay open. Keep its link to come back on this browser.</p><div class="actions"><button class="button secondary" data-stay>Keep playing</button><button class="button" data-leave>Go home</button></div>';
+    '<h2>Back to Memory home?</h2><p>Your room will stay open. Keep its link to come back on this browser.</p><div class="actions"><button class="button secondary" data-stay>Keep playing</button><button class="button" data-leave>Game home</button></div>';
   document.body.append(dialog);
   dialog.showModal();
   dialog.querySelector("[data-stay]").onclick = () => dialog.close();
@@ -581,11 +581,6 @@ app.addEventListener("click", async (event) => {
       renderRoom(true);
     }
   }
-});
-document.querySelector(".brand").addEventListener("click", (event) => {
-  event.preventDefault();
-  if (room) confirmLeave();
-  else home();
 });
 window.addEventListener("online", () => {
   if (connectionLost)
