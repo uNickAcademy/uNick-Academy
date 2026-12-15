@@ -12,6 +12,7 @@ import {
   TRIAGE_BATCH_SIZE,
   categoryFolder,
   getInboxConfig,
+  staysInInbox,
   type CategoryKey,
   type InboxConfig,
 } from './config'
@@ -23,6 +24,7 @@ import {
   findFolder,
   findVideoCandidates,
   listUids,
+  findByMessageId,
   markAnswered,
   moveMail,
   openMailbox,
@@ -132,8 +134,9 @@ type Ctx = {
 }
 
 async function fileAsSorted(ctx: Ctx, mail: FetchedMail, t: { category: CategoryKey; summary: string; needs_reply: boolean }, note?: string) {
-  const folder = ctx.folders.categories[t.category]
-  await moveMail(ctx.client, ctx.folders.inbox, mail.uid, folder)
+  if (!staysInInbox(t.category)) {
+    await moveMail(ctx.client, ctx.folders.inbox, mail.uid, ctx.folders.categories[t.category])
+  }
   await ctx.admin.from('inbox_agent_messages').upsert(
     {
       ...baseRow(mail),
@@ -170,26 +173,17 @@ async function reconcileReviewFolder(ctx: Ctx) {
     .eq('status', 'needs_review')
   if (!pending || pending.length === 0) return
 
-  const uids = await listUids(ctx.client, ctx.folders.review)
-  const inFolder = new Map<string, { uid: number; flags: Set<string> }>()
-  if (uids.length > 0) {
-    const lock = await ctx.client.getMailboxLock(ctx.folders.review)
-    try {
-      const msgs = await ctx.client.fetchAll(uids.join(','), { uid: true, flags: true, envelope: true }, { uid: true })
-      for (const m of msgs) {
-        const id = m.envelope?.messageId?.trim()
-        if (id) inFolder.set(id, { uid: m.uid, flags: m.flags ?? new Set<string>() })
-      }
-    } finally {
-      lock.release()
-    }
-  }
-
   for (const row of pending) {
     // Maile bez nagłówka Message-ID mają identyfikator nadany przez agenta,
     // którego nie da się odszukać w folderze: zostawiamy je do ręcznej decyzji.
     if ((row.message_id as string).startsWith('<brak-id-')) continue
-    const found = inFolder.get(row.message_id as string)
+    // Mail czeka albo w odbiorczej (zwykła korespondencja), albo w „Do decyzji".
+    let where: string = ctx.folders.inbox
+    let found = await findByMessageId(ctx.client, ctx.folders.inbox, row.message_id as string)
+    if (!found) {
+      where = ctx.folders.review
+      found = await findByMessageId(ctx.client, ctx.folders.review, row.message_id as string)
+    }
     if (!found) {
       await ctx.admin.from('inbox_agent_messages')
         .update({ status: 'resolved_outside', handled_at: new Date().toISOString(), updated_at: new Date().toISOString() })
@@ -197,14 +191,53 @@ async function reconcileReviewFolder(ctx: Ctx) {
       continue
     }
     if (found.flags.has('\\Answered')) {
-      const folder = ctx.folders.categories[row.category as CategoryKey] ?? ctx.folders.categories.inne
-      await moveMail(ctx.client, ctx.folders.review, found.uid, folder)
+      const key = row.category as CategoryKey
+      if (where !== ctx.folders.inbox || !staysInInbox(key)) {
+        const folder = ctx.folders.categories[key] ?? ctx.folders.categories.inne
+        await moveMail(ctx.client, where, found.uid, folder)
+      }
       await ctx.admin.from('inbox_agent_messages')
         .update({ status: 'replied_manually', handled_at: new Date().toISOString(), updated_at: new Date().toISOString() })
         .eq('id', row.id).eq('status', 'needs_review')
       ctx.summary.filedAfterManualReply++
     }
   }
+}
+
+// Statusy, po których agent nie rusza maila ponownie, nawet jeśli leży w odbiorczej.
+const HANDLED_STATUSES = ['sorted', 'needs_review', 'sending', 'replied_auto', 'replied_approved', 'replied_manually', 'dismissed', 'resolved_outside']
+
+async function handledIds(admin: SupabaseClient, ids: string[]): Promise<Set<string>> {
+  const out = new Set<string>()
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data } = await admin.from('inbox_agent_messages').select('message_id').in('message_id', ids.slice(i, i + 150)).in('status', HANDLED_STATUSES)
+    for (const r of data ?? []) out.add(r.message_id as string)
+  }
+  return out
+}
+
+// Z listy UID odrzuca maile, które agent już obsłużył (po Message-ID z koperty).
+async function dropHandled(ctx: Ctx, uids: number[]): Promise<number[]> {
+  if (uids.length === 0) return uids
+  const idByUid = new Map<number, string>()
+  const lock = await ctx.client.getMailboxLock(ctx.folders.inbox)
+  try {
+    for (let i = 0; i < uids.length; i += 300) {
+      const chunk = uids.slice(i, i + 300)
+      const msgs = await ctx.client.fetchAll(chunk.join(','), { uid: true, envelope: true }, { uid: true })
+      for (const m of msgs) {
+        const id = m.envelope?.messageId?.trim()
+        if (id) idByUid.set(m.uid, id)
+      }
+    }
+  } finally {
+    lock.release()
+  }
+  const done = await handledIds(ctx.admin, [...idByUid.values()])
+  return uids.filter((u) => {
+    const id = idByUid.get(u)
+    return !id || !done.has(id)
+  })
 }
 
 async function refreshLearnedProfile(ctx: Ctx, force: boolean): Promise<void> {
@@ -276,7 +309,7 @@ async function handleReplyCandidate(ctx: Ctx, mail: FetchedMail, decision: Reply
 
   if (alreadyReplied) {
     // Mail wrócił do odbiorczej, choć już na niego odpisaliśmy: tylko odkładamy.
-    await moveMail(client, folders.inbox, mail.uid, folders.categories[decision.category])
+    if (!staysInInbox(decision.category)) await moveMail(client, folders.inbox, mail.uid, folders.categories[decision.category])
     ctx.summary.sorted++
     return
   }
@@ -297,7 +330,7 @@ async function handleReplyCandidate(ctx: Ctx, mail: FetchedMail, decision: Reply
       })
     } catch (err) {
       // Wysyłka się nie udała, więc nic nie wyszło: oddajemy mail człowiekowi.
-      await moveMail(client, folders.inbox, mail.uid, folders.review)
+      if (!staysInInbox(decision.category)) await moveMail(client, folders.inbox, mail.uid, folders.review)
       await admin.from('inbox_agent_messages')
         .update({ status: 'needs_review', error: `Automatyczna wysyłka nie powiodła się: ${(err as Error).message}`.slice(0, 500) })
         .eq('message_id', mail.messageId)
@@ -310,7 +343,7 @@ async function handleReplyCandidate(ctx: Ctx, mail: FetchedMail, decision: Reply
       .eq('message_id', mail.messageId)
     try {
       await markAnswered(client, folders.inbox, mail.uid)
-      await moveMail(client, folders.inbox, mail.uid, folders.categories[decision.category])
+      if (!staysInInbox(decision.category)) await moveMail(client, folders.inbox, mail.uid, folders.categories[decision.category])
     } catch (err) {
       console.error('[AgentSkrzynki] Odpowiedź wysłana, ale nie udało się odłożyć maila:', (err as Error).message)
     }
@@ -318,7 +351,7 @@ async function handleReplyCandidate(ctx: Ctx, mail: FetchedMail, decision: Reply
     return
   }
 
-  await moveMail(client, folders.inbox, mail.uid, folders.review)
+  if (!staysInInbox(decision.category)) await moveMail(client, folders.inbox, mail.uid, folders.review)
   await admin.from('inbox_agent_messages').upsert({ ...row, status: 'needs_review' }, { onConflict: 'message_id' })
   ctx.summary.needsReview++
 }
@@ -353,13 +386,16 @@ export async function runInboxAgent(admin: SupabaseClient, opts: { relearn?: boo
     }
 
     // ── Co leży w odbiorczej ──────────────────────────────────────────────
-    const allUids = await listUids(client, folders.inbox)
+    // Zwykłe maile zostają w odbiorczej, więc kolejką nie jest już „wszystko,
+    // co tam leży", tylko „to, czego agent jeszcze nie obsłużył" (wg bazy).
+    const allUids = await dropHandled(ctx, await listUids(client, folders.inbox))
     const windowStart = new Date(Date.now() - REPLY_WINDOW_DAYS * 24 * 3600_000)
     let recentUids: number[] = []
     {
       const lock = await client.getMailboxLock(folders.inbox)
       try {
-        recentUids = ((await client.search({ since: windowStart }, { uid: true })) || []).sort((a, b) => b - a)
+        const handledSet = new Set(allUids)
+        recentUids = ((await client.search({ since: windowStart }, { uid: true })) || []).filter((u) => handledSet.has(u)).sort((a, b) => b - a)
       } finally {
         lock.release()
       }
@@ -379,7 +415,8 @@ export async function runInboxAgent(admin: SupabaseClient, opts: { relearn?: boo
       const { data: rows } = await admin.from('inbox_agent_messages').select('message_id, attempts').in('message_id', ids).gte('attempts', 3)
       for (const r of rows ?? []) failed.add(r.message_id as string)
     }
-    const todo = [...recent, ...older].filter((m) => !failed.has(m.messageId))
+    const doneIds = await handledIds(admin, [...recent, ...older].map((m) => m.messageId))
+    const todo = [...recent, ...older].filter((m) => !failed.has(m.messageId) && !doneIds.has(m.messageId))
 
     // ── Sortowanie hurtowe ────────────────────────────────────────────────
     const batches: FetchedMail[][] = []
@@ -470,7 +507,7 @@ export async function runInboxAgent(admin: SupabaseClient, opts: { relearn?: boo
       }
     }
 
-    summary.remainingInInbox = (await listUids(client, folders.inbox)).length
+    summary.remainingInInbox = (await dropHandled(ctx, await listUids(client, folders.inbox))).length
 
     if (summary.needsReview > 0) {
       await admin.from('admin_notifications').insert({

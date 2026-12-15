@@ -106,6 +106,16 @@ export const CATEGORIES = [
 ] as const
 
 export type CategoryKey = (typeof CATEGORIES)[number]['key']
+
+// Tylko te kategorie agent faktycznie wynosi z odbiorczej do podfolderu.
+// Wszystko inne (bieżąca korespondencja) zostaje w odbiorczej, żeby było
+// widać na telefonie. Agent pamięta, co już obsłużył, w bazie, a nie przez
+// przenoszenie maili.
+export const MOVED_OUT_CATEGORIES: readonly string[] = ['rekrutacja', 'wideo', 'newslettery']
+
+export function staysInInbox(key: string): boolean {
+  return !MOVED_OUT_CATEGORIES.includes(key)
+}
 export const CATEGORY_KEYS = CATEGORIES.map((c) => c.key) as [CategoryKey, ...CategoryKey[]]
 
 export function categoryFolder(key: string): string {

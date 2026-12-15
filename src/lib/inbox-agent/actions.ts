@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { getInboxConfig, type CategoryKey } from './config'
+import { getInboxConfig, staysInInbox, type CategoryKey } from './config'
 import {
   closeMailbox,
   composeReply,
@@ -105,7 +105,7 @@ export async function approveAndSend(
       const found = await findByMessageId(client, folder, row.message_id)
       if (found) {
         await markAnswered(client, folder, found.uid)
-        await moveMail(client, folder, found.uid, target)
+        if (folder !== folders.inbox || !staysInInbox(row.category)) await moveMail(client, folder, found.uid, target)
         break
       }
     }
@@ -141,6 +141,10 @@ export async function dismiss(admin: SupabaseClient, opts: { id: string; userId:
     const target = folders.categories[row.category as CategoryKey] ?? folders.categories.inne
     const found = await findByMessageId(client, folders.review, row.message_id)
     if (found) await moveMail(client, folders.review, found.uid, target)
+    else if (!staysInInbox(row.category)) {
+      const inInbox = await findByMessageId(client, folders.inbox, row.message_id)
+      if (inInbox) await moveMail(client, folders.inbox, inInbox.uid, target)
+    }
   } catch (err) {
     const message = `Nie udało się przenieść maila: ${(err as Error).message}`
     await release(admin, row.id, message)
