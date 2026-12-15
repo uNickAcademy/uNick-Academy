@@ -803,6 +803,18 @@ export async function sweepTeacherVideos(admin: SupabaseClient, opts: { cursor?:
 // Kategorie z korespondencją klientów: ich maile mają być widoczne w odbiorczej.
 const CLIENT_CATEGORIES: CategoryKey[] = ['zapisy', 'uczniowie', 'platnosci', 'firmy']
 
+// imapflow zgłasza odmowę serwera jako „Command failed". Konkretna przyczyna
+// siedzi w polach responseText / serverResponseCode / command.
+function imapErrorText(err: unknown): string {
+  const e = err as { message?: string; responseText?: string; responseStatus?: string; serverResponseCode?: string; command?: string }
+  const parts = [e.message || 'Nieznany błąd']
+  if (e.command) parts.push(`komenda: ${e.command}`)
+  if (e.responseStatus) parts.push(`status: ${e.responseStatus}`)
+  if (e.serverResponseCode) parts.push(`kod: ${e.serverResponseCode}`)
+  if (e.responseText) parts.push(`serwer: ${e.responseText}`)
+  return parts.join(' | ').slice(0, 400)
+}
+
 export type RestoreSummary = {
   ok: boolean
   skipped?: string
@@ -810,6 +822,7 @@ export type RestoreSummary = {
   checked: number
   restored: number
   errors: number
+  firstError?: string
   nextOffset: number | null
   durationMs: number
 }
@@ -857,13 +870,14 @@ export async function restoreClientMails(
         if (found && (await moveMail(client, from, found.uid, folders.inbox))) summary.restored++
       } catch (err) {
         summary.errors++
-        console.error('[AgentSkrzynki] Nie udało się przywrócić maila:', (err as Error).message)
+        summary.firstError ??= imapErrorText(err)
+        console.error('[AgentSkrzynki] Nie udało się przywrócić maila:', imapErrorText(err))
       }
     }
     summary.nextOffset = i < list.length ? opts.offset + i : null
     return finish({})
   } catch (err) {
-    return finish({ ok: false, error: (err as Error).message || 'Nieznany błąd' })
+    return finish({ ok: false, error: imapErrorText(err) })
   } finally {
     if (client) await closeMailbox(client)
     await admin.from('inbox_agent_state').update({ run_started_at: null }).eq('id', true)

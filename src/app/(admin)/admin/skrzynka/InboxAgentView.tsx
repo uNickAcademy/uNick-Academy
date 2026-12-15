@@ -165,6 +165,8 @@ export function InboxAgentView(props: Props) {
     setNotice(null)
     let restored = 0
     let checked = 0
+    let failed = 0
+    let firstError: string | undefined
     let offset = 0
     for (let round = 1; round <= 60; round++) {
       setRunning(`Przywracam maile klientów. Sprawdzone: ${checked}, wróciło do odbiorczej: ${restored}`)
@@ -175,8 +177,13 @@ export function InboxAgentView(props: Props) {
       }
       restored += Number(data.restored ?? 0)
       checked += Number(data.checked ?? 0)
+      failed += Number(data.errors ?? 0)
+      if (typeof data.firstError === 'string') firstError ??= data.firstError
       if (typeof data.nextOffset !== 'number') {
-        setNotice({ kind: 'ok', text: `Gotowe. Sprawdzone maile klientów z ostatnich 30 dni: ${checked}, wróciło do odbiorczej: ${restored}.` })
+        setNotice({
+          kind: failed > 0 && restored === 0 ? 'err' : 'ok',
+          text: `Gotowe. Sprawdzone maile klientów z ostatnich 30 dni: ${checked}, wróciło do odbiorczej: ${restored}.${failed > 0 ? ` Błędy: ${failed}. Pierwszy: ${firstError}` : ''}`,
+        })
         break
       }
       offset = data.nextOffset
