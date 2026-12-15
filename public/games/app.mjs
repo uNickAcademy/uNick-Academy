@@ -336,7 +336,7 @@ function updateBoard() {
     button.setAttribute("aria-disabled", String(matched));
     button.setAttribute(
       "aria-label",
-      `Card ${index + 1}, ${matched ? "matched" : visible ? "face up" : "face down"}`,
+      `Card ${index + 1}, ${visible && card ? card.alt + ", " : ""}${matched ? "matched" : visible ? "face up" : "face down"}`,
     );
     button
       .querySelector(".card-front")
