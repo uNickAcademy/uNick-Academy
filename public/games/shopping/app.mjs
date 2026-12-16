@@ -36,7 +36,7 @@ let catalogue = [],
   pendingTimer;
 const isHost = () => local || room?.hostId === session?.playerId;
 const shareLink = () => {
-  const u = new URL("/games/shopping/", location.origin);
+  const u = new URL("/games/shopping", location.origin);
   u.searchParams.set("room", room.code);
   return u.href;
 };
@@ -75,7 +75,7 @@ function home() {
   lost = false;
   busy = false;
   seen = {};
-  history.replaceState(null, "", "/games/shopping/");
+  history.replaceState(null, "", "/games/shopping");
   show(view.home(items, storage.get("last") || storage.get("local")), "home");
 }
 function dialog(html, confirm) {
@@ -267,7 +267,7 @@ async function submitName(form) {
       null,
       "",
       (() => {
-        const u = new URL("/games/shopping/", location.origin);
+        const u = new URL("/games/shopping", location.origin);
         u.searchParams.set("room", r.room.code);
         return u.href;
       })(),
@@ -316,7 +316,7 @@ async function localStart(replay = false) {
     local = true;
     session = null;
     lost = false;
-    history.replaceState(null, "", "/games/shopping/");
+    history.replaceState(null, "", "/games/shopping");
     await receive(next);
   } catch (e) {
     const error = app.querySelector("#form-error");
@@ -405,7 +405,7 @@ async function resume(code) {
     session = null;
     room = null;
     seen = savedLocal.seen || {};
-    history.replaceState(null, "", "/games/shopping/");
+    history.replaceState(null, "", "/games/shopping");
     await receive(savedLocal.room);
     return;
   }
@@ -429,7 +429,7 @@ async function resume(code) {
   seen = saved.seen || {};
   try {
     const r = await request("get", { code }, session.token);
-    history.replaceState(null, "", `/games/shopping/?room=${code}`);
+    history.replaceState(null, "", `/games/shopping?room=${code}`);
     room = saved.snapshot || null;
     await receive(r.room);
     lost = false;
@@ -549,7 +549,7 @@ app.addEventListener("click", async (e) => {
   if (action === "continue-local") {
     epoch++;
     room = localContinuation(room, seen);
-    history.replaceState(null, "", "/games/shopping/");
+    history.replaceState(null, "", "/games/shopping");
     local = true;
     lost = false;
     session = null;

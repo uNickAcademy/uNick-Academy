@@ -7,3 +7,5 @@
 - Home and three-game chooser passed all-image checks at 320/390/540/768/1024/1440px. Automated WCAG A/AA checks passed home, rules, lobby, active desktop/mobile boards, results and the offline list dialog. This does not replace a full manual screen-reader audit.
 - Live backend verified with separate player credentials and a masked 48-card board. No Shopping findings in the database security advisor.
 - Release verification uses `scripts/shopping/browser.mjs` against the published page, plus public navigation checks. Final results are saved in the authoring workspace release report.
+
+The first public six-browser check completed the game, fresh replay and local continuation, then found a production-only offline-navigation issue with cached redirects. The worker now caches the canonical page, prioritises its current cache, strips redirect flags from fallback HTML and preserves existing picture caches during activation. Client room links use the canonical URL. Final public checks verify this path after release.

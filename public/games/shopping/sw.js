@@ -1,8 +1,7 @@
 /* Cache only public game art and files. Room POSTs and player credentials never enter the cache. */
-const CACHE = "unick-shopping-v1";
+const CACHE = "unick-shopping-v2";
 const shell = [
   "/games/shopping",
-  "/games/shopping/",
   "/games/shopping/index.html",
   "/games/shopping/app.mjs",
   "/games/shopping/api.mjs",
@@ -19,8 +18,25 @@ const shell = [
   "/games/assets/nunito.ttf",
   "/games/assets/nunito-regular.ttf",
 ];
+// A redirected cached HTML response cannot satisfy a manual-redirect navigation.
+// Preserve security headers, but return a plain body on the one-page app's canonical URL.
+function plain(response) {
+  const headers = new Headers(response.headers);
+  headers.delete("Content-Encoding");
+  headers.delete("Content-Length");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(shell)));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(shell))
+      .then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("message", (e) => {
@@ -50,19 +66,23 @@ self.addEventListener("fetch", (e) => {
       .then(async (r) => {
         if (r.ok) {
           const c = await caches.open(CACHE);
-          await c.put(e.request, r.clone());
+          await c.put(e.request, r.redirected ? plain(r.clone()) : r.clone());
         }
         return r;
       })
-      .catch(
-        async () =>
+      .catch(async () => {
+        const c = await caches.open(CACHE);
+        if (e.request.mode === "navigate") {
+          const page =
+            (await c.match("/games/shopping")) ||
+            (await caches.match("/games/shopping"));
+          if (page) return plain(page);
+        }
+        return (
+          (await c.match(e.request)) ||
           (await caches.match(e.request)) ||
-          (e.request.mode === "navigate"
-            ? await caches.match("/games/shopping")
-            : null) ||
-          new Response("Reconnect to bring this picture back.", {
-            status: 503,
-          }),
-      ),
+          new Response("Reconnect to bring this picture back.", { status: 503 })
+        );
+      }),
   );
 });
