@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
   // Static games share restrictive headers. Memory’s worker controls /games.
   async headers() {
     return [
+      { source: "/games/shopping/sw.js", headers: [
+        { key: "Service-Worker-Allowed", value: "/games/shopping" },
+        { key: "Cache-Control", value: "no-cache" },
+      ] },
       { source: "/games/sw.js", headers: [
         { key: "Service-Worker-Allowed", value: "/games" },
         { key: "Cache-Control", value: "no-cache" },
@@ -43,6 +47,7 @@ const nextConfig: NextConfig = {
       { source: "/games", destination: "/games/index.html" },
       { source: "/games/library", destination: "/games/library.html" },
       { source: "/games/signals", destination: "/games/signals/index.html" },
+      { source: "/games/shopping", destination: "/games/shopping/index.html" },
     ];
   },
   // Polskie aliasy tras prawnych/kontaktu — stopka i CTA linkowały do /kontakt,

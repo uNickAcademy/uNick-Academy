@@ -31,7 +31,7 @@ export default function MaterialsResourceLinks({ language, compact = false }: { 
         <div className={styles.featureBody}>
           <div>
             <span className={styles.featureTitle}>{pl ? 'Gry' : 'Games'}</span>
-            <span className={styles.featureHint}>{pl ? 'Memory i Signals · graj z innymi na żywo' : 'Memory & Signals · play live with others'}</span>
+            <span className={styles.featureHint}>{pl ? 'Memory, Shopping List i Signals · graj razem' : 'Memory, Shopping List & Signals · play together'}</span>
           </div>
         </div>
       </Link>

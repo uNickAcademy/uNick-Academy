@@ -309,3 +309,40 @@ footer {
     bottom: 25px;
   }
 }
+
+.shopping-art {
+  position: relative;
+  background: #e8efe2;
+  padding: 8px 25px 0;
+}
+.shopping-art > img {
+  width: 160px;
+  height: 240px;
+  object-fit: contain;
+}
+.mini-shopping-note {
+  position: absolute;
+  left: calc(50% - 155px);
+  top: 45px;
+  padding: 13px;
+  border: 1px solid #d5dedb;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #286b56;
+  box-shadow: 0 6px 15px #1c2f540b;
+  font-size: 0.7rem;
+  line-height: 2;
+  font-weight: 850;
+  transform: rotate(-8deg);
+}
+@media (max-width: 650px) {
+  .shopping-art > img {
+    height: 210px;
+    width: 140px;
+  }
+  .mini-shopping-note {
+    left: calc(50% - 130px);
+    top: 35px;
+    font-size: 0.65rem;
+  }
+}

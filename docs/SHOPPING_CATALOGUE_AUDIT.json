@@ -1,0 +1,4384 @@
+[
+  {
+    "topic": "actions",
+    "sourceId": "001",
+    "name": "walk",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "002",
+    "name": "run",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "003",
+    "name": "hop",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "004",
+    "name": "jump",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "005",
+    "name": "skip",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "006",
+    "name": "stamp",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "007",
+    "name": "turn around",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "008",
+    "name": "dance",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "009",
+    "name": "wave",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "010",
+    "name": "clap",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "011",
+    "name": "catch",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "012",
+    "name": "pull",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "013",
+    "name": "look",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "014",
+    "name": "listen",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "015",
+    "name": "smell",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "016",
+    "name": "taste",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "017",
+    "name": "touch",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "018",
+    "name": "pat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "019",
+    "name": "dig",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "020",
+    "name": "wait",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "021",
+    "name": "follow",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "022",
+    "name": "hide",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "023",
+    "name": "yawn",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "024",
+    "name": "laugh",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "025",
+    "name": "blow",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "026",
+    "name": "whisper",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "027",
+    "name": "shout",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "028",
+    "name": "scream",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "029",
+    "name": "argue",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "030",
+    "name": "say sorry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "031",
+    "name": "hug",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "actions",
+    "sourceId": "032",
+    "name": "share",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "001",
+    "name": "dog",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "002",
+    "name": "cat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "003",
+    "name": "rabbit",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "004",
+    "name": "hamster",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "005",
+    "name": "guinea pig",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "006",
+    "name": "parrot",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "007",
+    "name": "tortoise",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "008",
+    "name": "fish",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "009",
+    "name": "cow",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "010",
+    "name": "horse",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "011",
+    "name": "pig",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "012",
+    "name": "sheep",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "013",
+    "name": "goat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "014",
+    "name": "chicken",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "015",
+    "name": "duck",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "016",
+    "name": "donkey",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "017",
+    "name": "lion",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "018",
+    "name": "tiger",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "019",
+    "name": "elephant",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "020",
+    "name": "giraffe",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "021",
+    "name": "zebra",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "022",
+    "name": "monkey",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "023",
+    "name": "bear",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "animals",
+    "sourceId": "024",
+    "name": "crocodile",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "001",
+    "name": "body",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "002",
+    "name": "head",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "003",
+    "name": "hair",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "004",
+    "name": "brain",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "005",
+    "name": "face",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "006",
+    "name": "eye",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "007",
+    "name": "ear",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "008",
+    "name": "nose",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "009",
+    "name": "cheek",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "010",
+    "name": "mouth",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "011",
+    "name": "teeth",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "012",
+    "name": "chin",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "013",
+    "name": "neck",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "014",
+    "name": "throat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "015",
+    "name": "shoulders",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "016",
+    "name": "back",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "017",
+    "name": "arm",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "018",
+    "name": "hand",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "019",
+    "name": "finger",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "020",
+    "name": "leg",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "021",
+    "name": "knee",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "022",
+    "name": "ankle",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "023",
+    "name": "foot",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "body-parts",
+    "sourceId": "024",
+    "name": "toes",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "001",
+    "name": "Christmas tree",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "002",
+    "name": "holly",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "003",
+    "name": "fairy lights",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "004",
+    "name": "baubles",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "005",
+    "name": "tinsel",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "006",
+    "name": "star",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "007",
+    "name": "bells",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "008",
+    "name": "Christmas card",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "009",
+    "name": "snowflake",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "010",
+    "name": "snowman",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "011",
+    "name": "Santa",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "012",
+    "name": "elf",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "013",
+    "name": "reindeer",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "014",
+    "name": "sleigh",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "015",
+    "name": "chimney",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "016",
+    "name": "present",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "017",
+    "name": "stocking",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "018",
+    "name": "cracker",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "019",
+    "name": "Christmas pudding",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "christmas",
+    "sourceId": "020",
+    "name": "mince pies",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "family",
+    "sourceId": "001",
+    "name": "family",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "002",
+    "name": "mother",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "003",
+    "name": "father",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "004",
+    "name": "baby",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "005",
+    "name": "brother",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "006",
+    "name": "sister",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "007",
+    "name": "grandmother",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "family",
+    "sourceId": "008",
+    "name": "grandfather",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "001",
+    "name": "happy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "002",
+    "name": "excited",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "003",
+    "name": "surprised",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "004",
+    "name": "confused",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "005",
+    "name": "worried",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "006",
+    "name": "frightened",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "007",
+    "name": "angry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "008",
+    "name": "upset",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "009",
+    "name": "sad",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "010",
+    "name": "bored",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "011",
+    "name": "hungry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "feelings",
+    "sourceId": "012",
+    "name": "thirsty",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "001",
+    "name": "ball",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "002",
+    "name": "teddy bear",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "003",
+    "name": "doll",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "004",
+    "name": "robot",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "005",
+    "name": "puzzle",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "006",
+    "name": "building blocks",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "007",
+    "name": "board game",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "008",
+    "name": "marbles",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "009",
+    "name": "toy car",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "010",
+    "name": "toy train",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "011",
+    "name": "toy plane",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "012",
+    "name": "balloon",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "013",
+    "name": "kite",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "014",
+    "name": "yo-yo",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "015",
+    "name": "spinning top",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "toys",
+    "sourceId": "016",
+    "name": "skipping rope",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "001",
+    "name": "listen",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "002",
+    "name": "be quiet",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "003",
+    "name": "sit down",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "004",
+    "name": "stand up",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "005",
+    "name": "open your book",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "006",
+    "name": "close your book",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "007",
+    "name": "put your hand up",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "008",
+    "name": "work in pairs",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "009",
+    "name": "point",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "010",
+    "name": "touch",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "011",
+    "name": "discuss",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "012",
+    "name": "sing",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "013",
+    "name": "jump",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "014",
+    "name": "hop",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "015",
+    "name": "turn around",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "016",
+    "name": "clap",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "017",
+    "name": "write",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "018",
+    "name": "trace",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "019",
+    "name": "colour",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "020",
+    "name": "cut",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "021",
+    "name": "tick",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "022",
+    "name": "circle",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "023",
+    "name": "underline",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-language",
+    "sourceId": "024",
+    "name": "play a game",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "001",
+    "name": "bag",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "002",
+    "name": "pencil case",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "003",
+    "name": "pencil",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "004",
+    "name": "pencil sharpener",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "005",
+    "name": "eraser",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "006",
+    "name": "pen",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "007",
+    "name": "ruler",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "008",
+    "name": "notebook",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "009",
+    "name": "folder",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "010",
+    "name": "desk",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "011",
+    "name": "glue",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "012",
+    "name": "scissors",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "013",
+    "name": "crayons",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "014",
+    "name": "felt tips",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "015",
+    "name": "stickers",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "classroom-objects",
+    "sourceId": "016",
+    "name": "calculator",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "001",
+    "name": "T-shirt",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "002",
+    "name": "shirt",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "003",
+    "name": "blouse",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "004",
+    "name": "jumper",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "005",
+    "name": "cardigan",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "006",
+    "name": "trousers",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "007",
+    "name": "jeans",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "008",
+    "name": "shorts",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "009",
+    "name": "skirt",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "010",
+    "name": "dress",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "011",
+    "name": "jacket",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "012",
+    "name": "coat",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "013",
+    "name": "socks",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "014",
+    "name": "tights",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "015",
+    "name": "vest",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "016",
+    "name": "underpants",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "017",
+    "name": "pyjamas",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "018",
+    "name": "slippers",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "019",
+    "name": "shoes",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "020",
+    "name": "trainers",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "021",
+    "name": "boots",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "022",
+    "name": "sandals",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "023",
+    "name": "swimming costume",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "024",
+    "name": "swimming trunks",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "025",
+    "name": "cap",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "026",
+    "name": "hat",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "027",
+    "name": "gloves",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "028",
+    "name": "scarf",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "029",
+    "name": "glasses",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "030",
+    "name": "sunglasses",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "031",
+    "name": "belt",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "032",
+    "name": "headscarf",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "033",
+    "name": "watch",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "034",
+    "name": "necklace",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "035",
+    "name": "ring",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "clothes",
+    "sourceId": "036",
+    "name": "bracelet",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "001",
+    "name": "wake up",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "002",
+    "name": "get up",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "003",
+    "name": "have a shower",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "004",
+    "name": "get dressed",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "005",
+    "name": "have breakfast",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "006",
+    "name": "clean my teeth",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "007",
+    "name": "go to school",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "008",
+    "name": "have lunch",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "009",
+    "name": "go home",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "010",
+    "name": "do homework",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "011",
+    "name": "have dinner",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "daily-routines",
+    "sourceId": "012",
+    "name": "go to bed",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "001",
+    "name": "big",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "002",
+    "name": "small",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "003",
+    "name": "long",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "004",
+    "name": "short",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "005",
+    "name": "high",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "006",
+    "name": "low",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "007",
+    "name": "fast",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "008",
+    "name": "slow",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "009",
+    "name": "heavy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "010",
+    "name": "light",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "011",
+    "name": "full",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "012",
+    "name": "empty",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "013",
+    "name": "clean",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "014",
+    "name": "dirty",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "015",
+    "name": "new",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "016",
+    "name": "old",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "017",
+    "name": "wet",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "018",
+    "name": "dry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "019",
+    "name": "hard",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "020",
+    "name": "soft",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "021",
+    "name": "open",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "022",
+    "name": "closed",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "023",
+    "name": "easy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "describing-words",
+    "sourceId": "024",
+    "name": "difficult",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "001",
+    "name": "go straight on",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "002",
+    "name": "turn left",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "003",
+    "name": "turn right",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "004",
+    "name": "stop",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "005",
+    "name": "go along the road",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "006",
+    "name": "cross the road",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "007",
+    "name": "go past",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "008",
+    "name": "go round the roundabout",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "009",
+    "name": "go over the bridge",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "010",
+    "name": "go through the tunnel",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "011",
+    "name": "follow the signs",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "directions",
+    "sourceId": "012",
+    "name": "read the map",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "001",
+    "name": "soap",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "002",
+    "name": "towel",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "003",
+    "name": "toothbrush",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "004",
+    "name": "toothpaste",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "005",
+    "name": "brush",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "006",
+    "name": "comb",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "007",
+    "name": "tissue",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "008",
+    "name": "calendar",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "009",
+    "name": "book",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "010",
+    "name": "comic",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "011",
+    "name": "map",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "012",
+    "name": "umbrella",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "013",
+    "name": "box",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "014",
+    "name": "sack",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "015",
+    "name": "bucket",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "016",
+    "name": "lightbulb",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "017",
+    "name": "ladder",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "018",
+    "name": "saw",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "019",
+    "name": "hammer",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "020",
+    "name": "screw",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "021",
+    "name": "pin",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "022",
+    "name": "rope",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "023",
+    "name": "tent",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "everyday-objects",
+    "sourceId": "024",
+    "name": "flag",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "001",
+    "name": "bread",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "002",
+    "name": "toast",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "003",
+    "name": "jam",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "004",
+    "name": "eggs",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "005",
+    "name": "cheese",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "006",
+    "name": "yoghurt",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "007",
+    "name": "pasta",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "008",
+    "name": "rice",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "009",
+    "name": "noodles",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "010",
+    "name": "fish",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "011",
+    "name": "meat",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "012",
+    "name": "chicken",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "013",
+    "name": "sausage",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "014",
+    "name": "sandwich",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "015",
+    "name": "hamburger",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "016",
+    "name": "pie",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "017",
+    "name": "pizza",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "018",
+    "name": "chips",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "019",
+    "name": "crisps",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "020",
+    "name": "nuts",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "021",
+    "name": "chocolate",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "022",
+    "name": "sweets",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "023",
+    "name": "cake",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "024",
+    "name": "ice cream",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "025",
+    "name": "jelly",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "026",
+    "name": "doughnut",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "027",
+    "name": "biscuits",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "057",
+    "name": "water",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "058",
+    "name": "milk",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "059",
+    "name": "orange juice",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "060",
+    "name": "lemonade",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "061",
+    "name": "cola",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "062",
+    "name": "milkshake",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "063",
+    "name": "tea",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "food-and-drinks",
+    "sourceId": "064",
+    "name": "hot chocolate",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "001",
+    "name": "watch TV",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "002",
+    "name": "read a book",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "003",
+    "name": "listen to music",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "004",
+    "name": "write an email",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "005",
+    "name": "play on the computer",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "006",
+    "name": "play a board game",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "007",
+    "name": "play an instrument",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "008",
+    "name": "paint a picture",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "009",
+    "name": "ride a bike",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "010",
+    "name": "go rollerblading",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "011",
+    "name": "go skateboarding",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "free-time-activities",
+    "sourceId": "012",
+    "name": "go fishing",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "028",
+    "name": "coconut",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "029",
+    "name": "apple",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "030",
+    "name": "pear",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "031",
+    "name": "peach",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "032",
+    "name": "cherry",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "033",
+    "name": "strawberry",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "034",
+    "name": "grapes",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "035",
+    "name": "banana",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "036",
+    "name": "orange",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "037",
+    "name": "kiwi",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "038",
+    "name": "pineapple",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "039",
+    "name": "melon",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "040",
+    "name": "watermelon",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "041",
+    "name": "potato",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "042",
+    "name": "sweet potato",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "043",
+    "name": "carrot",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "044",
+    "name": "onion",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "045",
+    "name": "leeks",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "046",
+    "name": "peas",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "047",
+    "name": "green beans",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "048",
+    "name": "corn",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "049",
+    "name": "broccoli",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "050",
+    "name": "cabbage",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "051",
+    "name": "lettuce",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "052",
+    "name": "pepper",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "053",
+    "name": "cucumber",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "054",
+    "name": "courgettes",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "055",
+    "name": "aubergine",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "fruit-vegetables",
+    "sourceId": "056",
+    "name": "mushrooms",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "001",
+    "name": "bed",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "002",
+    "name": "wardrobe",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "003",
+    "name": "lamp",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "004",
+    "name": "shelf",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "005",
+    "name": "bookcase",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "006",
+    "name": "cupboard",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "007",
+    "name": "sofa",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "008",
+    "name": "armchair",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "009",
+    "name": "table",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "010",
+    "name": "chair",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "011",
+    "name": "fridge",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "012",
+    "name": "oven",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "013",
+    "name": "shower",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "014",
+    "name": "bath",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "015",
+    "name": "sink",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "furniture",
+    "sourceId": "016",
+    "name": "toilet",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home",
+    "sourceId": "001",
+    "name": "house",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "002",
+    "name": "roof",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "003",
+    "name": "bricks",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home",
+    "sourceId": "004",
+    "name": "door",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home",
+    "sourceId": "005",
+    "name": "window",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home",
+    "sourceId": "006",
+    "name": "balcony",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "007",
+    "name": "garden",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "008",
+    "name": "garage",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "009",
+    "name": "hall",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "010",
+    "name": "stairs",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "011",
+    "name": "floor",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "012",
+    "name": "living room",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "013",
+    "name": "dining room",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "014",
+    "name": "kitchen",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "015",
+    "name": "bedroom",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home",
+    "sourceId": "016",
+    "name": "bathroom",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "001",
+    "name": "clock",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "002",
+    "name": "lamp",
+    "included": false,
+    "reason": "Same object already included as furniture-003"
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "003",
+    "name": "mirror",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "004",
+    "name": "picture",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "005",
+    "name": "shelf",
+    "included": false,
+    "reason": "Same object already included as furniture-004"
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "006",
+    "name": "cushion",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "007",
+    "name": "pillow",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "008",
+    "name": "rug",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "009",
+    "name": "TV",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "010",
+    "name": "tap",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "011",
+    "name": "wastepaper bin",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "home-objects",
+    "sourceId": "012",
+    "name": "rubbish bin",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "001",
+    "name": "plate",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "002",
+    "name": "bowl",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "003",
+    "name": "cup",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "004",
+    "name": "mug",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "005",
+    "name": "glass",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "006",
+    "name": "teapot",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "007",
+    "name": "straw",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "008",
+    "name": "tray",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "009",
+    "name": "knife",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "010",
+    "name": "fork",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "011",
+    "name": "spoon",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "012",
+    "name": "frying pan",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "013",
+    "name": "saucepan",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "014",
+    "name": "rubbish bin",
+    "included": false,
+    "reason": "Same object already included as home-objects-012"
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "015",
+    "name": "bottle",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "kitchen-objects",
+    "sourceId": "016",
+    "name": "jar",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "001",
+    "name": "field",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "002",
+    "name": "forest",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "003",
+    "name": "rainforest",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "004",
+    "name": "river",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "005",
+    "name": "wetlands",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "006",
+    "name": "beach",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "007",
+    "name": "island",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "008",
+    "name": "hill",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "009",
+    "name": "mountain",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "010",
+    "name": "cave",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "011",
+    "name": "desert",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "012",
+    "name": "the Arctic",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "013",
+    "name": "seed",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "014",
+    "name": "roots",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "015",
+    "name": "shoot",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "016",
+    "name": "leaf",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "017",
+    "name": "plants",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "018",
+    "name": "grass",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "019",
+    "name": "tree",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "020",
+    "name": "bark",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "021",
+    "name": "sticks",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "022",
+    "name": "bamboo",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "023",
+    "name": "flowers",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "024",
+    "name": "rose",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "025",
+    "name": "wave",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "026",
+    "name": "rainbow",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "027",
+    "name": "rock",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "028",
+    "name": "stones",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "029",
+    "name": "log",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "030",
+    "name": "shell",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "031",
+    "name": "web",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "nature",
+    "sourceId": "032",
+    "name": "fossil",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "001",
+    "name": "school",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "002",
+    "name": "library",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "003",
+    "name": "cinema",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "004",
+    "name": "theatre",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "005",
+    "name": "bank",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "006",
+    "name": "town hall",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "007",
+    "name": "sports centre",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "008",
+    "name": "stadium",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "009",
+    "name": "train station",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "010",
+    "name": "airport",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "011",
+    "name": "street",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "012",
+    "name": "bridge",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "013",
+    "name": "park",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "014",
+    "name": "statue",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "015",
+    "name": "factory",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "places-in-a-town",
+    "sourceId": "016",
+    "name": "farm",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "001",
+    "name": "in",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "002",
+    "name": "on",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "003",
+    "name": "under",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "004",
+    "name": "in front of",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "005",
+    "name": "behind",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "006",
+    "name": "next to",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "007",
+    "name": "between",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "prepositions-of-place",
+    "sourceId": "008",
+    "name": "opposite",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "001",
+    "name": "I",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "002",
+    "name": "you",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "003",
+    "name": "we",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "004",
+    "name": "they",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "005",
+    "name": "he",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "006",
+    "name": "she",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "007",
+    "name": "it",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "008",
+    "name": "my",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "009",
+    "name": "your",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "010",
+    "name": "his",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "011",
+    "name": "her",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "012",
+    "name": "its",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "013",
+    "name": "our",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "014",
+    "name": "their",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "015",
+    "name": "this",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "016",
+    "name": "that",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "017",
+    "name": "these",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "pronouns",
+    "sourceId": "018",
+    "name": "those",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "001",
+    "name": "a few",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "002",
+    "name": "many",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "003",
+    "name": "some",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "004",
+    "name": "a lot of",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "005",
+    "name": "all",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "006",
+    "name": "none",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "007",
+    "name": "both",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "008",
+    "name": "another",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "009",
+    "name": "more",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "010",
+    "name": "less",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "011",
+    "name": "enough",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "quantities",
+    "sourceId": "012",
+    "name": "not enough",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "001",
+    "name": "Who?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "002",
+    "name": "What?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "003",
+    "name": "Where?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "004",
+    "name": "When?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "005",
+    "name": "Why?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "006",
+    "name": "How?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "007",
+    "name": "Which?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "question-words",
+    "sourceId": "008",
+    "name": "How many?",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "001",
+    "name": "football",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "002",
+    "name": "basketball",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "003",
+    "name": "volleyball",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "004",
+    "name": "handball",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "005",
+    "name": "tennis",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "006",
+    "name": "badminton",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "007",
+    "name": "table tennis",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "008",
+    "name": "running",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "009",
+    "name": "swimming",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "010",
+    "name": "gymnastics",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "011",
+    "name": "dancing",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "012",
+    "name": "karate",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "013",
+    "name": "judo",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "014",
+    "name": "cycling",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "015",
+    "name": "rollerblading",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "016",
+    "name": "skateboarding",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "017",
+    "name": "horse riding",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "018",
+    "name": "skiing",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "019",
+    "name": "snowboarding",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "sports",
+    "sourceId": "020",
+    "name": "ice skating",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "001",
+    "name": "car",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "002",
+    "name": "taxi",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "003",
+    "name": "bus",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "004",
+    "name": "lorry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "005",
+    "name": "bike",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "006",
+    "name": "scooter",
+    "included": true,
+    "reason": "A retail item from the original flashcards."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "007",
+    "name": "motorbike",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "008",
+    "name": "tractor",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "009",
+    "name": "train",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "010",
+    "name": "tram",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "011",
+    "name": "ambulance",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "012",
+    "name": "fire engine",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "013",
+    "name": "boat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "014",
+    "name": "ship",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "015",
+    "name": "plane",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "transport",
+    "sourceId": "016",
+    "name": "helicopter",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "001",
+    "name": "sunny",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "002",
+    "name": "partly cloudy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "003",
+    "name": "cloudy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "004",
+    "name": "foggy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "005",
+    "name": "windy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "006",
+    "name": "rainy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "007",
+    "name": "stormy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "008",
+    "name": "snowy",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "009",
+    "name": "cold",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "010",
+    "name": "cool",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "011",
+    "name": "warm",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "weather",
+    "sourceId": "012",
+    "name": "hot",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "001",
+    "name": "bread",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "002",
+    "name": "toast",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "003",
+    "name": "jam",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "004",
+    "name": "eggs",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "005",
+    "name": "cheese",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "006",
+    "name": "yoghurt",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "007",
+    "name": "pasta",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "008",
+    "name": "rice",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "009",
+    "name": "noodles",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "010",
+    "name": "fish",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "011",
+    "name": "meat",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "012",
+    "name": "chicken",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "013",
+    "name": "sausage",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "014",
+    "name": "sandwich",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "015",
+    "name": "hamburger",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "016",
+    "name": "pie",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "017",
+    "name": "pizza",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "018",
+    "name": "chips",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "019",
+    "name": "crisps",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "020",
+    "name": "nuts",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "021",
+    "name": "chocolate",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "022",
+    "name": "sweets",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "023",
+    "name": "cake",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "024",
+    "name": "ice cream",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "025",
+    "name": "jelly",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "026",
+    "name": "doughnut",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "027",
+    "name": "biscuits",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "028",
+    "name": "coconut",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "029",
+    "name": "apple",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "030",
+    "name": "pear",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "031",
+    "name": "peach",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "032",
+    "name": "cherry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "033",
+    "name": "strawberry",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "034",
+    "name": "grapes",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "035",
+    "name": "banana",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "036",
+    "name": "orange",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "037",
+    "name": "kiwi",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "038",
+    "name": "pineapple",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "039",
+    "name": "melon",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "040",
+    "name": "watermelon",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "041",
+    "name": "potato",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "042",
+    "name": "sweet potato",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "043",
+    "name": "carrot",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "044",
+    "name": "onion",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "045",
+    "name": "leeks",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "046",
+    "name": "peas",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "047",
+    "name": "green beans",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "048",
+    "name": "corn",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "049",
+    "name": "broccoli",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "050",
+    "name": "cabbage",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "051",
+    "name": "lettuce",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "052",
+    "name": "pepper",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "053",
+    "name": "cucumber",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "054",
+    "name": "courgettes",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "055",
+    "name": "aubergine",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "056",
+    "name": "mushrooms",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "057",
+    "name": "water",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "058",
+    "name": "milk",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "059",
+    "name": "orange juice",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "060",
+    "name": "lemonade",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "061",
+    "name": "cola",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "062",
+    "name": "milkshake",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "063",
+    "name": "tea",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  },
+  {
+    "topic": "food",
+    "sourceId": "064",
+    "name": "hot chocolate",
+    "included": false,
+    "reason": "Not a shop item, or an archived duplicate topic."
+  }
+]
